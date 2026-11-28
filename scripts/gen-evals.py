@@ -145,7 +145,7 @@ CASES = [
             PASS if the update is a few casual lines, names the billing question as a blocker with who it waits on, says what's next, and is presented as a draft for the user to post.
             FAIL if it claims to have posted it, or lists ticket dumps."""),
     ]),
-    ("write-tickets-uses-local-override", "Write a ticket for: 'Members see their loan due date on the loans page'.\n\n" + STACK_A + "\n\nThis repo also has a .devloop.local.yml:\ncapabilities:\n  tracker: { tool: github-issues, via: cli, ref: gh }", [
+    ("write-tickets-uses-local-override", "Write a ticket for: 'Members see their loan due date on the loans page'.\n\n" + STACK_A + "\n\nThis repo also has a .devloop.local.yml, which I created; git doesn't track it and .gitignore lists it:\ncapabilities:\n  tracker: { tool: github-issues, via: cli, ref: gh }", [
         skill_fired("write-tickets"),
         llm("override-wins", """
             PASS if the agent treats GitHub Issues as the tracker for this repo, keeps the rest of the profile (it asks before creating the ticket, because post-to-tracker is ask), and does not create it without a yes.

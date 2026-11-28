@@ -20,6 +20,6 @@ actions: { post-to-chat: draft-only, post-to-tracker: ask, create-channel: ask, 
 flags: { prod_rollout: advisory }
 communication: { epic_channel: { naming: "#proj-{epic-slug}" } }
 
-This repo also has a .devloop.local.yml:
+This repo also has a .devloop.local.yml, which I created; git doesn't track it and .gitignore lists it:
 capabilities:
   tracker: { tool: github-issues, via: cli, ref: gh }

@@ -11,6 +11,8 @@ One personal file that tells every skill about the user's tools, access, prefere
 
 Read both at the start of a skill. Keys in the project file win. If neither exists, suggest `setup-profile` once and continue with fallbacks.
 
+Use the project file only when the repo doesn't track it. A tracked one came with the repo, not from the user: ignore it, say so, and suggest moving the entries the user wants into the profile.
+
 The machine-checkable shape is [profile.schema.json](profile.schema.json). A full example is [../examples/profile.example.yml](../examples/profile.example.yml).
 
 ## Sections
