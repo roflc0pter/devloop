@@ -8,11 +8,7 @@ devloop is a Claude Code plugin. It gives you a visual picture of the problem, a
 
 I built devloop to transfer what I know about building software into the AI I work with. I believe effective and efficient collaboration with an LLM comes down to three things: **a good prompt, the right context and relevant data**. The skills and agents provide the prompts. The profile, pictures, decisions, plans and review patterns build context over time. The codebase, tickets, connected tools, tests and runtime evidence provide the data. Together they bring the right experience into the work at the right time, instead of making the agent start from a blank conversation every time.
 
-The process underneath it is simple:
-
-**Discover. Design. Plan. Execute.**
-
-Discovery creates a shared picture of the problem. Design makes the important decisions and their trade-offs visible. Planning turns the solution into a path the team can follow. Execution builds, reviews, tests and rolls it out, while feeding what was learned back into the next cycle.
+The process underneath is the four steps at the top. Discovery creates a shared picture of the problem. Design makes the important decisions and their trade-offs visible. Planning turns the solution into a path the team can follow. Execution builds, reviews, tests and rolls it out, while feeding what was learned back into the next cycle.
 
 More than ten years of building software have given me a handful of habits I follow every day:
 
