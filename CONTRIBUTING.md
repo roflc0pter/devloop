@@ -21,6 +21,8 @@ CI runs:
 
 Evals cost model usage, so they run on demand only: the "Evals" workflow (with an `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret), or `claude plugin eval plugins/devloop --allow-tools Write Edit Bash` locally. The grant lets the cases that check "never writes without a yes" or "never flips production itself" observe a violation.
 
+The workflow defaults to a quick check: one run per case and no baseline without the plugin, about 4 to 5 USD of usage for all cases. Before a release, choose three runs and the baseline (about 26 USD). With a `CLAUDE_CODE_OAUTH_TOKEN` the usage counts against that Claude plan instead of being billed per token.
+
 To check your own profile against the schema: `python3 scripts/validate-profiles.py ~/.config/devloop/profile.yml`.
 
 ## Adding an agent adapter
