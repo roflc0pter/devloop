@@ -1,11 +1,23 @@
 {
   "name": "devloop",
   "displayName": "devloop",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "The delivery lifecycle from discovery to rollout: a visual picture of the problem, an RFC with visible decisions, a contracts-first execution plan, outcome-only tickets, task plans, independent self-review, evidence-based QA, staged rollout and casual status updates. Learns your tools, access limits and preferences through a personal profile.",
-  "author": { "name": "roflc0pter", "url": "https://github.com/roflc0pter" },
+  "author": {
+    "name": "roflc0pter",
+    "url": "https://github.com/roflc0pter"
+  },
   "homepage": "https://github.com/roflc0pter/devloop",
   "repository": "https://github.com/roflc0pter/devloop",
   "license": "Apache-2.0",
-  "keywords": ["sdlc", "planning", "rfc", "discovery", "qa", "code-review", "rollout", "tickets"]
+  "keywords": [
+    "sdlc",
+    "planning",
+    "rfc",
+    "discovery",
+    "qa",
+    "code-review",
+    "rollout",
+    "tickets"
+  ]
 }

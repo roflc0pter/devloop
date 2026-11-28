@@ -16,9 +16,12 @@ CI runs:
 
 - `claude plugin validate . --strict` and `claude plugin validate plugins/devloop --strict`
 - `python3 scripts/validate-profiles.py` (needs `pyyaml` and `jsonschema`)
-- `scripts/leak-guard.sh` against a private denylist
+- `python3 scripts/gen-evals.py` followed by a diff, so the committed eval cases match the generator
+- `scripts/leak-guard.sh --history` against the maintainer's private denylist. It is skipped on pull requests from forks, which get no secrets, and runs on `main` after merge
 
-Evals cost model usage, so they run on demand only: the "Evals" workflow, or `claude plugin eval plugins/devloop` locally.
+Evals cost model usage, so they run on demand only: the "Evals" workflow (with an `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret), or `claude plugin eval plugins/devloop` locally.
+
+To check your own profile against the schema: `python3 scripts/validate-profiles.py ~/.config/devloop/profile.yml`.
 
 ## Adding an agent adapter
 

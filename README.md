@@ -27,19 +27,45 @@ Most spec-driven tools ask dozens of questions at the wrong stage: which validat
 
 Skills stop for your review at the points that matter and never skip them.
 
-## Install
+## Get started
+
+You need [Claude Code](https://code.claude.com). devloop is plain Markdown skills, so there is nothing else to install.
+
+**1. Install**
 
 ```bash
 claude plugin marketplace add roflc0pter/devloop
 claude plugin install devloop@devloop
 ```
 
-Then, in a session:
+Or from inside a session: `/plugin marketplace add roflc0pter/devloop`, then `/plugin install devloop@devloop`.
+
+**2. Tell it about your setup** (about five minutes)
 
 ```
 /devloop:setup-profile
-/devloop:start <paste a brief, a ticket or a challenge>
 ```
+
+It looks at your connected tools, the CLIs on your PATH and the repo you're in, shows you a draft, and asks only what it can't detect: what it may do on production, and whether it may post to chat and trackers on its own or only draft. Nothing is written until you say yes. You can skip this and come back later; every skill falls back to asking.
+
+**3. Hand it your first piece of work**
+
+```
+/devloop:start Members of our book club app should be able to lend books to each other, with a due date and reminders.
+```
+
+`start` sizes the work. For something like this you get **the picture** first: who is involved, what they do, the entities and their states, the main journeys, and the few questions common sense can't settle. You review it, then devloop moves on to an RFC, an execution plan and tickets, stopping for your review at each step. A single ticket goes straight to a one-screen task plan instead.
+
+Every skill can also be called on its own, for example `/devloop:plan-task <ticket>` or `/devloop:self-review <PR>`.
+
+**Update or remove**
+
+```bash
+claude plugin marketplace update devloop && claude plugin update devloop@devloop   # then restart Claude Code
+claude plugin uninstall devloop@devloop
+```
+
+Your profile is a separate file, so updates never touch it. When a release changes the profile shape, `setup-profile` offers to upgrade it.
 
 ## Your profile
 
@@ -47,7 +73,9 @@ devloop never names a product in its skills. It names a capability (chat, tracke
 
 The profile lives at `~/.config/devloop/profile.yml`, never leaves your machine, and never holds a secret value. It records where a secret lives and how to fetch it, and a policy for every credential, environment and outward action: `auto`, `ask` or `never`. When a skill hits something it doesn't know, it asks once, does the step with you, and proposes an entry. Nothing is written without your yes.
 
-See [the profile reference](plugins/devloop/foundation/profile-schema.md) and [a full example](plugins/devloop/examples/profile.example.yml).
+Working in a repo whose tools differ from your usual ones, say a side project on GitHub Issues when work uses Jira? Put a `.devloop.local.yml` in that repo (and in its `.gitignore`); its entries replace the matching ones in your profile.
+
+See [the profile reference](plugins/devloop/foundation/profile-schema.md) and [a full example](plugins/devloop/examples/profile.example.yml). To check a profile by hand: `python3 scripts/validate-profiles.py ~/.config/devloop/profile.yml`.
 
 ## Other agents
 
@@ -55,11 +83,17 @@ The skills are written in neutral steps ("run an independent review", "publish t
 
 ## Evals
 
+Every promise in this README has an eval case that checks it: few questions, outcome-only tickets, no secrets in the profile, draft-only chat, advisory production rollout, the profile's tools instead of assumed ones.
+
 ```bash
 claude plugin eval plugins/devloop
 ```
 
-Cases live in `plugins/devloop/evals/`, generated from `scripts/gen-evals.py`. Two fictional stacks in `fixtures/profiles/` check that the skills follow the profile instead of assuming tools.
+Cases live in `plugins/devloop/evals/`, generated from `scripts/gen-evals.py`. Two fictional stacks in `fixtures/profiles/` check that the skills follow the profile instead of assuming tools. Each case also runs once without the plugin, so the report shows what devloop changes.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

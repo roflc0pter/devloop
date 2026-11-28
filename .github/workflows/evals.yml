@@ -22,9 +22,13 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       - name: Run evals
         env:
+          # Either secret works: an API key bills per use, an OAuth token from `claude setup-token` uses a Claude plan.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           CASES: ${{ inputs.cases }}
         run: |
+          if [[ -z "$ANTHROPIC_API_KEY" ]]; then unset ANTHROPIC_API_KEY; fi
+          if [[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]]; then unset CLAUDE_CODE_OAUTH_TOKEN; fi
           args=(plugins/devloop --trust-plugin --json results.json --threshold 0.8 --no-publish --max-cost-usd 20)
           if [[ -n "$CASES" ]]; then args+=(--case "$CASES"); fi
           claude plugin eval "${args[@]}"

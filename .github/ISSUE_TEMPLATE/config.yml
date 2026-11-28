@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and show-and-tell
+    url: https://github.com/roflc0pter/devloop/discussions
+    about: How do I..., what's the best way to..., or share what you built with devloop.
