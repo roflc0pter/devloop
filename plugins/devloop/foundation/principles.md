@@ -42,4 +42,4 @@ An unmet requirement is a blocker and is called one. It never sits in a list of 
 - A missing or unreachable capability uses its fallback from [capabilities.md](capabilities.md). Say which fallback was used.
 - Never store a secret value anywhere. Store where to fetch it.
 - Never write to the profile without the user's yes.
-- Outward actions (posting, flipping flags, creating channels, merging) are `ask` unless the profile says otherwise.
+- Outward actions (posting, pushing, flipping flags, creating channels) are `ask` unless the profile says otherwise. Merging defaults to `never`, and no skill merges.
