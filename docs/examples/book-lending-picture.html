@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book lending · the picture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
+  --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
+  --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+    --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+  --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap { font-size: 13px; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-size: 13px; color: var(--muted); background: var(--bg); }
+.badge { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-acc { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Discovery · the picture · draft for review</div>
+    <h1>Members lend books to each other</h1>
+    <p>What lending between book club members is about, before any design: who takes part, what they do, what a loan goes through and what we assumed. New app, nothing exists yet.</p>
+  </header>
+
+  <section>
+    <h2>Frame</h2>
+    <div class="tbl"><table>
+      <tr><th>Problem</th><td>Members own books others in the club want to read, but lending happens informally, so nobody remembers who has what or when it should come back.</td></tr>
+      <tr><th>Wanted</th><td>A member can lend a book they own to another member, with a due date, and the borrower is reminded before it is due.</td></tr>
+      <tr><th>Must not</th><td>Lose track of where a book is, or nag people so often that they stop using the app.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Who uses it</h2>
+    <div class="tbl"><table>
+      <tr><th>Persona</th><th>What they need</th></tr>
+      <tr><td><strong>Lender</strong></td><td>Show which books they are happy to lend, decide who gets one and for how long, and get the book back.</td></tr>
+      <tr><td><strong>Borrower</strong></td><td>Find a book a fellow member owns, ask to borrow it, and not forget to return it on time.</td></tr>
+      <tr><td><strong>Club organiser</strong></td><td>Decide who is in the club, and so who can lend to whom.</td></tr>
+    </table></div>
+    <p class="cap">Lender and borrower are roles of the same member; anyone can be both.</p>
+  </section>
+
+  <section>
+    <h2>What they do with it</h2>
+    <div class="panel"><pre class="mm">flowchart LR
+  L(("Lender"))
+  B(("Borrower"))
+  O(("Club organiser"))
+  subgraph Shelf["My shelf"]
+    U1(["Add a book I own"])
+    U2(["Mark a book as not lendable"])
+  end
+  subgraph Lending["Lending"]
+    U3(["Browse books members can lend"])
+    U4(["Ask to borrow a book"])
+    U5(["Accept with a due date or decline"])
+    U6(["Ask for more time"])
+    U7(["Agree or refuse more time"])
+    U8(["Confirm the book is back"])
+  end
+  subgraph Reminders["Reminders"]
+    U9(["Get reminded before the due date"])
+    U10(["Get told a book is overdue"])
+  end
+  subgraph Club["Club"]
+    U11(["Invite and remove members"])
+  end
+  L --- U1
+  L --- U2
+  B --- U3
+  B --- U4
+  L --- U5
+  B --- U6
+  L --- U7
+  L --- U8
+  B --- U9
+  B --- U10
+  L --- U10
+  O --- U11</pre></div>
+  </section>
+
+  <section>
+    <h2>The world it works in</h2>
+    <div class="panel"><pre class="mm">erDiagram
+  CLUB ||--o{ MEMBERSHIP : "has"
+  MEMBER ||--o{ MEMBERSHIP : "belongs through"
+  MEMBER ||--o{ COPY : "owns"
+  BOOK ||--o{ COPY : "exists as"
+  COPY ||--o{ LOAN : "is lent in"
+  MEMBER ||--o{ LOAN : "borrows in"
+  LOAN ||--o{ REMINDER : "triggers"
+  MEMBER ||--o{ REMINDER : "receives"</pre></div>
+    <p class="cap">A <strong>Book</strong> is the title; a <strong>Copy</strong> is the physical book a member owns. Loans are always about a copy. The lender is the copy's owner.</p>
+  </section>
+
+  <section>
+    <h2>How things change state</h2>
+    <h3>Loan</h3>
+    <div class="panel"><pre class="mm">stateDiagram-v2
+  [*] --> Requested : borrower asks
+  Requested --> Declined : lender declines
+  Requested --> Cancelled : borrower withdraws
+  Requested --> Lent : lender accepts and sets due date
+  Lent --> Lent : more time agreed (new due date)
+  Lent --> Overdue : due date passes
+  Overdue --> Lent : more time agreed
+  Lent --> Returned : lender confirms book is back
+  Overdue --> Returned : lender confirms book is back
+  Overdue --> Lost : lender writes it off
+  Declined --> [*]
+  Cancelled --> [*]
+  Returned --> [*]
+  Lost --> [*]</pre></div>
+    <h3>Copy</h3>
+    <div class="panel"><pre class="mm">stateDiagram-v2
+  [*] --> Available : owner adds it
+  Available --> OnLoan : loan starts
+  OnLoan --> Available : loan returned
+  OnLoan --> Gone : loan lost
+  Available --> NotLendable : owner holds it back
+  NotLendable --> Available : owner offers it again
+  Available --> Gone : owner removes it
+  Gone --> [*]</pre></div>
+    <h3>Reminder</h3>
+    <div class="panel"><pre class="mm">stateDiagram-v2
+  [*] --> Planned : loan starts or due date changes
+  Planned --> Sent : its time comes
+  Planned --> Dropped : book returned or due date moved
+  Sent --> [*]
+  Dropped --> [*]</pre></div>
+  </section>
+
+  <section>
+    <h2>Key journeys</h2>
+    <h3>Borrowing a book</h3>
+    <div class="panel"><pre class="mm">sequenceDiagram
+  actor B as Borrower
+  participant A as Book club app
+  actor L as Lender
+  B->>A: Browse books club members can lend
+  B->>A: Ask to borrow a copy
+  A->>L: New request from a member
+  L->>A: Accept, due in 3 weeks
+  A->>B: Request accepted, due date shown
+  A->>A: Plan reminders for this loan
+  Note over B,L: They meet and hand the book over in person</pre></div>
+    <h3>Reminder, more time and return</h3>
+    <div class="panel"><pre class="mm">sequenceDiagram
+  actor B as Borrower
+  participant A as Book club app
+  actor L as Lender
+  A->>B: Reminder, due in 3 days
+  B->>A: Ask for one more week
+  A->>L: Member asks for more time
+  L->>A: Agree
+  A->>A: Move due date, replan reminders
+  A->>B: New due date confirmed
+  Note over B,L: Book is handed back
+  L->>A: Confirm the book is back
+  A->>A: Close loan, drop open reminders
+  A->>B: Thanks, loan closed</pre></div>
+    <h3>When it runs late</h3>
+    <div class="panel"><pre class="mm">sequenceDiagram
+  actor B as Borrower
+  participant A as Book club app
+  actor L as Lender
+  A->>B: Due date passed, please return the book
+  A->>L: Your copy is overdue
+  A->>B: Follow-up, a few days later (capped)
+  alt Book comes back
+    L->>A: Confirm the book is back
+  else Book is gone
+    L->>A: Write it off as lost
+  end</pre></div>
+  </section>
+
+  <section>
+    <h2>Rules the brief sets</h2>
+    <ul>
+      <li>Lending happens between members of the app, not with outsiders.</li>
+      <li>Every loan has a due date.</li>
+      <li>Reminders exist, and they are driven by the due date.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Assumed, unless you say otherwise</h2>
+    <ul>
+      <li>Members lend only to people in a club they share.</li>
+      <li>The lender sets the due date when accepting; the borrower can ask for more time, and the lender decides.</li>
+      <li>A copy is with one borrower at a time. No waiting lists for now.</li>
+      <li>The handover happens in person; the app only records it.</li>
+      <li>The lender confirms the return, because the lender is the one who knows the book is back.</li>
+      <li>Reminders: one a few days before the due date to the borrower; once overdue, the borrower and the lender both hear about it, with a small, capped number of follow-ups.</li>
+      <li>No money involved: no deposits, fees or fines.</li>
+      <li>A lost book is written off by the lender; what happens between the two members after that stays outside the app.</li>
+      <li>Quality bar: production-grade, since readers use it (from your profile).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <p>None that common sense can't settle. Every open point above is listed as an assumption you can flip in one sentence.</p>
+  </section>
+
+  <section>
+    <h2>Words used here</h2>
+    <div class="tbl"><table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Book</td><td>A title, such as one edition of a novel. Many members can own it.</td></tr>
+      <tr><td>Copy</td><td>One physical book owned by one member. This is what gets lent.</td></tr>
+      <tr><td>Loan</td><td>One copy lent to one member, from request to return.</td></tr>
+      <tr><td>Due date</td><td>The day the borrower agreed to give the copy back. It can move when more time is agreed.</td></tr>
+      <tr><td>Overdue</td><td>A loan whose due date has passed without the copy coming back.</td></tr>
+    </table></div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script>
+(async function () {
+  if (!window.mermaid) return;
+  const css = getComputedStyle(document.documentElement);
+  const v = (n) => css.getPropertyValue(n).trim();
+  mermaid.initialize({
+    startOnLoad: false, theme: "base", securityLevel: "strict",
+    fontFamily: "Inter, system-ui, sans-serif",
+    themeVariables: {
+      primaryColor: v("--accent-soft"), primaryTextColor: v("--fg"), primaryBorderColor: v("--accent"),
+      lineColor: v("--muted"), secondaryColor: v("--bg"), tertiaryColor: v("--surface"),
+      clusterBkg: v("--bg"), clusterBorder: v("--line"), edgeLabelBackground: v("--surface"),
+      actorBkg: v("--accent-soft"), actorBorder: v("--accent"), actorTextColor: v("--fg"),
+      signalColor: v("--muted"), signalTextColor: v("--fg"), noteBkgColor: v("--warn-soft"), fontSize: "13px"
+    }
+  });
+  let i = 0;
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  for (const el of document.querySelectorAll("pre.mm")) {
+    try {
+      const { svg } = await mermaid.render("mm" + (i++), el.textContent);
+      const holder = document.createElement("div");
+      holder.innerHTML = svg;
+      el.replaceWith(holder);
+    } catch (e) {
+      el.textContent = "Diagram failed to render.\n\n" + el.textContent;
+    }
+  }
+})();
+</script>
+</body>
+</html>
