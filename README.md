@@ -1,12 +1,26 @@
 # devloop
 
-The delivery lifecycle for coding agents, from discovery to rollout, without the questionnaire.
+How I deliver software, from the first look at a problem to a staged rollout, written down so a coding agent can work the same way.
 
-devloop is a Claude Code plugin. You give it context, data and a good prompt; it gives you a visual picture of the problem, an RFC where every inferred decision is visible and easy to flip, a contracts-first execution plan, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It learns your tools, your access limits and your preferences through a personal profile, so it works on any stack.
+devloop is a Claude Code plugin. You give it context, data and a good prompt; it gives you a visual picture of the problem, an RFC where every inferred decision is visible and easy to flip, a plan for the path to live that you can walk your team through, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It learns your tools, your access limits and your preferences through a personal profile, so it works on any stack.
 
 ## Why
 
-Most spec-driven tools ask dozens of questions at the wrong stage: which validator, which endpoint shape, which field format, before anyone understands the problem. devloop asks only what changes the shape of the result and can't be inferred. Everything else becomes a decision with its reason, shown where you review it.
+I have been building software for more than ten years. Over that time my way of working settled into a shape, and most of it was learned the hard way: projects that ran long because nobody drew the picture first, migrations that stalled halfway, decisions that surfaced only in review, releases that had to be rolled back. After each of those I looked back at what actually worked and kept it.
+
+What came out of that is a handful of habits I follow every day:
+
+- **Understand before designing.** Draw who is involved, what they do and how things change state, before anyone talks about endpoints or libraries.
+- **Make decisions visible.** Every call I make gets its reason and an alternative, so people can disagree early instead of in review.
+- **Ask only what matters.** Common sense settles most questions. The few it can't settle are the ones worth someone's time.
+- **Plan the path, not the paperwork.** A plan exists to show the team how the agreed solution becomes real, in whatever shape the work needs.
+- **Tickets describe outcomes.** Context, goal and observable acceptance criteria. How to build it belongs to whoever builds it.
+- **Review my own work first.** An independent read before I ask a colleague for their time.
+- **Test what users see, with evidence.** Then roll out in steps I can take back.
+
+Coding agents didn't make these habits obsolete. They made them more valuable, because an agent repeats whatever process it is given, good or bad. There are many ways to work with one: from no process at all, a plain "finish ticket X", to writing a full specification up front and having it filled in. devloop is my everyday process, handed to the agent: it gets the context and the data, decides what it can with its reasoning on display, asks only what changes the result, and stops wherever a person should look.
+
+It isn't meant to be the one right way. It is the way that works for me, and the profile adapts it to your tools and habits. If parts of it fit how you work, take those.
 
 ## The lifecycle
 
