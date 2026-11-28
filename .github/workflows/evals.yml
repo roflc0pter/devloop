@@ -19,7 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install -g @anthropic-ai/claude-code
+      # Pinned, so a CLI release can't change validation or eval results without a change here.
+      - run: npm install -g @anthropic-ai/claude-code@2.1.332
       - name: Run evals
         env:
           # Either secret works: an API key bills per use, an OAuth token from `claude setup-token` uses a Claude plan.
