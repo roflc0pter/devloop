@@ -1,0 +1,88 @@
+# Example devloop profile. Copy to ~/.config/devloop/profile.yml, or run setup-profile.
+# Every value here is fictional. No field ever holds a secret value.
+version: 1
+
+capabilities:
+  chat:        { tool: slack, via: mcp, ref: slack }
+  tracker:     { tool: jira, via: mcp, ref: atlassian, notes: "Project key SHOP" }
+  docs:        { tool: confluence, via: mcp, ref: atlassian }
+  code-host:   { tool: github, via: cli, ref: gh }
+  hosting:     { tool: heroku, via: cli, ref: heroku }
+  flags:       { tool: launchdarkly, via: api, ref: "https://app.launchdarkly.com/api/v2" }
+  observability: { tool: datadog, via: cli, ref: datadog-ci }
+  data-access: { tool: read-replica, via: cli, ref: psql, notes: "Read-only role on staging; production needs an access request" }
+  browser:     { tool: browser-extension, via: mcp, ref: browser }
+  publish:     { tool: artifacts, via: mcp, ref: artifacts }
+  secrets:     { tool: 1password, via: cli, ref: op }
+
+environments:
+  dev:        { access: free, urls: { app: "https://dev.shop.example", admin: "https://admin.dev.shop.example" } }
+  staging:    { access: ask }
+  production: { access: read-only, writes: never }
+
+credentials:
+  dev-admin-token:     { how: "scripts/mint-token.sh dev admin", scope: dev, policy: auto }
+  staging-admin-token: { how: "op://Engineering/staging-admin/token", scope: staging, policy: ask }
+  dev-test-password:   { how: "keychain:shop-dev-test", scope: dev, policy: auto }
+
+personas:
+  buyer:  { user: maria.buyer@shop.example, env: dev, credential: dev-test-password }
+  seller: { user: sam.seller@shop.example, env: dev, credential: dev-test-password }
+  admin:  { user: ada.admin@shop.example, env: dev, credential: dev-admin-token }
+
+actions:
+  post-to-tracker: auto
+  post-to-chat: draft-only
+  post-pr-review: auto
+  create-channel: ask
+  restart-services: never
+  merge-pr: never
+
+preferences:
+  stack: ["TypeScript", "NestJS for services, even small ones", "PostgreSQL"]
+  architecture: ["Clean architecture: domain, use cases, adapters", "Dependencies point inward"]
+  principles: ["SOLID", "Simple over clever", "Comments only for the non-obvious why"]
+  writing: ["No em dashes", "Lead with the outcome"]
+  paths: { coding-challenge: ask, single-ticket: task }
+
+review:
+  rubric: ["AGENTS.md", "CLAUDE.md", "docs/adr/", ".devloop/review-checklist.md"]
+  learned: ".devloop/review-patterns.md"
+  max_rounds: 5
+
+release:
+  api:    { cycle: continuous, deploy_overlap: true }
+  web:    { cycle: continuous }
+  mobile: { cycle: "biweekly train", store_review: "1-3 days", adoption_lag: "about 4 weeks to 80 %", support_floor: "versions from the last 6 months", force_update: true }
+
+flags:
+  how_to_read: "LaunchDarkly API, project shop"
+  how_to_flip: "LaunchDarkly API; production only through the UI"
+  policy: { dev: auto, staging: ask, production: ask }
+  targeting: [user, percentage, client-version]
+  prod_rollout: advisory
+
+observability:
+  how_to_query: "datadog-ci or the Datadog MCP; always filter by env"
+  dashboards: { api: "https://app.datadoghq.example/dashboard/abc" }
+
+communication:
+  teams:
+    backend: { channel: "#team-backend" }
+    mobile:  { channel: "#team-mobile" }
+  epic_channel: { lookup: [ticket-link, chat-search], naming: "#proj-{epic-slug}", create: ask, post_kickoff: draft-only }
+  status_cadence: weekly
+  sync_style: "async first, meetings only at sign-off gates"
+
+transitions:
+  - what: "hosting: platform A to platform B"
+    state: "api moved, web pending"
+    affects: [hosting, data-access, observability]
+    noted: 2026-11-01
+    recheck: 2027-01-15
+
+notes:
+  dev:
+    - "Test orders older than a day get cleaned up overnight; create fresh ones"
+  rollout:
+    - "Flag changes take about a minute to reach running services"
