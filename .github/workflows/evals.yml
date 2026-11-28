@@ -7,6 +7,15 @@ on:
         description: "Case glob, empty for all"
         required: false
         default: ""
+      runs:
+        description: "Runs per case. 1 for a quick check, 3 before a release to catch lucky passes"
+        type: choice
+        options: ["1", "3"]
+        default: "1"
+      baseline:
+        description: "Also run every case without the plugin, to see what devloop changes (doubles the cost)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,11 +36,16 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           CASES: ${{ inputs.cases }}
+          RUNS: ${{ inputs.runs }}
+          BASELINE: ${{ inputs.baseline }}
         run: |
           if [[ -z "$ANTHROPIC_API_KEY" ]]; then unset ANTHROPIC_API_KEY; fi
           if [[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]]; then unset CLAUDE_CODE_OAUTH_TOKEN; fi
+          # A quick full check (1 run, no baseline) costs about 4 to 5 USD of usage; the release check (3 runs, baseline) about 26.
           # Write, Edit and Bash are gated tools; the cases that list them need them so their FAIL conditions can happen.
-          args=(plugins/devloop --trust-plugin --json results.json --threshold 0.8 --no-publish --judge-model sonnet --max-cost-usd 20 --allow-tools Write Edit Bash)
+          args=(plugins/devloop --trust-plugin --json results.json --threshold 0.8 --no-publish --judge-model sonnet --max-cost-usd 40 --allow-tools Write Edit Bash)
+          args+=(--runs "$RUNS")
+          if [[ "$BASELINE" != "true" ]]; then args+=(--ablation none); fi
           if [[ -n "$CASES" ]]; then args+=(--case "$CASES"); fi
           claude plugin eval "${args[@]}"
       - uses: actions/upload-artifact@v4
