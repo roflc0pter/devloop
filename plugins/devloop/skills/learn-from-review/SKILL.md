@@ -13,6 +13,7 @@ Read first: [principles.md](../../foundation/principles.md), the profile's `revi
 ## 1. Collect
 
 - One PR, or `recent`: the user's PRs merged in the last two weeks, through the `code-host` capability.
+- No `code-host`: ask the user to paste the comments (for `recent`, from the PRs they want covered), and say that fallback was used.
 - Only human comments. Skip bots, CI and the user's own replies.
 
 ## 2. Sort each comment

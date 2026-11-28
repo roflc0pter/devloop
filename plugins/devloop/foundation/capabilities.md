@@ -37,9 +37,12 @@ A missing or unreachable capability never fails a skill and never counts as "not
 |---|---|
 | `chat` | Draft the message and hand it to the user to post |
 | `tracker` | Write the tickets as Markdown for the user to paste |
+| `code-host` | Ask the user for the PR links, the diff or the review comments, and work from what they paste |
+| `docs` | Ask the user to paste the document or its relevant part; publish long-form output through `publish` instead |
 | `publish` | Write a self-contained HTML file and give its path |
 | `flags`, `hosting`, `observability` | Prepare the step and the check, and ask the user to run and report it |
 | `data-access` | Verify through behaviour, logs or a read route instead, and say so |
 | `browser` | Mark user-facing checks as needing a manual pass; never replace them with an API call |
+| `secrets` | Name the credential recipe and ask the user to run it and make the value available to the session, for example as an environment variable. Never store the value |
 
 Say which fallback was used in the output.
