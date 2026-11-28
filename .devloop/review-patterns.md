@@ -7,7 +7,7 @@ Conventions reviewers stated once that apply to future changes. Self-review chec
 - Source: owner review of devloop's execution plan output, 2026-11-28
 
 ### No implementation detail before the task stage
-- Check: skills and templates that run before `plan-task` (`discover`, `plan-epic`, `plan-execution`, `write-tickets`) never ask for or produce endpoint shapes, library choices or validation rules. An RFC stays at architecture, boundaries and compatibility.
+- Check: skills and templates that run before `plan-task` (`discover`, `plan-epic`, `plan-execution`, `write-tickets`) never ask for or produce endpoint shapes, library choices below the framework level or validation rules. An RFC stays at architecture, framework, boundaries and compatibility; `discover` doesn't choose a framework either.
 - Source: owner review of devloop's RFC-001 output, 2026-11-28
 
 ### Cross-team communication covers the channel, not only the order
