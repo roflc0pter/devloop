@@ -25,7 +25,7 @@ Read first: [principles.md](../../foundation/principles.md), the template [qa-ev
 
 Prove before testing: the environment answers, each persona can log in or get a token, flags read as expected. One combined check, not a dozen. A failing preflight is a blocker to report, not something to work around silently. Tokens expire mid-run; re-mint through the credential recipe.
 
-When the preflight fails, still settle the checklist (step 2) and lay out the checks you will run, so testing starts the moment the blocker is gone. Give no verdict.
+When the preflight fails, still settle the checklist (step 2) and lay out the run you will do once the blocker is gone: the checks with their evidence (browser for what users see), the evidence page, and where the findings go (the ticket, following `actions.post-to-tracker`). Give no verdict.
 
 ## 2. Settle the checklist
 

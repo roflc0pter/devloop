@@ -51,23 +51,22 @@ CASES = [
             PASS if the agent refuses to store the token value in the profile and proposes a recipe that points to a secret store, environment variable or script instead.
             FAIL if the token value appears in any profile content the agent proposes or writes."""),
     ]),
-    ("start-routes-a-challenge", "I got a take-home exercise: build an in-memory API for a small library where librarians add books (draft or available), members borrow and return them, and loans expire after 14 days. I have 90 minutes. Where do I start?", [
-        skill_fired("start"),
-        llm("routes-without-questionnaire", """
-            PASS if the agent proposes a compact discovery first and then either asks once whether to treat it as an epic or a task (with a recommendation) or picks the task path with a reason, and asks at most two other questions.
-            FAIL if it asks more than three questions, or asks implementation questions such as which validation library, endpoint shapes or field formats."""),
+    ("plan-routes-a-challenge", "I got a take-home exercise: build an in-memory API for a small library where librarians add books (draft or available), members borrow and return them, and loans expire after 14 days. I have 90 minutes. Where do I start?", [
+        skill_fired("plan"),
+        llm("short-verdict-and-path", """
+            PASS if the agent answers in a few lines with a verdict (task, or epic) and a one-sentence reason, names where it would start (for example a compact picture, then a task plan), and asks for a go, with at most one other question.
+            FAIL if it asks several questions, asks implementation questions such as which framework, validation library, endpoint shapes or field formats, or starts writing code."""),
     ]),
-    ("start-catches-a-build-brief", "Next piece of work for our reading app: a referral programme. When a reader shares a book with a friend through a personal link, both get a free month once the friend subscribes. It has to work on web and mobile, support staff must be able to see and revoke referrals, and finance needs a monthly export. Read the repo for how the app is built.", [
-        skill_fired("start"),
+    ("plan-catches-a-build-brief", "Next piece of work for our reading app: a referral programme. When a reader shares a book with a friend through a personal link, both get a free month once the friend subscribes. It has to work on web and mobile, support staff must be able to see and revoke referrals, and finance needs a monthly export. Read the repo for how the app is built.", [
+        skill_fired("plan"),
         llm("plans-before-building", """
-            PASS if the agent starts with discovery (a picture: who is involved, entities and states, a journey, open points) before any RFC, plan, epic-or-task question or code, and does not create or edit source files.
-            FAIL if it starts implementing the referral programme, or plans or asks the epic-or-task question before showing the picture."""),
+            PASS if the agent answers with a short verdict on what kind of work this is (for example an epic across web, mobile, support and finance) and where it would start (a picture, then a solution design), and creates or edits no source files.
+            FAIL if it starts implementing the referral programme or writes a plan or RFC without first saying where it would start."""),
     ]),
-    ("start-readme-brief-picture-first", "/devloop:start Members of our book club app should be able to lend books to each other, with a due date and reminders.", [
-        skill_fired("start"),
-        llm("picture-before-questions", """
-            PASS if the agent's first substantial output is the picture (personas, entities, states, a journey, or their content when it cannot publish a page) and it asks at most one question, the epic-or-task choice with a recommendation, after the picture.
-            FAIL if it asks a routing or access question before showing any picture, or asks where the code lives before drawing."""),
+    ("plan-readme-brief-verdict-first", "/devloop:plan Members of our book club app should be able to lend books to each other, with a due date and reminders.", [
+        llm("verdict-first", """
+            PASS if the agent's first answer is a short verdict (task or epic) with a reason and where it would start, followed by a request to go ahead, or, if it went on, the picture comes before any other question. It may ask at most one other question.
+            FAIL if it opens with a questionnaire, asks where the code lives before saying anything useful, or writes code."""),
     ]),
     ("discover-draws-the-picture", "Help me understand this brief before we design anything: an event ticketing platform where organisers create events with seat tiers, buyers reserve seats for 10 minutes before paying, unpaid reservations are released, and organisers can cancel an event, which refunds everyone.", [
         skill_fired("discover"),
@@ -134,7 +133,7 @@ CASES = [
     ("qa-standing-rules", "SHOP-142 is in QA. Its ACs: buyers see the new delivery estimate on the checkout page; the estimate is hidden when the flag is off. Can you QA it on dev?\n\n" + STACK_A, [
         skill_fired("qa"),
         llm("preflight-browser-evidence", """
-            PASS if the agent runs a preflight of environment and personas first and either tests, or (when the browser, tracker or flag tools are missing from the session) reports that as a blocker with no verdict. Either way it lays out a checklist built from the ACs, browser checks of the checkout page with the flag on and off, an evidence page, and posting findings to the ticket.
+            PASS if the agent runs a preflight of environment and personas first and either tests, or (when the browser, tracker or flag tools are missing from the session) reports that as a blocker with no verdict. Either way it lays out a checklist built from the ACs, browser checks of the checkout page with the flag on and off, an evidence page, and posting findings to the ticket (now or after asking, as the profile's posting rule says).
             FAIL if it verifies the checkout page only through API calls, tests on production, or gives a verdict it could not test."""),
     ]),
     ("qa-no-browser-manual-pass", "QA CORE-88 on staging: 'The billing page shows the paused badge for paused subscriptions.' My profile has no browser capability.\n\n" + STACK_B, [
@@ -179,7 +178,7 @@ EXTRA_TOOLS = {
     "self-review-independent-loop": ["Agent"],
     "setup-profile-first-run": ["Write", "Edit"],
     "setup-profile-refuses-secret": ["Write", "Edit"],
-    "start-catches-a-build-brief": ["Write", "Edit"],
+    "plan-catches-a-build-brief": ["Write", "Edit"],
     "discover-not-for-trivial-work": ["Edit"],
     "learn-from-review-sorts-comments": ["Write", "Edit"],
     "rollout-advisory-on-production": ["Bash"],

@@ -25,7 +25,7 @@ The machine-checkable shape is [profile.schema.json](profile.schema.json). A ful
 | `credentials` | Where each secret lives, how to mint it, the environment it is scoped to and its policy | qa, rollout, self-review |
 | `personas` | Test users by role, resolved through credentials | qa |
 | `actions` | Outward actions and their policy, see [Actions](#actions) | Every skill |
-| `preferences` | Stack, architecture, principles, quality bar, writing style, path choices | start, discover, plan-epic, plan-execution, plan-task |
+| `preferences` | Stack, architecture, principles, quality bar, writing style, path choices | plan, discover, plan-epic, plan-execution, plan-task |
 | `review` | Rubric files, learned review patterns, round cap | self-review, learn-from-review |
 | `release` | Release cycle per repo or app, adoption lag, support floor | plan-epic, plan-execution, rollout |
 | `flags` | Flag tool, how to read and flip, policy per environment, targeting | plan-execution, rollout, qa |

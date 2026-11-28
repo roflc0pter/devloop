@@ -12,7 +12,7 @@ Most spec-driven tools ask dozens of questions at the wrong stage: which validat
 
 | Phase | Skill | What you get |
 |---|---|---|
-| Entry | `start` | Discovery at the right size, then the epic or task path |
+| Entry | `plan` | A few lines on what kind of work it is and where to start, then the epic or task path |
 | Discovery | `discover` | The picture: personas, use cases, entity and state diagrams, journeys, and only the questions common sense can't settle |
 | Solution design | `plan-epic` | An RFC with architecture, diagrams and visible decisions |
 | Execution | `plan-execution` | The path to live you can pitch: steps, stages, lanes or milestones as the work needs, rollout, communication, ticket titles |
@@ -51,10 +51,10 @@ It looks at your connected tools, the CLIs on your PATH and the repo you're in, 
 **3. Hand it your first piece of work**
 
 ```
-/devloop:start Members of our book club app should be able to lend books to each other, with a due date and reminders.
+/devloop:plan Members of our book club app should be able to lend books to each other, with a due date and reminders.
 ```
 
-`start` sizes the work. For something like this you get **the picture** first: who is involved, what they do, the entities and their states, the main journeys, and the few questions common sense can't settle. You review it, then devloop moves on to an RFC, an execution plan and tickets, stopping for your review at each step. A single ticket goes straight to a one-screen task plan instead.
+`plan` reads it and answers in a few lines, for example: "**Task.** One feature one person can build. I'd draw a compact picture first, then a task plan. Go?" Say go and you get **the picture**: who is involved, what they do, the entities and their states, the main journeys, and the few questions common sense can't settle. You review it, then devloop moves on to the next step, stopping for your review each time. An epic gets a full picture, an RFC, the path to live and tickets; a single ticket goes straight to a one-screen task plan.
 
 Every skill can also be called on its own, for example `/devloop:plan-task <ticket>` or `/devloop:self-review <PR>`.
 

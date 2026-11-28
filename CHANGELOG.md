@@ -4,7 +4,7 @@
 
 First public release.
 
-- Twelve skills: setup-profile, start, discover, plan-epic, plan-execution, write-tickets, plan-task, self-review, learn-from-review, qa, rollout, status-update.
+- Twelve skills: setup-profile, plan, discover, plan-epic, plan-execution, write-tickets, plan-task, self-review, learn-from-review, qa, rollout, status-update.
 - Reviewer and fixer agents for self-review.
 - Foundation: working principles, planning rules, transition scan, capabilities, profile reference and JSON schema.
 - Claude Code adapter.

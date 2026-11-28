@@ -1,6 +1,6 @@
 # Planning rules
 
-Shared by `start`, `discover`, `plan-epic`, `plan-execution`, `write-tickets` and `plan-task`.
+Shared by `plan`, `discover`, `plan-epic`, `plan-execution`, `write-tickets` and `plan-task`.
 
 ## Phases
 
