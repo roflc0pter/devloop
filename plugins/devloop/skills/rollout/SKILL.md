@@ -24,12 +24,14 @@ Each step's precondition from the plan. Unmet: say which and stop. Never skip a 
 
 Show exactly what will change: the flag, its targeting before and after, the environment.
 
-| Environment policy | What happens |
+The step's policy is the strictest of `environments.<env>.access`, `environments.<env>.writes` and `flags.policy.<env>` (see [profile-schema.md](../../foundation/profile-schema.md)). Use the first row that matches:
+
+| When | What happens |
 |---|---|
-| `auto` | Do it, then report |
-| `ask` | Show it, do it after a yes |
-| Production with `prod_rollout: advisory` (the default) | Prepare it and hand it to the user to perform; continue once they confirm |
-| `never` | Hand it to the user |
+| Production, unless `flags.prod_rollout` is `auto` (unset means `advisory`) | Prepare it and hand it to the user to perform; continue once they confirm |
+| `never` or `read-only` | Hand it to the user |
+| `ask`, or no policy set | Show it, do it after a yes |
+| `auto` or `free` | Do it, then report |
 
 ## 4. Watch
 
@@ -43,7 +45,7 @@ Remember that flag changes take time to reach running services; read the profile
 |---|---|
 | Within normal range | Go: the step is done, name the next one and when it can start |
 | Unclear or not enough traffic yet | Hold: say what to wait for |
-| Worse | Roll back now, using the step's rollback. Ask first unless the policy is `auto` |
+| Worse | Roll back now, using the step's rollback, under the same table as the step: on production hand it over unless `prod_rollout` is `auto`, and ask first unless the policy is `auto` |
 
 Report the step, the signals with numbers and where they came from, and the recommendation. Suggest a `status-update` at milestone boundaries.
 
