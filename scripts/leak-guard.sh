@@ -5,6 +5,7 @@
 # The denylist never lives in the repo: CI reads the LEAK_DENYLIST secret, locally .leak-denylist (gitignored).
 # One term per line, matched case-insensitively. Blank lines are skipped. There are no comments: a line
 # starting with # is a term too, so channel names can be listed.
+# Binary files are scanned too (-a), so plain-text metadata such as PNG tEXt chunks or EXIF fields is caught.
 # Matches are reported as file:line, denylist entry number or commit hash only, so the term itself never appears in a log.
 set -euo pipefail
 
@@ -38,7 +39,7 @@ while IFS= read -r term; do
   term="$(printf '%s' "$term" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
   [[ -z "$term" ]] && continue
   entry=$((entry + 1))
-  hits="$(git ls-files -z | xargs -0 grep -I -n -i -F -- "$term" 2>/dev/null | cut -d: -f1,2 || true)"
+  hits="$(git ls-files -z | xargs -0 grep -a -H -n -i -F -- "$term" 2>/dev/null | LC_ALL=C cut -d: -f1,2 || true)"
   if [[ -n "$hits" ]]; then
     found=1
     echo "$hits" | sed 's/^/leak-guard: denylisted term at /'
