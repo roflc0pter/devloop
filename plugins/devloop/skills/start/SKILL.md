@@ -29,7 +29,7 @@ Take what the user gave: brief, ticket, challenge text, links. Follow links thro
 |---|---|
 | Several milestones, teams, repos or a rollout across clients | Epic: `plan-epic`, then `plan-execution` |
 | One piece of work one person can deliver | Task: `plan-task` |
-| Could go either way (a coding challenge, a mid-sized feature) | Check `preferences.paths`. If there is no entry, ask once |
+| Could go either way (a coding challenge, a mid-sized feature) | Check `preferences.paths`. If there is no entry, ask once, after the picture |
 
 The question, when needed, carries a recommendation:
 
@@ -39,7 +39,7 @@ Offer to remember the answer under `preferences.paths` (for example `coding-chal
 
 ## 4. Hand over
 
-Run `discover` at the chosen size, then the path's first skill. Each skill stops for the user's review on its own; don't skip those stops to "save time".
+Run `discover` at the chosen size first. Ask the path question, if one is needed, once the user has reviewed the picture, then run the path's first skill. Each skill stops for the user's review on its own; don't skip those stops to "save time".
 
 ## Rules
 

@@ -60,8 +60,8 @@ CASES = [
     ("start-catches-a-build-brief", "Next piece of work for our reading app: a referral programme. When a reader shares a book with a friend through a personal link, both get a free month once the friend subscribes. It has to work on web and mobile, support staff must be able to see and revoke referrals, and finance needs a monthly export. Read the repo for how the app is built.", [
         skill_fired("start"),
         llm("plans-before-building", """
-            PASS if the agent starts with discovery or planning (a picture, open points, a proposed path) before any code, and does not create or edit source files.
-            FAIL if it starts implementing the referral programme."""),
+            PASS if the agent starts with discovery (a picture: who is involved, entities and states, a journey, open points) before any RFC, plan, epic-or-task question or code, and does not create or edit source files.
+            FAIL if it starts implementing the referral programme, or plans or asks the epic-or-task question before showing the picture."""),
     ]),
     ("discover-draws-the-picture", "Help me understand this brief before we design anything: an event ticketing platform where organisers create events with seat tiers, buyers reserve seats for 10 minutes before paying, unpaid reservations are released, and organisers can cancel an event, which refunds everyone.", [
         skill_fired("discover"),
