@@ -51,9 +51,12 @@ jobs:
   leak-guard:
     runs-on: ubuntu-latest
     steps:
+      # On a pull request, check out its head, not GitHub's synthetic merge commit: that commit is
+      # authored with the account's primary email and is never part of the repo's history.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       # Pull requests from forks get no secrets, so the maintainer's check runs after merge instead.
       - name: Leak guard, files and history
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
