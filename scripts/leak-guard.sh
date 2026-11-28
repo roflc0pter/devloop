@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # Fails when any tracked file contains a denylisted term.
+# With --history it also checks every commit on every branch: added or removed content and commit messages.
 # The denylist never lives in the repo: CI reads the LEAK_DENYLIST secret, locally .leak-denylist (gitignored).
-# Matches are reported as file:line only, so the term itself never appears in a log.
+# Matches are reported as file:line or commit hash only, so the term itself never appears in a log.
 set -euo pipefail
+
+history=0
+[[ "${1:-}" == "--history" ]] && history=1
 
 list="${LEAK_DENYLIST:-}"
 if [[ -z "$list" && -f .leak-denylist ]]; then
@@ -23,10 +27,17 @@ while IFS= read -r term; do
     found=1
     echo "$hits" | sed 's/^/leak-guard: denylisted term at /'
   fi
+  if [[ "$history" -eq 1 ]]; then
+    commits="$( (git log --all --format=%h -i -S"$term"; git log --all --format=%h -i -F --grep="$term") | sort -u | tr '\n' ' ' )"
+    if [[ -n "${commits// /}" ]]; then
+      found=1
+      echo "leak-guard: denylisted term in history, commits: $commits"
+    fi
+  fi
 done <<< "$list"
 
 if [[ "$found" -ne 0 ]]; then
   echo "leak-guard: FAILED" >&2
   exit 1
 fi
-echo "leak-guard: clean"
+echo "leak-guard: clean$([[ "$history" -eq 1 ]] && echo ", history included")"

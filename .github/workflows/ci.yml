@@ -44,6 +44,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: scripts/leak-guard.sh
+        with:
+          fetch-depth: 0
+      # Pull requests from forks get no secrets, so the maintainer's check runs after merge instead.
+      - name: Leak guard, files and history
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        run: scripts/leak-guard.sh --history
         env:
           LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
+      - name: Skipped on forks
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: echo "::notice::Leak guard skipped on a fork pull request. It runs on main after merge."
