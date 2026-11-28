@@ -1,0 +1,25 @@
+# Contributing
+
+Thanks for wanting to help. A few rules keep devloop useful for everyone.
+
+## Before you open a pull request
+
+- Read the [contributor agreement](CLA.md) and confirm it in your first PR.
+- Skills name capabilities, never products. "Post to the chat capability", not "post to Slack". Product names belong in profiles and examples only.
+- No company, person, account or environment detail. Examples use fictional names and `.example` domains.
+- Keep skill files short and plain. Lead with the outcome, no walls of text.
+- If you change a skill's description or behaviour, update its eval cases in `scripts/gen-evals.py` and regenerate them with `python3 scripts/gen-evals.py`.
+
+## Checks
+
+CI runs:
+
+- `claude plugin validate . --strict` and `claude plugin validate plugins/devloop --strict`
+- `python3 scripts/validate-profiles.py` (needs `pyyaml` and `jsonschema`)
+- `scripts/leak-guard.sh` against a private denylist
+
+Evals cost model usage, so they run on demand only: the "Evals" workflow, or `claude plugin eval plugins/devloop` locally.
+
+## Adding an agent adapter
+
+Copy `plugins/devloop/adapters/claude-code.md`, keep the same table of neutral steps, and fill in how your agent does each one. Skills must not change.
