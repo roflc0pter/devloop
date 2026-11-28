@@ -8,7 +8,7 @@ argument-hint: "<link to the execution plan, or a title to write>"
 
 Goal: drafts the team can refine in minutes. Every AC is something QA can check.
 
-Read first: [principles.md](../../foundation/principles.md), the template [ticket.md](../../templates/ticket.md), the profile's `capabilities.tracker` and `actions.post-to-tracker`.
+Read first: [principles.md](../../foundation/principles.md), [planning.md](../../foundation/planning.md), the template [ticket.md](../../templates/ticket.md), the profile's `capabilities.tracker` and `actions.post-to-tracker`.
 
 ## 1. Source
 
@@ -29,13 +29,14 @@ Cleanup tickets from the plan's cleanup milestone are written too, so they exist
 
 ## 3. Show, then create
 
-Show all drafts at once, compactly. After the user's go:
+Show all drafts at once, compactly. Then follow `actions.post-to-tracker`, `ask` when unset:
 
-- `post-to-tracker: auto` or a yes: create them, link each to the epic and the milestone (as the tracker models it), and list the created keys as links.
-- No tracker capability: hand them over as Markdown.
+- `auto`: create them, link each to the epic and the milestone (as the tracker models it), and list the created keys as links.
+- `ask`: name the tracker and project they will go to, and create them only after a yes to creating them. Approving the drafts is not that yes.
+- `draft-only`, `never`, or no tracker capability: hand them over as Markdown and say which of these applied.
 
 Never set priority, estimate, sprint or assignee. Mark them as drafts for refinement where the tracker allows a status or label for it.
 
 ## Editing an existing ticket
 
-Keep what the author wrote unless it breaks the rules above. Show before and after, then write.
+Keep what the author wrote unless it breaks the rules above. Show before and after, then write under the same `actions.post-to-tracker` policy.

@@ -30,7 +30,7 @@ When the preflight fails, still settle the checklist (step 2) and lay out the ch
 ## 2. Settle the checklist
 
 - Find it where the tracker keeps it. If it exists but can't be read through the tracker capability, ask the user to paste it.
-- If there is none, write one from the ACs, the goal and the diff: one atomic check per line, grouped, each naming its evidence source. Say that you wrote it, and store it where the tracker keeps checklists.
+- If there is none, write one from the ACs, the goal and the diff: one atomic check per line, grouped, each naming its evidence source. Say that you wrote it, and store it where the tracker keeps checklists, following `actions.post-to-tracker`. With `draft-only` or `never`, hand it to the user instead.
 
 ## 3. Test
 
@@ -42,7 +42,7 @@ When the preflight fails, still settle the checklist (step 2) and lay out the ch
 
 - Build the evidence page from the template and publish it.
 - Put back every config you changed. Configs the ticket itself changes stay as the ticket wants them.
-- Post to the ticket (follows `actions.post-to-tracker`): verdict, one line per criterion, findings with steps to reproduce, the evidence link on the last line. It must read well without the page.
+- Post to the ticket (follows `actions.post-to-tracker`; with `draft-only` or `never`, hand the comment to the user): verdict, one line per criterion, findings with steps to reproduce, the evidence link on the last line. It must read well without the page.
 - Findings only. No to-do lists for the developer, no account of tooling trouble. A tooling problem that blocked a check is reported to the user as a blocker, not recorded on the ticket.
 
 | Verdict | When |
