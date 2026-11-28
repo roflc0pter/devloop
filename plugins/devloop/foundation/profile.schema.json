@@ -108,7 +108,7 @@
       "type": "object",
       "properties": {
         "rubric": { "type": "array", "items": { "type": "string" } },
-        "learned": { "type": "string", "description": "Path to the learned review patterns file" },
+        "learned": { "type": "string", "description": "Path to the learned review patterns file, default .devloop/review-patterns.md" },
         "max_rounds": { "type": "integer", "minimum": 1, "maximum": 10 },
         "reviewer_model": { "type": "string" }
       },
