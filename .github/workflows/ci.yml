@@ -37,8 +37,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/gen-evals.py
+      # git status, not git diff: a generated case that was never committed must fail too.
       - name: Generated evals match the committed ones
-        run: git diff --exit-code -- plugins/devloop/evals
+        run: |
+          changes="$(git status --porcelain -- plugins/devloop/evals)"
+          if [[ -n "$changes" ]]; then
+            echo "$changes"
+            echo "::error::Eval cases differ from scripts/gen-evals.py output. Run python3 scripts/gen-evals.py and commit the result."
+            exit 1
+          fi
 
   leak-guard:
     runs-on: ubuntu-latest
