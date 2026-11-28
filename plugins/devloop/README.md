@@ -4,7 +4,14 @@
 
 devloop gives you a visual picture of the problem, an RFC where every inferred decision is visible, a plan for the path to live, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It asks only the questions that change the result and stops for your review at every gate.
 
-Start with `/devloop:setup-profile`, then `/devloop:plan` with a brief, a ticket or a challenge.
+## Install
+
+```bash
+claude plugin marketplace add roflc0pter/devloop
+claude plugin install devloop@devloop
+```
+
+Then start with `/devloop:setup-profile`, and `/devloop:plan` with a brief, a ticket or a challenge.
 
 ## What it runs and touches
 
