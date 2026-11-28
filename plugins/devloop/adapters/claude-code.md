@@ -8,7 +8,7 @@ Skills describe steps in neutral words. This file says how each step is done in 
 | Run an independent review | Spawn the `devloop:reviewer` agent with the Agent tool. Give it the ACs, the diff and the rubric; never your own reasoning |
 | Apply review findings | Spawn the `devloop:fixer` agent, or fix in the main session when the findings are few |
 | Research in parallel | Spawn read-only research agents on a cheaper model; keep synthesis in the main session |
-| Publish a page | The Artifact tool when it is available, otherwise write a self-contained HTML file and give its absolute path |
+| Publish a page | The Artifact tool when it is available, otherwise write a single HTML file and give its absolute path (it loads fonts and mermaid from a CDN, so offline the diagrams show as source) |
 | Read comments on a published page | The artifact comments tool, when the page was published as an artifact |
 | Open the PR and watch it | `/ship` when the user types it; otherwise the code-host CLI. Never merge |
 | Handle CI and peer comments until merge | `/steward` when the user types it; otherwise watch with the code-host CLI |

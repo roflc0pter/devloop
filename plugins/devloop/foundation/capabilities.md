@@ -39,7 +39,7 @@ A missing or unreachable capability never fails a skill and never counts as "not
 | `tracker` | Write the tickets as Markdown for the user to paste |
 | `code-host` | Ask the user for the PR links, the diff or the review comments, and work from what they paste |
 | `docs` | Ask the user to paste the document or its relevant part; publish long-form output through `publish` instead |
-| `publish` | Write a self-contained HTML file and give its path |
+| `publish` | Write a single HTML file and give its path. It loads fonts and mermaid from a CDN, so offline the diagrams show as source |
 | `flags`, `hosting`, `observability` | Prepare the step and the check, and ask the user to run and report it |
 | `data-access` | Verify through behaviour, logs or a read route instead, and say so |
 | `browser` | Mark user-facing checks as needing a manual pass; never replace them with an API call |
