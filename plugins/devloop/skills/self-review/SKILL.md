@@ -8,7 +8,7 @@ argument-hint: "<PR link or number>"
 
 Goal: peers only see a PR that already does what the ticket asks, breaks nothing nearby, and follows the team's conventions.
 
-Read first: [principles.md](../../foundation/principles.md), the profile's `review` and `actions.post-pr-review`, and the agent adapter for how agents are spawned.
+Read first: [principles.md](../../foundation/principles.md), the profile's `review` and `actions.post-pr-review`, and [the agent adapter](../../adapters/claude-code.md) for how agents are spawned.
 
 ## 1. Gather
 
@@ -42,7 +42,7 @@ Short:
 
 - Rounds run, findings fixed, findings answered with a reason.
 - **Anything still open after the loop is a blocker** and is listed as one, with why it wasn't fixed.
-- Then suggest asking peers for review (see the agent adapter; `/steward` can watch the PR from there).
+- Then suggest asking peers for review (see [the agent adapter](../../adapters/claude-code.md); `/steward` can watch the PR from there).
 
 ## Rules
 

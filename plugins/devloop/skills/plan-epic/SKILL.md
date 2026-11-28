@@ -27,7 +27,7 @@ Run it. Its note goes at the top of the RFC, and it can change where the work ha
 
 ## 4. Research
 
-- Map the flows and modules the epic touches across every repo in scope. For several repos, research them in parallel (see the agent adapter) and keep the synthesis here.
+- Map the flows and modules the epic touches across every repo in scope. For several repos, research them in parallel (see [the agent adapter](../../adapters/claude-code.md)) and keep the synthesis here.
 - For each flow: who uses it, what changes, what else reads or writes the same thing.
 - Note side effects as you find them. The side-effects table is the most valued part of the RFC.
 

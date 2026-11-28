@@ -42,7 +42,7 @@ Never ask how to build something. "Which library validates this?" is not a disco
 
 ## 4. Publish
 
-Build the page from [page-shell.html](../../templates/page-shell.html) and publish it through the `publish` capability (see the agent adapter). Check that every diagram parses before publishing.
+Build the page from [page-shell.html](../../templates/page-shell.html) and publish it through the `publish` capability (see [the agent adapter](../../adapters/claude-code.md)). Check that every diagram parses before publishing.
 
 Tell the user in a few lines: what the page shows, the questions that survived, and what was assumed. Then stop. The next step is the user's: take questions to the owner, then move on to `plan-epic` or `plan-task`.
 

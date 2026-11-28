@@ -45,4 +45,4 @@ Show it in chat, or publish it when the user prefers pages. Then wait for "go" o
 
 ## 6. Then
 
-On "go", implement. When done, update the criteria table with evidence, then suggest the delivery path: open the PR (see the agent adapter), then `self-review` before asking peers.
+On "go", implement. When done, update the criteria table with evidence, then suggest the delivery path: open the PR (see [the agent adapter](../../adapters/claude-code.md)), then `self-review` before asking peers.
