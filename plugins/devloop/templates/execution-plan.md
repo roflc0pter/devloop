@@ -1,6 +1,6 @@
 # Template: execution plan
 
-The path from an approved design to live, as a page the engineer can show and pitch. Built on [page-shell.html](page-shell.html). Organised by goals, not tickets.
+The path from an approved design to live, as a page the engineer can show and pitch. Built on [page-shell.md](page-shell.md). Organised by goals, not tickets.
 
 | Section | Content |
 |---|---|

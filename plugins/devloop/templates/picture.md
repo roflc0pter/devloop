@@ -1,6 +1,6 @@
 # Template: the picture
 
-The discovery page. Built on [page-shell.html](page-shell.html). Diagrams carry most of the page.
+The discovery page. Built on [page-shell.md](page-shell.md). Diagrams carry most of the page.
 
 | Section | Content | Size |
 |---|---|---|
