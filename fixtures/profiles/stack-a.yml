@@ -1,0 +1,14 @@
+# Fictional profile used by the evals. scripts/gen-evals.py reads this file, so CI validates what the evals use.
+version: 1
+capabilities:
+  chat: { tool: slack, via: mcp, ref: slack }
+  tracker: { tool: jira, via: mcp, ref: atlassian, notes: "Project key SHOP" }
+  code-host: { tool: github, via: cli, ref: gh }
+  hosting: { tool: fly, via: cli, ref: flyctl }
+  flags: { tool: launchdarkly, via: api, ref: launchdarkly }
+  observability: { tool: datadog, via: cli, ref: datadog-ci }
+  browser: { tool: browser-extension, via: mcp, ref: browser }
+environments: { dev: { access: free }, production: { access: read-only, writes: never } }
+actions: { post-to-chat: draft-only, post-to-tracker: ask, create-channel: ask, merge-pr: never }
+flags: { prod_rollout: advisory }
+communication: { epic_channel: { naming: "#proj-{epic-slug}" } }

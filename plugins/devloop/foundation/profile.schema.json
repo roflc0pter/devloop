@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/roflc0pter/devloop/main/plugins/devloop/foundation/profile.schema.json",
+  "title": "devloop profile",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "$defs": {
+    "policy": { "enum": ["auto", "ask", "never"] },
+    "postPolicy": { "enum": ["auto", "ask", "never", "draft-only"] },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "learnedMeta": {
+      "description": "Optional fields every entry can carry. Entries reference it and close with unevaluatedProperties.",
+      "type": "object",
+      "properties": {
+        "learned": { "$ref": "#/$defs/date" },
+        "unverified_since": { "$ref": "#/$defs/date" }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "required": ["tool", "via"],
+      "properties": {
+        "tool": { "type": "string" },
+        "via": { "enum": ["mcp", "cli", "api", "manual", "file"] },
+        "ref": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "$ref": "#/$defs/learnedMeta",
+      "unevaluatedProperties": false
+    }
+  },
+  "properties": {
+    "version": { "const": 1 },
+    "capabilities": {
+      "type": "object",
+      "propertyNames": {
+        "enum": ["chat", "tracker", "docs", "code-host", "hosting", "flags", "observability", "data-access", "browser", "publish", "secrets"]
+      },
+      "additionalProperties": { "$ref": "#/$defs/capability" }
+    },
+    "environments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["access"],
+        "properties": {
+          "access": { "enum": ["free", "ask", "read-only", "never"] },
+          "writes": { "$ref": "#/$defs/policy" },
+          "urls": { "type": "object", "additionalProperties": { "type": "string" } },
+          "notes": { "type": "string" }
+        },
+        "$ref": "#/$defs/learnedMeta",
+        "unevaluatedProperties": false
+      }
+    },
+    "credentials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["how", "policy"],
+        "properties": {
+          "how": { "type": "string", "description": "Where to fetch it or how to mint it. Never the value." },
+          "scope": { "type": "string" },
+          "policy": { "$ref": "#/$defs/policy" }
+        },
+        "$ref": "#/$defs/learnedMeta",
+        "unevaluatedProperties": false
+      }
+    },
+    "personas": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["user"],
+        "properties": {
+          "user": { "type": "string" },
+          "env": { "type": "string" },
+          "credential": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "$ref": "#/$defs/learnedMeta",
+        "unevaluatedProperties": false
+      }
+    },
+    "actions": {
+      "type": "object",
+      "properties": {
+        "post-to-chat": { "$ref": "#/$defs/postPolicy" },
+        "post-to-tracker": { "$ref": "#/$defs/postPolicy" },
+        "post-pr-review": { "$ref": "#/$defs/postPolicy" },
+        "push-to-pr": { "$ref": "#/$defs/policy" },
+        "create-channel": { "$ref": "#/$defs/policy" },
+        "merge-pr": { "$ref": "#/$defs/policy" }
+      },
+      "additionalProperties": false
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "stack": { "type": "array", "items": { "type": "string" } },
+        "architecture": { "type": "array", "items": { "type": "string" } },
+        "principles": { "type": "array", "items": { "type": "string" } },
+        "quality_bar": { "type": "string" },
+        "writing": { "type": "array", "items": { "type": "string" } },
+        "paths": {
+          "type": "object",
+          "description": "How start treats ambiguous input, e.g. coding-challenge: task",
+          "additionalProperties": { "enum": ["epic", "task", "ask"] }
+        },
+        "other": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "rubric": { "type": "array", "items": { "type": "string" } },
+        "learned": { "type": "string", "description": "Path to the learned review patterns file, default .devloop/review-patterns.md" },
+        "max_rounds": { "type": "integer", "minimum": 1, "maximum": 10 }
+      },
+      "additionalProperties": false
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["cycle"],
+        "properties": {
+          "cycle": { "type": "string" },
+          "deploy_overlap": { "type": "boolean" },
+          "store_review": { "type": "string" },
+          "adoption_lag": { "type": "string" },
+          "support_floor": { "type": "string" },
+          "force_update": { "type": "boolean" },
+          "notes": { "type": "string" }
+        },
+        "$ref": "#/$defs/learnedMeta",
+        "unevaluatedProperties": false
+      }
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "how_to_read": { "type": "string" },
+        "how_to_flip": { "type": "string" },
+        "policy": { "type": "object", "additionalProperties": { "$ref": "#/$defs/policy" } },
+        "targeting": { "type": "array", "items": { "type": "string" } },
+        "prod_rollout": { "enum": ["advisory", "auto"] }
+      },
+      "$ref": "#/$defs/learnedMeta",
+      "unevaluatedProperties": false
+    },
+    "observability": {
+      "type": "object",
+      "properties": {
+        "how_to_query": { "type": "string" },
+        "dashboards": { "type": "object", "additionalProperties": { "type": "string" } },
+        "notes": { "type": "string" }
+      },
+      "$ref": "#/$defs/learnedMeta",
+      "unevaluatedProperties": false
+    },
+    "communication": {
+      "type": "object",
+      "properties": {
+        "teams": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "channel": { "type": "string" },
+              "contact": { "type": "string" }
+            },
+            "$ref": "#/$defs/learnedMeta",
+            "unevaluatedProperties": false
+          }
+        },
+        "epic_channel": {
+          "type": "object",
+          "properties": {
+            "naming": { "type": "string" }
+          },
+          "$ref": "#/$defs/learnedMeta",
+          "unevaluatedProperties": false
+        },
+        "status_cadence": { "type": "string" },
+        "sync_style": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["what", "state", "noted"],
+        "properties": {
+          "what": { "type": "string" },
+          "state": { "type": "string" },
+          "affects": { "type": "array", "items": { "type": "string" } },
+          "noted": { "$ref": "#/$defs/date" },
+          "recheck": { "$ref": "#/$defs/date" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "object",
+      "description": "Gotchas per environment or area",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    }
+  }
+}
