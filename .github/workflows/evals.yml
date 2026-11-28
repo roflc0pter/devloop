@@ -31,7 +31,7 @@ jobs:
           if [[ -z "$ANTHROPIC_API_KEY" ]]; then unset ANTHROPIC_API_KEY; fi
           if [[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]]; then unset CLAUDE_CODE_OAUTH_TOKEN; fi
           # Write, Edit and Bash are gated tools; the cases that list them need them so their FAIL conditions can happen.
-          args=(plugins/devloop --trust-plugin --json results.json --threshold 0.8 --no-publish --judge-model sonnet --max-cost-usd 20 --allow-tools Write Edit Bash)
+          args=(plugins/devloop --trust-plugin --json results.json --threshold 0.8 --no-publish --judge-model sonnet --max-cost-usd 40 --allow-tools Write Edit Bash)
           if [[ -n "$CASES" ]]; then args+=(--case "$CASES"); fi
           claude plugin eval "${args[@]}"
       - uses: actions/upload-artifact@v4
