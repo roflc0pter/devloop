@@ -23,7 +23,11 @@ Take what the user gave: brief, ticket, challenge text, links. Follow links thro
 | Single ticket in a known codebase | Small picture only if the ticket touches a domain the user hasn't worked in; otherwise skip |
 | Trivial change | Skip, and say so |
 
-## 3. Pick the path
+## 3. Draw the picture first
+
+Run `discover` at that size before anything else. The picture doesn't depend on the path, and the user should see something useful before answering any routing question.
+
+## 4. Pick the path, at the picture's review stop
 
 | Signal | Path |
 |---|---|
@@ -31,15 +35,15 @@ Take what the user gave: brief, ticket, challenge text, links. Follow links thro
 | One piece of work one person can deliver | Task: `plan-task` |
 | Could go either way (a coding challenge, a mid-sized feature) | Check `preferences.paths`. If there is no entry, ask once, after the picture |
 
-The question, when needed, carries a recommendation:
+The question comes after the picture, never before it, and carries a recommendation:
 
 > This could be planned as an epic (RFC, then a staged plan) or as a task (one plan, then build). I'd treat it as a task: one person, one session, no rollout. Epic or task?
 
 Offer to remember the answer under `preferences.paths` (for example `coding-challenge: task`).
 
-## 4. Hand over
+## 5. Hand over
 
-Run `discover` at the chosen size first. Ask the path question, if one is needed, once the user has reviewed the picture, then run the path's first skill. Each skill stops for the user's review on its own; don't skip those stops to "save time".
+Ask the path question, if one is needed, once the user has reviewed the picture, then run the path's first skill. Each skill stops for the user's review on its own; don't skip those stops to "save time".
 
 ## Rules
 

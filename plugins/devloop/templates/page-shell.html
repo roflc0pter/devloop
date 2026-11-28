@@ -93,6 +93,8 @@ ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; g
       signalColor: v("--muted"), signalTextColor: v("--fg"), noteBkgColor: v("--warn-soft"), fontSize: "13px"
     }
   });
+  // Measure labels with the real font, or mermaid sizes boxes for the fallback font and clips text.
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
   let i = 0;
   for (const el of document.querySelectorAll("pre.mm")) {
     try {

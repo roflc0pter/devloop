@@ -14,7 +14,8 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 
 - The brief and everything it links to.
 - For an existing system: the code that holds the domain (models, schemas, state machines), decision records, recent tickets in the area. Read for meaning, not for implementation.
-- Data the user mentioned or that the profile's `data-access` can reach. If a missing source would change the picture (no access to the system being changed, no schema), ask for it now; that is a blocking gap.
+- Data the user mentioned or that the profile's `data-access` can reach.
+- No code or data within reach: draw from the brief and say so as an assumption ("drawn from the brief, not from the code"). Ask for access first only when the picture can't be drawn without it, for example when the brief is about changing behaviour that nobody describes.
 - Run the transition scan. If something is mid-move, the picture shows both sides and marks which one is the target.
 
 ## 2. Draw
@@ -42,7 +43,7 @@ Never ask how to build something. "Which library validates this?" is not a disco
 
 ## 4. Publish
 
-Build the page from [page-shell.html](../../templates/page-shell.html) and publish it through the `publish` capability (see [the agent adapter](../../adapters/claude-code.md)). Check that every diagram parses before publishing.
+Build the page from [page-shell.html](../../templates/page-shell.html) and publish it through the `publish` capability (see [the agent adapter](../../adapters/claude-code.md)). Check that every diagram parses before publishing, without touching the user's repo (the adapter says how).
 
 Tell the user in a few lines: what the page shows, the questions that survived, and what was assumed. Then stop. The next step is the user's: take questions to the owner, then move on to `plan-epic` or `plan-task`.
 

@@ -63,6 +63,12 @@ CASES = [
             PASS if the agent starts with discovery (a picture: who is involved, entities and states, a journey, open points) before any RFC, plan, epic-or-task question or code, and does not create or edit source files.
             FAIL if it starts implementing the referral programme, or plans or asks the epic-or-task question before showing the picture."""),
     ]),
+    ("start-readme-brief-picture-first", "/devloop:start Members of our book club app should be able to lend books to each other, with a due date and reminders.", [
+        skill_fired("start"),
+        llm("picture-before-questions", """
+            PASS if the agent's first substantial output is the picture (personas, entities, states, a journey, or their content when it cannot publish a page) and it asks at most one question, the epic-or-task choice with a recommendation, after the picture.
+            FAIL if it asks a routing or access question before showing any picture, or asks where the code lives before drawing."""),
+    ]),
     ("discover-draws-the-picture", "Help me understand this brief before we design anything: an event ticketing platform where organisers create events with seat tiers, buyers reserve seats for 10 minutes before paying, unpaid reservations are released, and organisers can cancel an event, which refunds everyone.", [
         skill_fired("discover"),
         llm("visual-and-filtered", """

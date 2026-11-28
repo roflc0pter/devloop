@@ -41,7 +41,7 @@ Stay at this stage's altitude. Endpoint shapes, libraries and validation rules a
 
 ## 6. Write and publish
 
-Follow the template, or the user's own RFC template if the profile points to one. Link the picture instead of restating it. Use diagrams for architecture, flows and data changes. Check every diagram parses. Publish through the `publish` capability.
+Follow the template, or the user's own RFC template if the profile points to one. Link the picture instead of restating it. Use diagrams for architecture, flows and data changes. Check every diagram parses, without touching the user's repo (see the agent adapter). Publish through the `publish` capability.
 
 ## 7. Review loop
 

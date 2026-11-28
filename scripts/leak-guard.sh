@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Fails when any tracked file or file path contains a denylisted term.
 # With --history it also checks every commit on every branch: added or removed content, changed paths,
-# commit messages, author and committer names and emails, and annotated tags (name, message, tagger).
+# commit messages, author and committer emails, and annotated tags (name, message, tagger email).
+# Names are not checked: the author name is public on purpose and may share a word with a denylisted email.
 # The denylist never lives in the repo: CI reads the LEAK_DENYLIST secret, locally .leak-denylist (gitignored).
 # One term per line, matched case-insensitively. Blank lines are skipped. There are no comments: a line
 # starting with # is a term too, so channel names can be listed.
@@ -32,8 +33,8 @@ commits_matching() {
 
 if [[ "$history" -eq 1 ]]; then
   path_log="$(git log --all --format='%x1ecommit %h' --name-only)"
-  identity_log="$(git log --all --format='%x1ecommit %h%n%an%n%ae%n%cn%n%ce')"
-  tag_log="$(git for-each-ref refs/tags --format='%1ecommit %(objectname:short)%0a%(refname:short)%0a%(taggername)%0a%(taggeremail)%0a%(contents)')"
+  identity_log="$(git log --all --format='%x1ecommit %h%n%ae%n%ce')"
+  tag_log="$(git for-each-ref refs/tags --format='%1ecommit %(objectname:short)%0a%(refname:short)%0a%(taggeremail)%0a%(contents)')"
 fi
 
 found=0

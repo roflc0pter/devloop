@@ -21,3 +21,4 @@ Skills describe steps in neutral words. This file says how each step is done in 
 - `/ship` and `/steward` start only when the user types them. Suggest them; never claim to have started them.
 - Agents spawned for review start fresh. That is the point: their read must not be anchored on the implementer's.
 - When a published page needs diagrams, load mermaid from a pinned CDN version and render explicitly; see [../templates/page-shell.html](../templates/page-shell.html).
+- To check that diagrams parse, work outside the user's repo: a temporary folder for any parser you install, never `npm install` in the working tree. Without a parser, open the page in the browser capability and look for a "Diagram failed to render" block, which the page shell shows for every broken diagram.
