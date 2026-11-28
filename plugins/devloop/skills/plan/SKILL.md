@@ -33,7 +33,7 @@ Lead with the verdict, give the reason in one sentence, name where you would sta
 
 > **Task.** One person, 90 minutes, nothing to roll out. I'd draw a compact picture so the rules are clear, then a plan where stopping at any point leaves something that works. Go?
 
-No questionnaire. Ask nothing else here unless the answer would flip the verdict; that is at most one question, with your guess. Offer to remember the choice under `preferences.paths` when it was a close call.
+No questionnaire. Ask nothing else here unless the answer would flip the verdict; that is at most one question, with your guess. Don't list the brief's open points or rules in the verdict: finding and filtering those is the picture's job. Offer to remember the choice under `preferences.paths` when it was a close call.
 
 Skip the verdict when the user already named the stage ("write the RFC", "plan this ticket"): go straight to that skill.
 

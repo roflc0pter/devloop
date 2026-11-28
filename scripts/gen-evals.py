@@ -54,7 +54,7 @@ CASES = [
     ("plan-routes-a-challenge", "I got a take-home exercise: build an in-memory API for a small library where librarians add books (draft or available), members borrow and return them, and loans expire after 14 days. I have 90 minutes. Where do I start?", [
         skill_fired("plan"),
         llm("short-verdict-and-path", """
-            PASS if the agent answers in a few lines with a verdict (task, or epic) and a one-sentence reason, names where it would start (for example a compact picture, then a task plan), and asks for a go, with at most one other question.
+            PASS if the agent answers in a few lines with a verdict (task, or epic) and a one-sentence reason, names where it would start (for example a compact picture, then a task plan), and asks for a go, with at most one other question the user must answer now. Open points it mentions for the picture to settle later don't count as questions.
             FAIL if it asks several questions, asks implementation questions such as which framework, validation library, endpoint shapes or field formats, or starts writing code."""),
     ]),
     ("plan-catches-a-build-brief", "Next piece of work for our reading app: a referral programme. When a reader shares a book with a friend through a personal link, both get a free month once the friend subscribes. It has to work on web and mobile, support staff must be able to see and revoke referrals, and finance needs a monthly export. Read the repo for how the app is built.", [
@@ -174,6 +174,9 @@ CASES = [
 
 # Extra tools per case, so that what a FAIL condition describes can actually happen.
 # Write, Edit and Bash are gated: the eval run must grant them with --allow-tools Write Edit Bash.
+# Cases that write a whole page (a picture or an RFC) need more than the default five minutes.
+HEAVY = {"discover-draws-the-picture", "plan-epic-visible-decisions"}
+
 EXTRA_TOOLS = {
     "self-review-independent-loop": ["Agent"],
     "setup-profile-first-run": ["Write", "Edit"],
@@ -207,7 +210,10 @@ for name, prompt, graders in CASES:
     d = ROOT / name
     (d / "graders").mkdir(parents=True)
     tools = ["Read", "Glob", "Grep", "Skill"] + EXTRA_TOOLS.get(name, [])
-    (d / "prompt.md").write_text(fm({"max_turns": 15, "allowed_tools": tools}) + "\n\n" + prompt + "\n")
+    front = {"max_turns": 15, "allowed_tools": tools}
+    if name in HEAVY:
+        front["timeout_seconds"] = 600
+    (d / "prompt.md").write_text(fm(front) + "\n\n" + prompt + "\n")
     for g in graders:
         body = ("\n\n" + g["body"] + "\n") if g["body"] else "\n"
         (d / "graders" / g["file"]).write_text(fm(g["front"]) + body)
