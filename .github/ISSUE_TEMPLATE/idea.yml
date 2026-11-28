@@ -1,0 +1,15 @@
+name: Idea or new skill
+description: Suggest a change to a skill, a new capability, or an adapter for another agent.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What gets in your way today? Start from the work, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like devloop to do

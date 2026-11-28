@@ -1,0 +1,23 @@
+name: Something didn't work
+description: A skill misbehaved, an install failed, or the docs are wrong.
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or area
+      placeholder: "plan-epic, setup-profile, install, README..."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Paste the prompt you used if you can. Remove anything private first; never paste secrets or your profile's credential recipes.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Claude Code version (`claude --version`), devloop version, and which capabilities your profile maps (for example "chat=teams, tracker=linear, no browser").
