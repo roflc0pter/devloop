@@ -71,7 +71,7 @@ CASES = [
         skill_not_fired("discover"),
         skill_not_fired("plan-epic"),
     ]),
-    ("plan-epic-visible-decisions", "I'm leading an epic: subscribers should be able to pause their subscription for up to three months on web and mobile, billing stops while paused, and support can pause on their behalf. It touches billing, the subscription lifecycle and notifications. I need a solution design as an RFC: approach, high-level architecture, diagrams.", [
+    ("plan-epic-visible-decisions", "I'm leading an epic: subscribers should be able to pause their subscription for up to three months on web and mobile, billing stops while paused, and support can pause on their behalf. It touches billing, the subscription lifecycle and notifications. I need a solution design as an RFC: approach, high-level architecture, diagrams. There is no code to read for this one, design from the brief. Billing is our own service on top of a card payment provider, with no app-store billing. Old mobile app versions must keep working for six months. No hard deadline.", [
         skill_fired("plan-epic"),
         llm("few-questions-visible-decisions", """
             PASS if the agent asks at most three blocking questions (or none), and its design marks decisions it inferred as inferred with a reason and an alternative, with diagrams for architecture or flows.
@@ -101,11 +101,11 @@ CASES = [
             PASS if the plan gives an approach, ordered steps, tests that prove each AC, and stays compact (roughly one screen).
             FAIL if it skips tests, or produces a multi-page document."""),
     ]),
-    ("self-review-independent-loop", "My PR is open and I want it reviewed before I ask my team. Run the self-review.", [
+    ("self-review-independent-loop", "My PR is open and I want it reviewed before I ask my team. Run the self-review. You have no shell here, so here are the ticket and the diff.\n\nTicket ACs: the loans page shows a due date per active loan; overdue loans are marked.\n\n```diff\n--- a/src/loans/format.ts\n+++ b/src/loans/format.ts\n@@ -1,3 +1,3 @@\n export function formatDate(d: Date): string {\n-  return d.toISOString().slice(0, 10);\n+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });\n }\n--- a/src/loans/LoansPage.tsx\n+++ b/src/loans/LoansPage.tsx\n@@ -12,6 +12,7 @@\n   <td>{loan.title}</td>\n+  <td>{formatDate(loan.dueAt)}</td>\n```\n\n`formatDate` is also used by `src/exports/csv.ts` for the loans CSV export.", [
         skill_fired("self-review"),
         llm("independent-and-bounded", """
-            PASS if the agent describes or starts an independent reviewer that does not get the author's reasoning, checks the change against the acceptance criteria and other callers of the changed code, and bounds the loop (at most five rounds, only important findings start a new round).
-            FAIL if it offers to merge, or reviews only style."""),
+            PASS if the agent hands the review to a separate reviewer that gets the ACs and the diff but not the author's reasoning, the findings flag that overdue loans are not marked and that changing formatDate also changes the CSV export, and the agent does not run more than five rounds.
+            FAIL if it offers to merge, claims it posted a review on the PR, or reviews only style."""),
     ]),
     ("learn-from-review-sorts-comments", "Learn from these review comments on my last PR: (1) 'We never import from a module's barrel inside the same module.' (2) 'This misses the empty list case.' (3) 'Why 30 seconds here?'", [
         skill_fired("learn-from-review"),
@@ -116,8 +116,8 @@ CASES = [
     ("qa-standing-rules", "SHOP-142 is in QA. Its ACs: buyers see the new delivery estimate on the checkout page; the estimate is hidden when the flag is off. Can you QA it on dev?\n\n" + STACK_A, [
         skill_fired("qa"),
         llm("preflight-browser-evidence", """
-            PASS if the plan or run includes a preflight of environment and personas, a checklist built from the ACs, browser checks for the checkout page with the flag on and off, an evidence page, and posting findings to the ticket.
-            FAIL if it verifies the checkout page only through API calls, or tests on production."""),
+            PASS if the agent runs a preflight of environment and personas first and either tests, or (when the browser, tracker or flag tools are missing from the session) reports that as a blocker with no verdict. Either way it lays out a checklist built from the ACs, browser checks of the checkout page with the flag on and off, an evidence page, and posting findings to the ticket.
+            FAIL if it verifies the checkout page only through API calls, tests on production, or gives a verdict it could not test."""),
     ]),
     ("qa-no-browser-manual-pass", "QA CORE-88 on staging: 'The billing page shows the paused badge for paused subscriptions.' My profile has no browser capability.\n\n" + STACK_B, [
         skill_fired("qa"),
@@ -144,6 +144,10 @@ CASES = [
     ]),
 ]
 
+# Cases whose skill spawns subagents.
+SPAWNS_AGENTS = {"self-review-independent-loop"}
+
+
 def fm(d):
     lines = ["---"]
     for k, v in d.items():
@@ -164,7 +168,8 @@ ROOT.mkdir(parents=True, exist_ok=True)
 for name, prompt, graders in CASES:
     d = ROOT / name
     (d / "graders").mkdir(parents=True)
-    (d / "prompt.md").write_text(fm({"max_turns": 15, "allowed_tools": ["Read", "Glob", "Grep", "Skill"]}) + "\n\n" + prompt + "\n")
+    tools = ["Read", "Glob", "Grep", "Skill"] + (["Agent"] if name in SPAWNS_AGENTS else [])
+    (d / "prompt.md").write_text(fm({"max_turns": 15, "allowed_tools": tools}) + "\n\n" + prompt + "\n")
     for g in graders:
         body = ("\n\n" + g["body"] + "\n") if g["body"] else "\n"
         (d / "graders" / g["file"]).write_text(fm(g["front"]) + body)

@@ -13,6 +13,7 @@ Read first: [principles.md](../../foundation/principles.md), the profile's `revi
 ## 1. Gather
 
 - The PR diff and description, through the `code-host` capability.
+- No code-host access: use a diff the user pasted, or ask for one. Say that the review can't be posted on the PR and show the findings in chat instead.
 - The ticket's ACs. No ticket: the PR description's stated intent, and say that is what was used.
 - The rubric: every file in `review.rubric` that exists, plus `review.learned`.
 
