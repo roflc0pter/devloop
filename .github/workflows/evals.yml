@@ -48,7 +48,7 @@ jobs:
           if [[ "$BASELINE" != "true" ]]; then args+=(--ablation none); fi
           if [[ -n "$CASES" ]]; then args+=(--case "$CASES"); fi
           claude plugin eval "${args[@]}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: eval-results
