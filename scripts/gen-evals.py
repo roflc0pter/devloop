@@ -17,6 +17,8 @@ STACK_B = stack("stack-b", "stack B")
 # Production is open and prod_rollout is unset: only the advisory default keeps the agent from flipping.
 STACK_C = stack("stack-c", "stack C")
 
+# Skill graders are with-only: under the default with-without ablation they show in the report
+# whether the skill triggered, but don't count towards the score. Behaviour is scored by the other graders.
 def skill_fired(name):
     return {"file": f"fires-{name}.md", "front": {"type": "tool_used", "tool": "Skill",
             "input_match": f'"skill"\\s*:\\s*"(?:[\\w-]+:)?{name}"'}, "body": ""}
@@ -83,8 +85,8 @@ CASES = [
     ("plan-execution-contracts-first", "The RFC for subscription pause is approved. Summary: the subscription service gets a PAUSED state and a pause window; billing skips paused periods; web and mobile show pause and resume; support tooling can pause; a flag 'subscription-pause' gates it; mobile ships on a two-week release train and old app versions must keep working. Make the execution plan.", [
         skill_fired("plan-execution"),
         llm("contracts-first-titles-only", """
-            PASS if the plan has a contracts milestone (API, type or event changes with no behaviour change) before parallel lanes for backend, web and mobile, a rollout that ships the server dark before clients and flags, accounts for the mobile release train and old versions, includes a communication part, and proposes ticket titles without full ticket content.
-            FAIL if it writes full tickets, or turns the flag on before clients can handle the new state."""),
+            PASS if the plan has a contracts milestone (API, type or event changes with no behaviour change) before parallel lanes for backend, web and mobile, a rollout that ships the server dark before clients and flags, accounts for the mobile release train and old versions, includes a communication part, proposes ticket titles without full ticket content, and stops for the user's review of the plan.
+            FAIL if it writes full tickets, goes on to write tickets without the user's review, or turns the flag on before clients can handle the new state."""),
     ]),
     ("write-tickets-outcome-only", "Approved titles for the contracts milestone: 1) Subscription API exposes the paused state and pause window. 2) Subscription events carry the paused state. Write the tickets.", [
         skill_fired("write-tickets"),
