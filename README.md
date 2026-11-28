@@ -6,9 +6,7 @@
 
 devloop is a Claude Code plugin. It gives you a visual picture of the problem, an RFC where every inferred decision is visible and easy to flip, a plan for the path to live that you can walk your team through, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It learns your tools, your access limits and your preferences through a personal profile, so it works on any stack.
 
-<p align="center"><a href="https://roflc0pter.github.io/devloop/examples/gift-subscriptions/"><img src="docs/examples/book-lending-picture.png" alt="Part of a picture devloop drew: the frame, the personas and the entity diagram for book lending in a book club app" width="760"></a></p>
-
-<p align="center"><b><a href="https://roflc0pter.github.io/devloop/examples/gift-subscriptions/">See a full run, from the first prompt to a planned ticket →</a></b><br><sub>Above: part of the picture devloop drew for the book club example below (<a href="https://roflc0pter.github.io/devloop/examples/book-lending-picture.html">the whole page</a>).</sub></p>
+**See it in action:** [a full run](https://roflc0pter.github.io/devloop/examples/gift-subscriptions/) of one feature brief, from the first prompt to a planned ticket, with every prompt and every page devloop produced. More on the [examples site](https://roflc0pter.github.io/devloop/).
 
 ## Why
 
