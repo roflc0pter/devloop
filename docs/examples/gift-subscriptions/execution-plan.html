@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gifting Bookshelf · path to live</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
+  --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
+  --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+    --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+  --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap { font-size: 13px; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-size: 13px; color: var(--muted); background: var(--bg); }
+.badge { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-acc { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<p class="crumb" style="max-width:980px;margin:0 auto 18px"><a href="../../index.html">devloop examples</a> · <a href="index.html">Gifting Bookshelf walkthrough</a> · real devloop output for a fictional app</p>
+<style>
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pitch { background: var(--accent-soft); border-radius: 10px; padding: 16px 18px; font-size: 15.5px; }
+.note { background: var(--warn-soft); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+.lbl { font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+pre.draft { margin: 0; white-space: pre-wrap; font: 13px/1.5 var(--mono); background: var(--code-bg); border-radius: 8px; padding: 12px 14px; }
+</style>
+<main>
+  <header>
+    <div class="eyebrow">Execution · path to live · <span class="badge b-warn">DRAFT</span></div>
+    <h1>Gifting Bookshelf: path to live</h1>
+    <p>How the <a href="rfc.html">approved RFC</a> becomes live, in what order, who's involved and how it reaches readers. Domain and journeys: <a href="picture.html">the picture</a>.</p>
+    <div class="facts" style="margin-top:12px">
+      <span class="badge b-acc">Shape: contracts, then 5 parallel lanes, 4 gates</span>
+      <span class="badge b-acc">2 squads, plus support and finance as reviewers</span>
+      <span class="badge b-acc">31 proposed tickets</span>
+      <span class="badge b-good">Finish line: app redeem screen in the stores, buying open to all readers, finance signs off the first report with gifts</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>The pitch</h2>
+    <div class="pitch">
+      <p>We agree the contracts first: what the apps read about access, how a code gets redeemed, and which money events finance gets. After that, web, mobile, support tooling and the report all build at the same time. The riskiest part isn't the gift itself. It's every place that checks "has a subscription" directly, so the new access check ships first, before any gift exists, while it still can't change anything. Staff buy and redeem real gifts on the web for a while, with support able to cancel and finance reconciling the money, before any reader sees it. Readers notice on launch day, once the app with the redeem screen is in the stores. There's no hard date, so the mobile train sets it.</p>
+    </div>
+  </section>
+
+  <div class="note"><strong>Transition note.</strong> Tracker moving from Jira to Linear: the tickets below go to Linear, team BOOK. Nothing else is mid-move as far as the profile says. Code, tracker and chat weren't reachable to confirm.</div>
+
+  <section>
+    <h2>The path</h2>
+    <div class="panel"><pre class="mm">flowchart LR
+  C["Contracts: access fields, redeem, gift payments, ledger events"]
+  G1{{"G1 contracts signed: mobile and finance"}}
+  C --> G1
+
+  subgraph A["Lane A: web core"]
+    A1["Access answer counts gift time, direct checks removed"]
+    A2["Gifts, codes, one-off checkout"]
+    A3["Recurring job: send, start queued, expire, recognise"]
+    A4["Pause and resume web plans"]
+    A5["Bounces, chargebacks, data removal"]
+    A1 --> A2 --> A3 --> A4 --> A5
+  end
+  subgraph B["Lane B: web screens and emails"]
+    B1["Buy page"]
+    B2["Gift status and edit"]
+    B3["Web redeem page"]
+    B4["Gift emails"]
+  end
+  subgraph M["Lane C: mobile"]
+    M1["Redeem screen and gift links"]
+    M2["Gift status in subscription screens"]
+  end
+  subgraph S["Lane D: support"]
+    S1["Find, resend, cancel and refund, audit"]
+    S2["Help articles"]
+  end
+  subgraph F["Lane E: finance report"]
+    F1["Gifts section from the ledger"]
+    F2["Subscription lines exclude gifts"]
+  end
+
+  G1 --> A1
+  G1 --> B1
+  G1 --> M1
+  G1 --> S1
+  G1 --> F1
+  A2 -. "redeem live on staging" .-> M1
+  A2 -. "gift data" .-> S1
+  A3 -. "ledger events" .-> F1
+
+  G2{{"G2 staff live on web: support can cancel, money reconciles"}}
+  A5 --> G2
+  B4 --> G2
+  S1 --> G2
+  F2 --> G2
+  G3{{"G3 app release with redeem screen approved in stores"}}
+  M2 --> G3
+  G2 --> G4
+  G3 --> G4
+  G4{{"G4 launch: buying open to readers"}}
+  G4 --> R["First monthly report with gifts, finance sign-off"]
+  R --> CL["Cleanup: remove launch flags"]</pre></div>
+    <p class="cap"><strong>Unblocker:</strong> the contracts. Once mobile and finance sign them off, all five lanes start together. <strong>Cross-lane dependencies:</strong> mobile needs redeeming to work on staging (A) for end-to-end tests. Support's actions need gifts to exist (A). The finance report needs the ledger events the job writes (A). <strong>Gates:</strong> G2 before any real money moves for non-staff; G3 sets the launch date; G4 needs both.</p>
+  </section>
+
+  <section>
+    <h2>The parts</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Contracts</h3>
+        <p class="cap">Drafts written: <a href="tickets-contracts.html">tickets-contracts.html</a></p>
+        <p><span class="lbl">Goal</span><br>Every lane can start without waiting for another. No behaviour changes.</p>
+        <p><span class="lbl">Done when</span><br>The access contract carries the optional source and end-date fields (always "paid" for now). The redeem contract is written down. Payments are marked gift or subscription. The ledger events and report lines are agreed with finance. Mobile and finance have signed off (G1).</p>
+        <p><span class="lbl">Tickets</span></p>
+        <ul><li>Add access source and end date to the access contract</li><li>Define the gift redeem contract for web and apps</li><li>Mark payments as gift or subscription</li><li>Agree gift ledger events and report lines with finance</li></ul>
+      </div>
+      <div class="card">
+        <h3>Lane A: web core (web squad)</h3>
+        <p><span class="lbl">Goal</span><br>Gifts work end to end on the server, and gift time behaves like paid time everywhere.</p>
+        <p><span class="lbl">Done when</span><br>A gift-only test reader has full access on web and every supported app version. A gift bought for a date is sent at 08:00 in the buyer's time zone, can be redeemed once, and queues correctly behind paid, store and earlier gift time. Web plans pause and resume with the reminder. Codes expire after 12 months. Bounces, chargebacks and data removal behave as in the RFC.</p>
+        <p><span class="lbl">Tickets</span></p>
+        <ul><li>Route every access check through one answer that counts gift time</li><li>Create gifts and codes from a one-off web checkout</li><li>Send due gift emails on their date</li><li>Redeem a gift and queue gift time</li><li>Pause and resume web plans around gift time</li><li>Queue gift time behind store plans</li><li>Expire unredeemed codes after 12 months</li><li>Record gift ledger events and monthly recognition</li><li>Handle gift email bounces</li><li>Handle chargebacks on gifts</li><li>Remove recipient data when a gift closes</li></ul>
+      </div>
+      <div class="card">
+        <h3>Lane B: web screens and emails (web squad)</h3>
+        <p><span class="lbl">Goal</span><br>Buyers and recipients can do everything on the web.</p>
+        <p><span class="lbl">Done when</span><br>A buyer can buy, see the status, and change the date or address before sending. A recipient can redeem on the web, including from an old app via the link. All gift emails are in place: gift, receipt, sent, bounced, cancelled, resume reminder, store-queue reminder.</p>
+        <p><span class="lbl">Tickets</span></p>
+        <ul><li>Gift buy page</li><li>Gift status page with date and address changes</li><li>Web gift redeem page</li><li>Gift emails for buyer and recipient</li><li>Reminder emails for resumed billing and queued store gifts</li></ul>
+      </div>
+      <div class="card">
+        <h3>Lane C: mobile (mobile squad)</h3>
+        <p><span class="lbl">Goal</span><br>The friend can redeem and see their gift in the iOS and Android apps.</p>
+        <p><span class="lbl">Done when</span><br>The redeem screen and gift links work against staging behind <code>gifts-redeem-app</code>. With the flag off, links fall back to the web. Subscription screens show "gift until…" and "starts after your plan". It's in a release approved in both stores (G3).</p>
+        <p><span class="lbl">Tickets</span></p>
+        <ul><li>iOS gift redeem screen and gift links</li><li>Android gift redeem screen and gift links</li><li>Show gift time in app subscription screens</li></ul>
+      </div>
+      <div class="card">
+        <h3>Lane D: support (web squad builds, support reviews)</h3>
+        <p><span class="lbl">Goal</span><br>Support can handle every gift problem without engineering.</p>
+        <p><span class="lbl">Done when</span><br>Support can find a gift by buyer email, recipient email or code. They can resend, optionally to a new address, and cancel an unredeemed gift with an automatic full refund. Every action is logged, and only support roles can cancel. Help articles are published.</p>
+        <p><span class="lbl">Tickets</span></p>
+        <ul><li>Find gifts in the support tool</li><li>Resend a gift from the support tool</li><li>Cancel and refund a gift from the support tool</li><li>Help articles for gifts</li></ul>
+      </div>
+      <div class="card">
+        <h3>Lane E: finance report (web squad builds, finance reviews)</h3>
+        <p><span class="lbl">Goal</span><br>Gifts show on their own lines, and subscription numbers stay right.</p>
+        <p><span class="lbl">Done when</span><br>The monthly report has a gifts section with sales, refunds, recognised revenue, expired income, open balance and VAT by buyer country. Subscription lines leave gift payments out, checked against a real past month. Paused-for-gift subscribers show as their own count.</p>
+        <p><span class="lbl">Tickets</span></p>
+        <ul><li>Gifts section in the monthly report</li><li>Exclude gift payments from subscription lines</li><li>Count paused-for-gift subscribers apart</li></ul>
+      </div>
+      <div class="card">
+        <h3>Cleanup</h3>
+        <p><span class="lbl">Goal</span><br>No launch flags left behind.</p>
+        <p><span class="lbl">Done when</span><br><code>gifts-purchase</code> is gone from the web two weeks after a stable launch. <code>gifts-redeem-app</code> is gone from the apps in a later release. <code>gifts-sending</code> stays on purpose as the kill switch.</p>
+        <p><span class="lbl">Tickets</span></p>
+        <ul><li>Remove the gifts-purchase flag</li></ul>
+      </div>
+    </div>
+    <p class="cap">The app-side removal of <code>gifts-redeem-app</code> goes into a regular mobile release; mobile can add it to their own cleanup list.</p>
+  </section>
+
+  <section>
+    <h2>Rollout</h2>
+    <div class="tbl"><table>
+      <tr><th>Step</th><th>What ships</th><th>When</th><th>Precondition</th><th>What to watch</th><th>Rollback</th></tr>
+      <tr><td>1. Server dark</td><td>Contracts, Gifts and the ledger, with every flag off</td><td>Web, daily weekday deploys as lanes merge</td><td>G1</td><td>Web error rate on the web dashboard; filter by env</td><td>Revert the deploy. Everything is additive.</td></tr>
+      <tr><td>2. One access answer</td><td>All access checks go through the new answer. No gifts exist yet, so nothing should change.</td><td>Web, as soon as lane A's first ticket is done, ahead of everything else</td><td>Step 1</td><td>Paywall-shown rate for paying readers, access errors, by env and client version</td><td>Revert the deploy</td></tr>
+      <tr><td>3. Staff on the web</td><td><code>gifts-purchase</code> and <code>gifts-sending</code> on for staff users in production. Real payments, emails to staff.</td><td>Web, once lanes A, B, D and E are done (G2)</td><td>Support can cancel and refund. Ledger totals match payment provider totals for staff gifts.</td><td>Gift job logs in Loki: due-but-unsent gifts, failures. Bounces. Ledger against the provider.</td><td>Flags off. Cancel and refund staff gifts.</td></tr>
+      <tr><td>4. App release</td><td>Redeem screen and gift status in the next monthly mobile release, <code>gifts-redeem-app</code> off, then on for staff</td><td>Mobile monthly train; store review takes 1 to 3 days</td><td>Lane C done. Redeem works in production for staff (step 3).</td><td>App crash rate, redeem failures by app version</td><td>Flag off: links fall back to the web</td></tr>
+      <tr><td>5. Launch</td><td><code>gifts-redeem-app</code> on for the new version. <code>gifts-purchase</code> for readers at 10 %, then 50 %, then everyone, over a few days.</td><td>As soon as the release is live in both stores (G3, G4)</td><td>G2 and G3. Product go.</td><td>Checkout errors, redemption failure rate, gift job lag (all due gifts sent within 15 minutes), support tickets tagged gift</td><td><code>gifts-purchase</code> off stops new sales, and existing gifts still send and redeem. <code>gifts-sending</code> off holds emails.</td></tr>
+      <tr><td>6. First report</td><td>Monthly report with the gifts section</td><td>First month-end after launch</td><td>Step 5</td><td>Finance reconciles against the payment provider</td><td>Fix forward; the ledger keeps the history</td></tr>
+      <tr><td>7. Cleanup</td><td>Remove <code>gifts-purchase</code></td><td>Two weeks after a stable launch</td><td>No rollbacks in those two weeks</td><td>As step 5</td><td>Revert</td></tr>
+    </table></div>
+    <p><strong>Compatibility.</strong> Older apps (the last 4 versions) never get the redeem screen. They see a gift reader as a full reader through the access contract, and gift links open the web redeem page. No forced update. Rolling web deploys overlap for a few minutes, so the paused-for-gift state is only written once the code that reads it is live everywhere. Unleash flips take up to 15 seconds to land. The dev database resets on Sunday nights, so scheduled test gifts on dev need fresh data on Mondays.</p>
+  </section>
+
+  <section>
+    <h2>Communication</h2>
+    <div class="tbl"><table>
+      <tr><th>Part</th><th>Owner</th><th>Reviews or signs off</th><th>Just needs to know</th></tr>
+      <tr><td>Contracts</td><td>Web squad</td><td>Mobile (access, redeem), finance (ledger events)</td><td>Support</td></tr>
+      <tr><td>Lanes A and B</td><td>Web squad</td><td>Web squad peers</td><td>Mobile (for staging redeem)</td></tr>
+      <tr><td>Lane C</td><td>Mobile squad</td><td>Mobile squad peers</td><td>Web squad</td></tr>
+      <tr><td>Lane D</td><td>Web squad</td><td>Support lead</td><td></td></tr>
+      <tr><td>Lane E</td><td>Web squad</td><td>Finance</td><td></td></tr>
+      <tr><td>Launch</td><td>You</td><td>Product (go), support (ready)</td><td>Everyone in the channel</td></tr>
+    </table></div>
+    <ul>
+      <li><strong>Sign-off gates:</strong> G1 needs mobile's and finance's sign-off. G2 needs support's and finance's. G4 needs product's go. Each is one async thread in the channel. Following your profile, a meeting happens only if a gate stalls.</li>
+      <li><strong>Sync points:</strong> two. At G1, mobile and web agree the contracts and pick the target mobile train. At G4, a short go/no-go before buying opens.</li>
+      <li><strong>Status:</strong> weekly in the channel (profile cadence), plus one at each gate. <code>status-update</code> drafts them.</li>
+      <li><strong>Channel:</strong> chat isn't connected, so I couldn't look for an existing one. Proposed name: <code>#epic-gifting</code> (your naming rule), with members from #squad-web and #squad-mobile, plus the support and finance reviewers. Creating it is yours to do (profile: ask). Once the epic exists in Linear, add the channel link to it.</li>
+    </ul>
+    <p class="lbl" style="margin-top:6px">Kickoff post, draft for you to send</p>
+    <pre class="draft">Kicking off gifting: readers buy 3, 6 or 12 months for a friend on the web, the friend gets an email on the chosen date and redeems on the web or in the app.
+
+RFC (approved): rfc.html · Path to live: execution-plan.html
+
+How it goes: contracts first (mobile and finance sign off), then web, mobile, support tooling and the finance report build in parallel. Staff use it for real on the web before launch. We launch when the app release with the redeem screen is in the stores; no hard date.
+
+Involved: #squad-web (gifts, web, support tool, report), #squad-mobile (redeem screen), support (reviews tooling, help articles), finance (ledger and report sign-off).
+
+Questions here in #epic-gifting. Weekly status on the usual day.</pre>
+  </section>
+
+  <section>
+    <h2>Scope</h2>
+    <div class="cards">
+      <div class="card"><h3>In this delivery</h3><p>Everything in the RFC: web buying with scheduling, web and app redemption, queuing behind paid and store time, pause and resume, support tooling, the gifts report section, bounces, chargebacks, data removal.</p></div>
+      <div class="card"><h3>Planned after</h3><p>Nothing the finish line needs. Later ideas, outside this epic: bulk or corporate gifting, gift cards with a money balance.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your review</h2>
+    <ul>
+      <li><strong>Shape:</strong> contracts, then five lanes. Is lane B worth keeping apart from A, or is it one web stream for one squad?</li>
+      <li><strong>Order:</strong> the access answer ships first and alone. Staff go live on the web before the app release.</li>
+      <li><strong>Rollout:</strong> launch waits for the store release. Buying goes 10 %, then 50 %, then everyone.</li>
+      <li><strong>Pitch:</strong> could you say it as written?</li>
+      <li><strong>Ticket cut:</strong> 31 titles. Merge or split anything that doesn't match how the squads work.</li>
+    </ul>
+    <p>Once you approve the titles, <code>write-tickets</code> turns them into draft tickets with context, goal and acceptance criteria.</p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script>
+(async function () {
+  if (!window.mermaid) return;
+  const css = getComputedStyle(document.documentElement);
+  const v = (n) => css.getPropertyValue(n).trim();
+  mermaid.initialize({
+    startOnLoad: false, theme: "base", securityLevel: "strict",
+    fontFamily: "Inter, system-ui, sans-serif",
+    themeVariables: {
+      primaryColor: v("--accent-soft"), primaryTextColor: v("--fg"), primaryBorderColor: v("--accent"),
+      lineColor: v("--muted"), secondaryColor: v("--bg"), tertiaryColor: v("--surface"),
+      clusterBkg: v("--bg"), clusterBorder: v("--line"), edgeLabelBackground: v("--surface"),
+      actorBkg: v("--accent-soft"), actorBorder: v("--accent"), actorTextColor: v("--fg"),
+      signalColor: v("--muted"), signalTextColor: v("--fg"), noteBkgColor: v("--warn-soft"), fontSize: "13px"
+    }
+  });
+  // Measure labels with the real font, or mermaid sizes boxes for the fallback font and clips text.
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  let i = 0;
+  for (const el of document.querySelectorAll("pre.mm")) {
+    try {
+      const { svg } = await mermaid.render("mm" + (i++), el.textContent);
+      const holder = document.createElement("div");
+      holder.innerHTML = svg;
+      el.replaceWith(holder);
+    } catch (e) {
+      el.textContent = "Diagram failed to render.\n\n" + el.textContent;
+    }
+  }
+})();
+</script>
+</body>
+</html>

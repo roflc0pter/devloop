@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gifting Bookshelf · RFC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
+  --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
+  --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+    --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+  --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap { font-size: 13px; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-size: 13px; color: var(--muted); background: var(--bg); }
+.badge { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-acc { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<p class="crumb" style="max-width:980px;margin:0 auto 18px"><a href="../../index.html">devloop examples</a> · <a href="index.html">Gifting Bookshelf walkthrough</a> · real devloop output for a fictional app</p>
+<style>
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.strip { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.num { font: 12px var(--mono); color: var(--muted); margin-right: 6px; }
+td:first-child { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
+.meta td:first-child { font-family: var(--body); font-size: 14px; color: var(--muted); }
+</style>
+<main>
+  <header>
+    <div class="eyebrow">Solution design · RFC · <span class="badge b-good">APPROVED</span></div>
+    <h1>Gifting Bookshelf</h1>
+    <p>How readers buy 3, 6 or 12 months for a friend on the web, how the friend redeems on the web or in the app, and how support and finance handle gifts.</p>
+  </header>
+
+  <div class="tbl"><table class="meta">
+    <tr><td>Status</td><td>APPROVED 2026-11-28</td></tr>
+    <tr><td>Author</td><td>You, drafted with devloop</td></tr>
+    <tr><td>Date</td><td>2026-11-28</td></tr>
+    <tr><td>Affected teams</td><td>Web squad, mobile squad, support, finance</td></tr>
+    <tr><td>Reviewers</td><td>Web lead, mobile lead, support lead, finance (names to fill)</td></tr>
+    <tr><td>Links</td><td><a href="picture.html">The picture</a> · epic: not created yet · <a href="execution-plan.html">path to live</a></td></tr>
+    <tr><td>Revisions</td><td>2026-11-28 first draft · 2026-11-28 finance answers (D13, VAT, expiry), launch timing, approved</td></tr>
+  </table></div>
+
+  <div class="strip">
+    <div><strong>How this RFC was made.</strong> Intake: the brief and <a href="picture.html">the picture</a>, with product's and finance's answers. Drawn from the brief: there's no app code here, so the existing modules are assumed from the profile (Django modular monolith, one app per business area).</div>
+    <div><strong>Triage:</strong> nothing blocking. The quality bar comes from your profile: production-grade, since readers touch all of it.</div>
+    <div><strong>Transition note:</strong> tracker moving from Jira to Linear; gifting tickets go to Linear (BOOK). No migration touches the code this epic changes, as far as the profile says. Code, tracker and chat weren't reachable, so that is unverified.</div>
+  </div>
+
+  <section>
+    <h2><span class="num">01</span>Executive summary</h2>
+    <p>Gifting becomes a new <strong>Gifts</strong> area inside the existing web app. It sells a one-off gift on the web, holds the code, sends the email on the chosen date and turns a redeemed code into <em>gift time</em> on the friend's account. Every reader-facing access check asks one question: does this reader have paid time <em>or</em> gift time right now? That's why old app versions see the friend as a full reader without an update. When the friend already pays, gift time waits until paid time ends: web plans pause and resume afterwards, and store plans run out on their own. Money from gifts goes into its own ledger, which feeds a separate gifts section in the monthly report. The server ships dark first. Web buying and redeeming switch on behind a flag, and the app's redeem screen follows on the next mobile release.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>Context and motivation</h2>
+    <p>Readers can't give Bookshelf to someone else. Personas, journeys, the domain model and the rules are in <a href="picture.html">the picture</a> and aren't repeated here.</p>
+    <div class="cards">
+      <div class="card"><h3>Goals</h3><ul><li>Buy 3, 6 or 12 months on the web, now or for a date.</li><li>Redeem on the web and in the app.</li><li>Nobody pays twice.</li><li>Support can find, resend and cancel.</li><li>Gift sales, revenue and open balance on their own lines in the monthly report.</li></ul></div>
+      <div class="card"><h3>Non-goals</h3><ul><li>Buying gifts in the app.</li><li>Gift cards with a money balance, or custom lengths.</li><li>Bulk or corporate gifting.</li><li>Gifts that renew.</li><li>Changing regular subscription pricing or checkout.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>Proposal</h2>
+    <h3>Use cases it has to carry</h3>
+    <ul>
+      <li>A buyer picks 6 months, writes a message, picks 14 March, pays once and later sees "Sent" on the gift.</li>
+      <li>A new friend opens the link on their phone, creates an account and reads right away.</li>
+      <li>A friend on a monthly web plan redeems. Billing stops at the end of this month, the 6 gift months run, then billing picks up again with a reminder first.</li>
+      <li>A friend paying through the App Store redeems. The gift waits until the store plan ends, and the app says so.</li>
+      <li>Support resends to a corrected address, or cancels an unredeemed gift and the buyer gets a full refund.</li>
+      <li>Finance opens the November report and sees gift sales, refunds, recognised gift revenue, expired gifts and the open balance, apart from subscriptions.</li>
+    </ul>
+
+    <h3>Key decisions</h3>
+    <div class="tbl"><table>
+      <tr><th>ID</th><th>Decision</th><th>Chip</th><th>Why</th><th>Alternative</th></tr>
+      <tr><td>D1</td><td>Gifts is a new area in the existing web app, talking to Subscriptions, Billing, Email and Reporting only through their service functions.</td><td><span class="badge b-good">from you</span></td><td>Your architecture preference: modular monolith, one app per business area. The access check has to run in-process anyway.</td><td>A separate gifting service.</td></tr>
+      <tr><td>D2</td><td>Gifts are bought on the web only, as a one-off charge through the payment provider web subscriptions already use.</td><td><span class="badge b-good">from you</span></td><td>Confirmed after the picture. Store rules and the store's cut rule out in-app buying.</td><td>In-app purchase as a non-renewing product.</td></tr>
+      <tr><td>D3</td><td>One access answer: a reader has full access if they have paid time or gift time now. Every reader-facing check (reading, downloads, offline, paywall) goes through it, and the existing contract the apps read reports gift time as full access.</td><td><span class="badge b-acc">inferred</span></td><td>Old app versions (last 4) must treat a gift reader as a full reader without an update. One answer avoids a gift reader hitting a paywall somewhere that checks "has subscription" directly.</td><td>Let clients ask about gifts separately (breaks old apps).</td></tr>
+      <tr><td>D4</td><td>Gift time starts when the friend's paid time ends.</td><td><span class="badge b-good">from you</span></td><td>Product's answer: nobody pays twice.</td><td>Gift time runs straight away, in parallel with paid time.</td></tr>
+      <tr><td>D5</td><td>For web plans, redeeming pauses renewal at the end of the paid period. Billing resumes when gift time ends, with a reminder email 7 days before the first charge and one-tap cancel.</td><td><span class="badge b-acc">inferred</span></td><td>They're existing subscribers, so ending their plan would turn every gift into churn. The reminder keeps "no surprise charges".</td><td>End the plan at period end and invite them back when the gift runs out.</td></tr>
+      <tr><td>D6</td><td>For App Store and Google Play plans, Bookshelf can't pause billing. The gift is redeemed and queued, and starts once the store plan lapses. At redemption the reader is told how to cancel in store settings. Queued gift time doesn't expire.</td><td><span class="badge b-acc">inferred</span></td><td>Satisfies "nobody pays twice" without control over store billing. The 12-month expiry applies to the code, not to time already redeemed.</td><td>Block redemption for store subscribers until they cancel.</td></tr>
+      <tr><td>D7</td><td>Several gifts on one account queue one after another, in order of redemption.</td><td><span class="badge b-acc">inferred</span></td><td>Follows from "time adds up" in the picture.</td><td>Allow only one gift running or queued at a time.</td></tr>
+      <tr><td>D8</td><td>Gift emails are sent by a recurring job that picks up due gifts every few minutes. Sending is safe to repeat and has a kill switch.</td><td><span class="badge b-acc">inferred</span></td><td>Boring technology first. A sweep survives deploys and restarts, and makes changing the date or cancelling a plain data change.</td><td>A timer per gift, or the email provider's own scheduled send (state would live outside Bookshelf).</td></tr>
+      <tr><td>D9</td><td>The send moment is 08:00 on the chosen date in the buyer's time zone, captured at checkout.</td><td><span class="badge b-acc">inferred</span></td><td>The picture's assumption; the buyer is the one who knows the birthday.</td><td>The recipient's time zone (unknown for new readers).</td></tr>
+      <tr><td>D10</td><td>Codes are random, hard to guess, short enough to type, and arrive as a link too. Redemption attempts are rate limited per account and per network address.</td><td><span class="badge b-acc">inferred</span></td><td>A code is worth money, so guessing must be impractical. The link avoids typing on phones.</td><td>Codes from the payment provider's promotion codes.</td></tr>
+      <tr><td>D11</td><td>A code expires 12 months after the gift email is sent.</td><td><span class="badge b-good">from you</span> <span class="badge b-acc">inferred</span></td><td>Finance set 12 months. Counting from the send date is inferred, so a gift scheduled far ahead keeps its full year.</td><td>12 months from purchase.</td></tr>
+      <tr><td>D12</td><td>Gift money goes into its own append-only ledger: sold, refunded, redeemed, recognised (monthly), expired. The monthly report gets a gifts section built only from it. Regular subscription lines exclude gift payments.</td><td><span class="badge b-good">from you</span> <span class="badge b-acc">inferred</span></td><td>Finance's rule (sales when sold, revenue spread from redemption, open balance) needs events, not one status. The ledger itself is inferred.</td><td>Work the report out from gift statuses at report time (can't rebuild past months).</td></tr>
+      <tr><td>D13</td><td>Revenue for a queued gift is recognised from the day its gift time starts, not the day it was redeemed.</td><td><span class="badge b-good">from you</span></td><td>Confirmed by finance, 2026-11-28.</td><td>Start from the redemption day.</td></tr>
+      <tr><td>D14</td><td>Support works in the existing internal support tool: find a gift by buyer email, recipient email or code; resend, optionally to a new address; cancel with automatic full refund if not redeemed. Every action is logged with who and why, and only support roles can cancel.</td><td><span class="badge b-acc">inferred</span></td><td>Production-grade, so the support UI isn't optional. Refunds move money, so they need an audit trail.</td><td>Support asks engineering to run scripts.</td></tr>
+      <tr><td>D15</td><td>A chargeback on a redeemed gift removes the remaining gift time. On an unredeemed gift it voids the code.</td><td><span class="badge b-acc">inferred</span></td><td>Bought-with-stolen-card gifts are the main fraud path for codes.</td><td>Let the friend keep the time and absorb the loss.</td></tr>
+      <tr><td>D16</td><td>The recipient's email and the message are personal data of someone who isn't a reader. They are kept until the gift is redeemed, cancelled or expired, then removed. The money records stay for finance's retention period.</td><td><span class="badge b-acc">inferred</span></td><td>Data minimisation; finance still needs the amounts.</td><td>Keep everything for the finance retention period.</td></tr>
+    </table></div>
+
+    <h3>Architecture</h3>
+    <div class="panel"><pre class="mm">flowchart LR
+  subgraph Clients
+    Web["Web app"]
+    iOS["iOS app"]
+    And["Android app"]
+  end
+  subgraph Mono["Bookshelf web app (modular monolith)"]
+    Gifts["Gifts (new): gifts, codes, delivery, gift time, ledger"]
+    Access["Access (changed): paid time or gift time"]
+    Subs["Subscriptions (changed): pause and resume web plans"]
+    Billing["Billing (changed): one-off charge, refund"]
+    Email["Email (existing)"]
+    Support["Support tool (changed): gift actions"]
+    Report["Reporting (changed): gifts section"]
+    Job["Recurring job: send due gifts, start queued time, expire codes, recognise revenue"]
+  end
+  Pay["Payment provider"]
+  Mail["Email service"]
+  Web --> Gifts
+  Web --> Access
+  iOS --> Gifts
+  iOS --> Access
+  And --> Gifts
+  And --> Access
+  Gifts --> Billing
+  Gifts --> Subs
+  Gifts --> Email
+  Access --> Subs
+  Access --> Gifts
+  Support --> Gifts
+  Report --> Gifts
+  Job --> Gifts
+  Billing --> Pay
+  Email --> Mail
+  Mail -. bounces .-> Gifts
+  Pay -. chargebacks .-> Billing</pre></div>
+    <p class="cap">Arrows are calls through service functions. Gifts never reads another area's models.</p>
+
+    <h3>Redeeming: where gift time goes</h3>
+    <div class="panel"><pre class="mm">flowchart TD
+  A["Friend enters code or opens link"] --> B{"Code valid?"}
+  B -- "used, cancelled, expired" --> X["Explain why, point to support"]
+  B -- "valid" --> C{"Signed in?"}
+  C -- "no" --> D["Sign in or create account"] --> E
+  C -- "yes" --> E{"Paid time or gift time running?"}
+  E -- "nothing running" --> F["Gift time starts today"]
+  E -- "web plan" --> G["Pause renewal at period end, gift time queued after it"]
+  E -- "store plan" --> H["Gift time queued until the store plan lapses, show how to cancel"]
+  E -- "earlier gift" --> I["Queued after the earlier gift"]
+  F --> L["Ledger: redeemed"]
+  G --> L
+  H --> L
+  I --> L</pre></div>
+
+    <h3>A web subscriber's year with a 6-month gift</h3>
+    <div class="panel"><pre class="mm">stateDiagram-v2
+  [*] --> Active: paying monthly
+  Active --> PauseScheduled: redeems a gift
+  PauseScheduled --> PausedForGift: paid period ends, no charge
+  PausedForGift --> PausedForGift: reminder 7 days before resume
+  PausedForGift --> Active: gift time ends, billing resumes
+  PausedForGift --> Ended: reader cancels during the gift
+  PauseScheduled --> Ended: reader cancels before period end
+  Ended --> [*]</pre></div>
+    <p class="cap">Paused-for-gift is the only new subscription state. Cancelling during a pause keeps the gift time.</p>
+
+    <h3>Money: ledger events and report lines</h3>
+    <div class="panel"><pre class="mm">flowchart LR
+  S["Sold"] --> R1["Gift sales"]
+  S --> OB["Open balance"]
+  RF["Refunded"] --> R2["Gift refunds"]
+  RF --> OB
+  RD["Redeemed"] --> OB2["Moves from unredeemed to redeemed, not yet earned"]
+  RC["Recognised each month of gift time"] --> R3["Gift revenue"]
+  RC --> OB
+  EX["Expired unredeemed"] --> R4["Expired gifts"]
+  EX --> OB</pre></div>
+    <p class="cap">Open balance = sold minus refunded minus recognised minus expired. Expired gifts are booked as income on the expiry date (finance). VAT is charged at sale, based on the buyer's country.</p>
+
+    <h3>Data changes</h3>
+    <div class="panel"><pre class="mm">erDiagram
+  READER ||--o{ GIFT : "buys"
+  GIFT ||--|| GIFT_CODE : "has"
+  GIFT ||--o{ GIFT_DELIVERY : "sent by"
+  GIFT ||--o| GIFT_TIME : "becomes"
+  READER ||--o{ GIFT_TIME : "holds, in queue order"
+  GIFT ||--o{ GIFT_LEDGER_ENTRY : "records money in"
+  GIFT ||--o{ SUPPORT_ACTION : "audited by"
+  GIFT ||--|| PAYMENT : "paid by"
+  READER ||--o| SUBSCRIPTION : "may have"
+  SUBSCRIPTION ||--o{ GIFT_TIME : "paused for"</pre></div>
+    <div class="tbl"><table>
+      <tr><th>Change</th><th>Kind</th><th>Note</th></tr>
+      <tr><td>Gift, code, delivery, gift time, ledger entry, support action</td><td>New</td><td>All owned by Gifts.</td></tr>
+      <tr><td>Subscription: paused-for-gift state</td><td>Additive</td><td>Web plans only. Store plans are untouched.</td></tr>
+      <tr><td>Payment: marked as gift or subscription</td><td>Additive</td><td>Lets the subscription report leave gift payments out.</td></tr>
+      <tr><td>Access contract read by the apps</td><td>Additive</td><td>Gift time counts as full access. New optional fields: source (paid or gift) and end date. Old apps ignore them.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>Who it affects</h2>
+    <div class="tbl"><table>
+      <tr><th>Who</th><th>What changes</th><th>Contracts they use</th></tr>
+      <tr><td>Web squad</td><td>Owns Gifts, the access change, the subscription pause, the buy page, redeem page, gift status page and the recurring job.</td><td>Payment provider, email service, access contract (owner)</td></tr>
+      <tr><td>Mobile squad</td><td>Redeem screen and link handling in iOS and Android. Showing "gift until…" and "starts after your plan" where subscription status is shown today.</td><td>Access contract (additive fields), redeem contract (new)</td></tr>
+      <tr><td>Support</td><td>New gift search, resend and cancel. New help articles: store subscribers, queued gifts, expired codes.</td><td>Support tool</td></tr>
+      <tr><td>Finance</td><td>New gifts section in the monthly report. Subscription lines no longer include gift payments.</td><td>Monthly report</td></tr>
+      <tr><td>Readers</td><td>New buy flow and redeem flow. Web subscribers who redeem see a pause, then a reminder before billing resumes.</td><td>None</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>Alternatives considered</h2>
+    <div class="tbl"><table>
+      <tr><th>Alternative</th><th>Why not</th></tr>
+      <tr><td>Model a gift as a prepaid subscription with a full discount at the payment provider</td><td>Pulls gifts into subscription renewals and reporting, which finance wants kept apart, and makes queuing behind paid time awkward.</td></tr>
+      <tr><td>Use the payment provider's promotion codes as gift codes</td><td>Redemption state, expiry and support actions would live outside Bookshelf. The app would need a provider round trip to redeem.</td></tr>
+      <tr><td>Sell gifts in the app</td><td>Store rules, no native gifting for subscriptions, and the store's cut. Ruled out after the picture.</td></tr>
+      <tr><td>Schedule emails with the email provider</td><td>Changing the date or address, resending and cancelling would mean editing state held by a third party.</td></tr>
+      <tr><td>A separate gifting service</td><td>Against your architecture preference. Access checks would need a network call on every read.</td></tr>
+      <tr><td>End a web plan instead of pausing it</td><td>Every redeemed gift would show as churn, and the reader would have to subscribe again.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>Risks, side effects and rollout</h2>
+    <div class="tbl"><table>
+      <tr><th>Risk or side effect</th><th>Why it matters</th><th>How it's handled</th></tr>
+      <tr><td>Places that check "has a subscription" directly</td><td>A gift reader hits a paywall on downloads, offline reading or some screen nobody remembered.</td><td>D3: one access answer. Find every direct check before gift time goes live, and test a gift-only reader across the app.</td></tr>
+      <tr><td>Old app versions on subscription screens</td><td>A gift reader on an old version may see "Subscribe" or "Manage on web" while having full access.</td><td>Access contract reports full access. Copy on the web gift page explains it. Mobile shows gift details only from the new version on. Accept the cosmetic gap until the support floor moves.</td></tr>
+      <tr><td>Paused web plans in churn and recurring revenue numbers</td><td>Paused subscribers could show up as churned or as lost recurring revenue in existing dashboards and the report.</td><td>Paused-for-gift is its own state. Finance and whoever owns the subscription metrics decide how it counts. Shown in the report as its own count.</td></tr>
+      <tr><td>The subscription report summing all payments</td><td>Gift money would be counted twice, in subscriptions and in gifts.</td><td>Payments marked gift or subscription. The subscription lines filter on it. Compare against one month of real data before launch.</td></tr>
+      <tr><td>Store subscriber never cancels</td><td>The gift sits queued forever, and support gets "where is my gift" tickets.</td><td>Clear message at redemption, gift status in the app, a reminder email after 30 days queued, a help article.</td></tr>
+      <tr><td>Morning send peaks</td><td>Birthdays cluster less, but Christmas and Valentine's pile thousands of sends at 08:00.</td><td>Sweep sends in batches within the email provider's rate limit. A few minutes' spread is fine.</td></tr>
+      <tr><td>Bounced gift emails</td><td>The buyer thinks the gift arrived.</td><td>Bounces mark the delivery bounced, the buyer is emailed to fix the address, and support sees it.</td></tr>
+      <tr><td>Code guessing and resale of stolen-card gifts</td><td>Codes are money.</td><td>D10 and D15: hard-to-guess codes, rate limits, chargebacks remove time, the usual payment fraud checks at purchase.</td></tr>
+      <tr><td>VAT on gifts</td><td>Gift vouchers can be taxed at sale or at redemption depending on country and voucher type. That changes what the report shows when.</td><td>VAT charged at sale based on the buyer's country (finance). Country and tax recorded on the sale and shown in the gifts section.</td></tr>
+      <tr><td>Personal data of non-readers</td><td>Recipient email and message belong to someone who never signed up.</td><td>D16: removed once the gift closes. Covered in the privacy notice.</td></tr>
+      <tr><td>Account deletion</td><td>A buyer deletes their account before the gift is sent. A recipient deletes theirs with gift time left.</td><td>A gift survives its buyer's deletion. Gift time ends with the recipient's account, with no refund, same as paid time.</td></tr>
+      <tr><td>Deploy overlap on the web</td><td>Old and new tasks serve together for a few minutes.</td><td>All changes are additive. The new subscription state is only written once the code that reads it is everywhere.</td></tr>
+    </table></div>
+
+    <h3>Compatibility strategy</h3>
+    <p>Additive only. The access contract keeps its meaning and gains optional fields. Old apps see a gift reader as a full reader and simply can't redeem in-app. The gift link opens the web redeem page on any app version that doesn't handle it. No forced update.</p>
+
+    <h3>Flags</h3>
+    <div class="tbl"><table>
+      <tr><th>Flag</th><th>What it controls</th><th>Targeting</th></tr>
+      <tr><td><code>gifts-purchase</code></td><td>Whether the buy page and entry points show on the web.</td><td>User (staff first), then percentage</td></tr>
+      <tr><td><code>gifts-redeem-app</code></td><td>Whether the app shows its redeem screen and handles gift links. Off means the link falls back to the web.</td><td>App version, user</td></tr>
+      <tr><td><code>gifts-sending</code></td><td>Kill switch for outgoing gift emails. Off holds due gifts, which go out once it's back on.</td><td>Global</td></tr>
+    </table></div>
+
+    <h3>Rollout in one paragraph</h3>
+    <p>Server first and dark: the access change, Gifts, the ledger and the report section ship with every flag off. Next, staff buy and redeem on the web, with emails going to staff addresses. The app's redeem screen rides the next monthly mobile release behind <code>gifts-redeem-app</code>. Public launch, <code>gifts-purchase</code> for readers, waits until that release is out; there is no hard date. Older apps keep using the web fallback. The execution plan sets the order, gates and dates.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span>Open questions</h2>
+    <ol>
+      <li><s>Is there a date to hit, such as Christmas?</s> No hard date: launch when the app redeem screen is out (2026-11-28).</li>
+      <li><s>Finance: does revenue for a queued gift start when its gift time starts?</s> Yes (finance, 2026-11-28).</li>
+      <li><s>Finance: VAT treatment and booking of expired gifts.</s> VAT at sale by buyer's country; expired gifts booked as income on the expiry date (finance, 2026-11-28).</li>
+      <li><s>What happens when the friend already pays?</s> Gift months start when paid time ends (product, 2026-11-28).</li>
+      <li><s>When does gift money count as revenue?</s> Sales when sold, revenue spread from redemption, open balance for unredeemed. Codes expire after 12 months (finance, 2026-11-28).</li>
+      <li><s>Can gifts be bought in the app?</s> No, web only (2026-11-28).</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span>Approvals</h2>
+    <div class="tbl"><table>
+      <tr><th>Team</th><th>Name</th><th>Decision</th><th>Date</th></tr>
+      <tr><td>Web squad</td><td>relayed by you</td><td>approved</td><td>2026-11-28</td></tr>
+      <tr><td>Mobile squad</td><td>relayed by you</td><td>approved</td><td>2026-11-28</td></tr>
+      <tr><td>Support</td><td>relayed by you</td><td>approved</td><td>2026-11-28</td></tr>
+      <tr><td>Finance</td><td>relayed by you</td><td>approved</td><td>2026-11-28</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>References</h2>
+    <ul>
+      <li><a href="picture.html">The picture</a>: personas, domain model, lifecycles, journeys, answered questions.</li>
+      <li>The brief: gifting Bookshelf (3, 6, 12 months, scheduled email, support resend and cancel, separate finance reporting).</li>
+      <li>Code basis: none in reach. Module names come from the profile's architecture preferences.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script>
+(async function () {
+  if (!window.mermaid) return;
+  const css = getComputedStyle(document.documentElement);
+  const v = (n) => css.getPropertyValue(n).trim();
+  mermaid.initialize({
+    startOnLoad: false, theme: "base", securityLevel: "strict",
+    fontFamily: "Inter, system-ui, sans-serif",
+    themeVariables: {
+      primaryColor: v("--accent-soft"), primaryTextColor: v("--fg"), primaryBorderColor: v("--accent"),
+      lineColor: v("--muted"), secondaryColor: v("--bg"), tertiaryColor: v("--surface"),
+      clusterBkg: v("--bg"), clusterBorder: v("--line"), edgeLabelBackground: v("--surface"),
+      actorBkg: v("--accent-soft"), actorBorder: v("--accent"), actorTextColor: v("--fg"),
+      signalColor: v("--muted"), signalTextColor: v("--fg"), noteBkgColor: v("--warn-soft"), fontSize: "13px"
+    }
+  });
+  // Measure labels with the real font, or mermaid sizes boxes for the fallback font and clips text.
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  let i = 0;
+  for (const el of document.querySelectorAll("pre.mm")) {
+    try {
+      const { svg } = await mermaid.render("mm" + (i++), el.textContent);
+      const holder = document.createElement("div");
+      holder.innerHTML = svg;
+      el.replaceWith(holder);
+    } catch (e) {
+      el.textContent = "Diagram failed to render.\n\n" + el.textContent;
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>devloop examples</title>
+<meta name="description" content="Real output from devloop, a Claude Code plugin for discovery, design, planning and delivery.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
+  --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
+  --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+    --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+  --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap { font-size: 13px; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-size: 13px; color: var(--muted); background: var(--bg); }
+.badge { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-acc { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+.crumb { font-size: 13px; color: var(--muted); }
+.crumb a { color: var(--muted); }
+.md { display: flex; flex-direction: column; gap: 12px; }
+.md h1 { font-size: 1.8rem; } .md h2 { font-size: 1.2rem; margin-top: 12px; } .md h3 { font-size: 1rem; margin-top: 8px; }
+.md ul, .md ol { display: block; } .md li { margin: 3px 0; } .md li > ul, .md li > ol { margin-top: 4px; }
+.md table { margin: 4px 0; } .md pre { background: var(--code-bg); padding: 12px; border-radius: 8px; overflow-x: auto; }
+.md blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.step { display: grid; grid-template-columns: 2.4rem 1fr; gap: 14px; align-items: start; }
+.num { font-family: var(--display); font-weight: 600; font-size: 1.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.step-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prompt { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; }
+.prompt::before { content: "you  "; color: var(--accent); font-weight: 500; }
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.answer > * + * { margin-top: 10px; }
+.artifacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.artifacts a { text-decoration: none; font: 13px var(--mono); padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg); }
+.card:hover { border-color: var(--accent); }
+.card .t { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero img { width: 104px; height: 104px; }
+.hero p { margin: 0 auto; }
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+<img src="icon.png" alt="devloop icon: a friendly robot head">
+<h1>devloop</h1>
+<p><b>Discover. Design. Plan. Execute.</b><br>How I deliver software, written down so a coding agent can work the same way.</p>
+<p class="facts" style="justify-content:center"><a href="https://github.com/roflc0pter/devloop">GitHub</a><a href="https://github.com/roflc0pter/devloop#get-started">Get started</a><a href="https://github.com/roflc0pter/devloop/releases">Releases</a></p>
+</section>
+<section>
+<h2>Examples</h2>
+<p>Real output from devloop, for fictional apps, so you can see what it produces before you install it.</p>
+<div class="cards">
+<a class="card" href="examples/gift-subscriptions/index.html"><span class="eyebrow">walkthrough · epic</span><span class="t">Gifting Bookshelf</span><span class="cap">One brief taken from the first prompt to a planned ticket: the verdict, the picture, the RFC, the path to live, tickets, a task plan and a status update, with every prompt shown.</span></a>
+<a class="card" href="examples/book-lending-picture.html"><span class="eyebrow">single page · discovery</span><span class="t">Book club lending</span><span class="cap">The picture devloop drew for the book club example in the README: frame, personas, use cases, entities, lifecycles and journeys.</span></a>
+</div>
+</section>
+</main>
+</body>
+</html>

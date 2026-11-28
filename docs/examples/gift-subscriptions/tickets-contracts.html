@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gifting Bookshelf · contracts tickets</title>
+<meta name="description" content="Ticket drafts devloop wrote for the contracts part of the gifting epic.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
+  --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
+  --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+    --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+  --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap { font-size: 13px; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-size: 13px; color: var(--muted); background: var(--bg); }
+.badge { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-acc { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+.crumb { font-size: 13px; color: var(--muted); }
+.crumb a { color: var(--muted); }
+.md { display: flex; flex-direction: column; gap: 12px; }
+.md h1 { font-size: 1.8rem; } .md h2 { font-size: 1.2rem; margin-top: 12px; } .md h3 { font-size: 1rem; margin-top: 8px; }
+.md ul, .md ol { display: block; } .md li { margin: 3px 0; } .md li > ul, .md li > ol { margin-top: 4px; }
+.md table { margin: 4px 0; } .md pre { background: var(--code-bg); padding: 12px; border-radius: 8px; overflow-x: auto; }
+.md blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.step { display: grid; grid-template-columns: 2.4rem 1fr; gap: 14px; align-items: start; }
+.num { font-family: var(--display); font-weight: 600; font-size: 1.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.step-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prompt { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; }
+.prompt::before { content: "you  "; color: var(--accent); font-weight: 500; }
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.answer > * + * { margin-top: 10px; }
+.artifacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.artifacts a { text-decoration: none; font: 13px var(--mono); padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg); }
+.card:hover { border-color: var(--accent); }
+.card .t { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero img { width: 104px; height: 104px; }
+.hero p { margin: 0 auto; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../../index.html">devloop examples</a> · <a href="index.html">Gifting Bookshelf walkthrough</a></p>
+<article class="md"><h1>Gifting Bookshelf: contracts tickets</h1>
+<p>Draft tickets for refinement. Tracker: Linear, team BOOK (not connected here, so these are Markdown drafts to paste in).
+Belong to: the Contracts part of the <a href="execution-plan.html">path to live</a>. Design: <a href="rfc.html">RFC</a>. Domain: <a href="picture.html">the picture</a>.
+No priority, estimate or assignee: those are set in refinement.</p>
+<hr />
+<h2>BOOK draft 1: Add access source and end date to the access contract</h2>
+<h3>Context</h3>
+<p>Gift time must count as full access everywhere, including on old app versions (RFC §03, D3). Before any gift exists, the access status that web and apps read gains two optional fields, so clients can later show where access comes from and until when. Part of Contracts in the path to live; mobile signs it off at G1.</p>
+<h3>Goal</h3>
+<p>The access status tells every client where a reader's access comes from and when it ends, without changing anything for existing readers.</p>
+<h3>Acceptance criteria</h3>
+<ul>
+<li>[ ] The access status read by web and apps shows a source for the current access: paid for paying readers, none for free readers.</li>
+<li>[ ] The access status shows the date the current access ends; for paying readers it matches their current period end.</li>
+<li>[ ] Every field that existed before keeps the same values for a sample of free, web-paying and store-paying readers on staging.</li>
+<li>[ ] Each of the last 4 iOS and Android app versions shows subscription status and opens books exactly as before.</li>
+<li>[ ] The web app shows subscription status and paywalls exactly as before.</li>
+<li>[ ] The change is written down where the mobile squad reads contracts, and the mobile squad has signed it off.</li>
+</ul>
+<h3>Technical notes</h3>
+<ul>
+<li>Additive only. Old apps must keep working by ignoring the new fields.</li>
+<li>Later, gift time is reported as full access through the existing fields. Clients must never need to check a separate gift field to decide access (RFC D3).</li>
+<li>Rolling deploys overlap for a few minutes, so old and new web tasks serve together.</li>
+</ul>
+<hr />
+<h2>BOOK draft 2: Define the gift redeem contract for web and apps</h2>
+<h3>Context</h3>
+<p>Recipients redeem on the web and in the iOS and Android apps (RFC §03, redeem flow). Mobile builds its redeem screen in parallel with the web, so the contract has to be agreed and testable before real redemption exists. Part of Contracts in the path to live; web and mobile sign it off at G1.</p>
+<h3>Goal</h3>
+<p>Web and mobile agree how a code is checked and redeemed, and mobile can build against it on staging before real gifts exist.</p>
+<h3>Acceptance criteria</h3>
+<ul>
+<li>[ ] The contract describes checking a code: for a valid code, the gift length and the buyer's name and message; otherwise, the reason it can't be used.</li>
+<li>[ ] The contract covers each reason a code can't be used: unknown, already redeemed, cancelled, expired, too many attempts.</li>
+<li>[ ] The contract describes redeeming for a signed-in reader, and that redeeming requires being signed in.</li>
+<li>[ ] The contract describes each redeem result with start and end dates: starts today, queued after a web plan, queued after a store plan, queued after an earlier gift.</li>
+<li>[ ] The contract describes what a gift link carries, and how it opens the app's redeem screen or falls back to the web redeem page.</li>
+<li>[ ] On staging, fixed test codes return each outcome above without real gifts or payments.</li>
+<li>[ ] The web and mobile squads have signed off.</li>
+</ul>
+<h3>Technical notes</h3>
+<ul>
+<li>Redemption attempts are rate limited per account and per network address (RFC D10).</li>
+<li>The buyer's message is free text typed by a stranger to the recipient, so it must be shown as plain text.</li>
+<li>With <code>gifts-redeem-app</code> off, the app doesn't handle gift links and they open the web (RFC §06 flags).</li>
+</ul>
+<hr />
+<h2>BOOK draft 3: Mark payments as gift or subscription</h2>
+<h3>Context</h3>
+<p>Finance wants gift money apart from subscriptions, and the subscription lines must never count gift payments (RFC D12, §06 risk "the subscription report summing all payments"). Marking every payment now unblocks the finance report lane before any gift is sold. Part of Contracts in the path to live.</p>
+<h3>Goal</h3>
+<p>Every payment, past and future, is marked as either a gift or a subscription payment, and today's numbers don't move.</p>
+<h3>Acceptance criteria</h3>
+<ul>
+<li>[ ] Every existing payment is marked as subscription.</li>
+<li>[ ] Every new payment is marked, including payments taken while a deploy is rolling.</li>
+<li>[ ] A refund carries the same mark as the payment it refunds.</li>
+<li>[ ] The monthly report for a past month shows the same subscription totals before and after the change.</li>
+<li>[ ] Readers see no change in receipts or billing history.</li>
+</ul>
+<h3>Technical notes</h3>
+<ul>
+<li>No gift payments exist yet. Anything unmarked counts as subscription until the gift checkout exists.</li>
+<li>Store payments count as subscription; gifts are never sold in the apps (RFC D2).</li>
+</ul>
+<hr />
+<h2>BOOK draft 4: Agree gift ledger events and report lines with finance</h2>
+<h3>Context</h3>
+<p>The gifts section of the monthly report is built only from a gift money ledger (RFC D12, D13, §03 money diagram). Finance has set the rules: sales when sold, revenue spread over gift time from when it starts, unredeemed gifts as an open balance, VAT at sale by buyer country, expired gifts as income on the expiry date. This ticket turns those rules into a list of events and lines that finance signs off. Part of Contracts in the path to live; finance signs it off at G1.</p>
+<h3>Goal</h3>
+<p>Finance and the web squad share one signed-off list of gift money events and report lines, with worked examples, so the ledger and report can be built without coming back with questions.</p>
+<h3>Acceptance criteria</h3>
+<ul>
+<li>[ ] A written list of gift money events: sold, refunded, redeemed, recognised, expired. Each says when it happens and what amounts it records.</li>
+<li>[ ] Sold and refunded events record the buyer's country and the VAT charged.</li>
+<li>[ ] A written list of report lines: gift sales, gift refunds, recognised gift revenue, expired gift income, open balance, VAT by buyer country, and the count of subscribers paused for a gift.</li>
+<li>[ ] The open balance is defined as a formula over the events.</li>
+<li>[ ] Worked examples, each with its month-by-month report lines:</li>
+<li>[ ] Sold in one month, redeemed months later by a new reader.</li>
+<li>[ ] Queued behind a web plan.</li>
+<li>[ ] Queued behind a store plan.</li>
+<li>[ ] Cancelled and refunded before sending.</li>
+<li>[ ] Expired unredeemed after 12 months.</li>
+<li>[ ] Chargeback after redemption.</li>
+<li>[ ] Gift time starting mid-month.</li>
+<li>[ ] Finance has signed off.</li>
+</ul>
+<h3>Technical notes</h3>
+<ul>
+<li>A chargeback after redemption removes the remaining gift time (RFC D15). How that shows in the ledger is finance's call in the examples.</li>
+<li>Revenue for queued gift time starts when the gift time starts, not on the redemption day (D13, confirmed by finance).</li>
+</ul></article>
+</main>
+</body>
+</html>

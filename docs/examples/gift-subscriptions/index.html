@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gifting Bookshelf: a devloop walkthrough</title>
+<meta name="description" content="One feature brief taken through devloop, from the first prompt to a planned ticket, with every prompt and every page it produced.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
+  --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
+  --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+    --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+  --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap { font-size: 13px; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-size: 13px; color: var(--muted); background: var(--bg); }
+.badge { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-acc { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+.crumb { font-size: 13px; color: var(--muted); }
+.crumb a { color: var(--muted); }
+.md { display: flex; flex-direction: column; gap: 12px; }
+.md h1 { font-size: 1.8rem; } .md h2 { font-size: 1.2rem; margin-top: 12px; } .md h3 { font-size: 1rem; margin-top: 8px; }
+.md ul, .md ol { display: block; } .md li { margin: 3px 0; } .md li > ul, .md li > ol { margin-top: 4px; }
+.md table { margin: 4px 0; } .md pre { background: var(--code-bg); padding: 12px; border-radius: 8px; overflow-x: auto; }
+.md blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.step { display: grid; grid-template-columns: 2.4rem 1fr; gap: 14px; align-items: start; }
+.num { font-family: var(--display); font-weight: 600; font-size: 1.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.step-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prompt { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; }
+.prompt::before { content: "you  "; color: var(--accent); font-weight: 500; }
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.answer > * + * { margin-top: 10px; }
+.artifacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.artifacts a { text-decoration: none; font: 13px var(--mono); padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg); }
+.card:hover { border-color: var(--accent); }
+.card .t { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero img { width: 104px; height: 104px; }
+.hero p { margin: 0 auto; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../../index.html">devloop examples</a></p>
+<section>
+<p class="eyebrow">devloop example · real output</p>
+<h1>Gifting Bookshelf</h1>
+<p>One feature brief taken from the first prompt to a planned ticket with devloop: seven prompts, each shown exactly as typed, each answer exactly as devloop gave it, and every page it produced.</p>
+<p class="facts"><span>devloop 1.0.0</span><span>Claude Code 2.1.332</span><span>7 prompts</span><span>about 12 USD of usage</span></p>
+</section>
+<section>
+<h2>The setup</h2>
+<p>Bookshelf is a fictional reading app; nothing about it is real. The workspace held two files and no app code:</p>
+<ul>
+<li><a href="https://github.com/roflc0pter/devloop/blob/main/plugins/devloop/examples/profile.example.yml">devloop's example profile</a> as the user's profile: Slack, Linear, Notion, GitHub, AWS, Unleash and Grafana, none of them connected, so every skill used its fallback.</li>
+<li>A <code>CLAUDE.md</code> saying there is no page-publishing tool, so pages are saved as HTML files and linked to each other. With Artifacts available, devloop publishes the same pages there instead.</li>
+</ul>
+<div class="artifacts"><a href="picture.html">The picture →</a><a href="rfc.html">The RFC →</a><a href="execution-plan.html">The path to live →</a><a href="tickets-contracts.html">The tickets →</a><a href="task-plan.html">The task plan →</a></div>
+</section><section class="step">
+<div class="num">1</div>
+<div class="step-body">
+<h2><code>plan</code></h2>
+<p class="cap">The front door answers in a few lines: what kind of work this is and where it would start.</p>
+<div class="prompt">/devloop:plan Readers should be able to give Bookshelf as a gift: buy 3, 6 or 12 months for a friend, who gets an email with a code to redeem on the web or in the app. Gift buyers can schedule the email for a date, like a birthday. Support needs to resend or cancel a gift, and finance wants gift sales separate from regular subscriptions in the monthly report.</div>
+<div class="answer md"><p><strong>Epic.</strong> It touches payments, scheduled email, redemption on web and in the mobile app, a support tool and the finance report. The mobile part runs on the monthly release train with store review, so the work has to be rolled out in stages, not shipped as one change.</p>
+<p>I'd start with the picture to pin down the domain first: who buys, who redeems, how a gift moves from scheduled to sent, redeemed, cancelled or expired, and what happens when the friend already subscribes. Then the solution design. Go?</p></div>
+
+</div>
+</section>
+<section class="step">
+<div class="num">2</div>
+<div class="step-body">
+<h2><code>discover</code></h2>
+<p class="cap">Discovery draws the picture and keeps only the questions common sense can&#x27;t settle.</p>
+<div class="prompt">Go.</div>
+<div class="answer md"><p>I've drawn the picture, and two questions are left that need answers from product and finance before the design. It's at <a href="picture.html">picture.html</a>. All 9 diagrams passed a parse check with mermaid 11.14 (an existing install outside this repo). The page loads fonts and mermaid from a CDN, so offline the diagrams show as source text.</p>
+<p><strong>What it shows:</strong> four people (gift buyer, recipient, support agent, finance), what each one does, and the things involved (gift, code, gift email, redemption, the months the friend gets). It has three lifecycles: the gift, the gift email, and the gift months on the friend's account. It walks through three journeys: buying a birthday gift, redeeming in the app, and support resending or cancelling. A small diagram shows why the app stores' rules shape the work.</p>
+<p><strong>Questions to take to the owners:</strong></p>
+<ol>
+<li>
+<p><strong>Product:</strong> what happens when the friend already pays for Bookshelf? Do the gift months pause their paid plan or start after it? If they pay through the App Store or Google Play, we can't pause that billing ourselves. My guess: the gift months wait until the paid time ends.</p>
+</li>
+<li>
+<p><strong>Finance:</strong> when does a gift count as revenue: when it's sold, when it's redeemed, or spread over the months? And how should gifts that are never redeemed show up? My guess: sales are reported when sold, revenue is spread over the months from redemption, and unused gifts sit as an open balance.</p>
+</li>
+</ol>
+<p><strong>Main assumptions, which you can flip with one sentence:</strong></p>
+<ul>
+<li>
+<p><strong>Gifts are bought on the web only, and the app only redeems.</strong> This is the one most worth confirming.</p>
+</li>
+<li>
+<p>A gift is a single payment and never renews.</p>
+</li>
+<li>
+<p>Both the buyer and the friend need an account.</p>
+</li>
+<li>
+<p>The email goes out on the morning of the chosen date. Until then the buyer can change the date or the address.</p>
+</li>
+<li>
+<p>Resending uses the same code.</p>
+</li>
+<li>
+<p>Cancelling only works before redemption and refunds the buyer in full.</p>
+</li>
+</ul>
+<p>Since nothing is connected here, I drew this from the brief alone. For the same reason, the check for half-finished migrations couldn't look at code, tracker or chat. That's a gap, not a clean result. The only migration on record is Jira to Linear, which just means the gifting tickets go to Linear.</p>
+<p>Next, take the two questions to their owners. Then the solution design (<code>plan-epic</code>) can start from this page.</p></div>
+<div class="artifacts"><a href="picture.html">The picture →</a></div>
+</div>
+</section>
+<section class="step">
+<div class="num">3</div>
+<div class="step-body">
+<h2><code>plan-epic</code></h2>
+<p class="cap">With the answers in, the solution design: approach, architecture, diagrams and every inferred decision made visible.</p>
+<div class="prompt">Product says: the gift months start when the friend&#x27;s paid time ends, so nobody pays twice. Finance agrees with your guess: report sales when sold, spread revenue over the months from redemption, and keep unredeemed gifts as an open balance; codes expire after 12 months. Your assumptions are fine, gifts are bought on the web only. Go ahead with the solution design.</div>
+<div class="answer md"><p>The RFC is drafted at <a href="rfc.html">rfc.html</a> and needs your review. The picture now shows all three questions as answered and links to the RFC. Every diagram on both pages passed a parse check.</p>
+<p><strong>The design in short:</strong></p>
+<ul>
+<li>
+<p>Gifts becomes a new area inside the existing web app, talking to subscriptions, billing, email and reporting only through their service functions.</p>
+</li>
+<li>
+<p><strong>Every place that checks access asks one question:</strong> does this reader have paid time or gift time? Old app versions keep reading the same answer, so a friend who redeems counts as a full reader without updating the app.</p>
+</li>
+<li>
+<p><strong>"Nobody pays twice" in practice:</strong> a web plan pauses at the end of its paid period, and billing resumes after the gift with a reminder 7 days ahead. App Store and Google Play plans can't be paused by us, so the gift waits until the store plan ends, and the app tells the friend how to cancel it.</p>
+</li>
+<li>
+<p>Gift money goes into its own record of events (sold, refunded, redeemed, recognised, expired). That record alone feeds a gifts section in the monthly report, and the subscription lines leave gift payments out.</p>
+</li>
+<li>
+<p><strong>Three flags:</strong> web buying, the app's redeem screen, and a kill switch for gift emails. The server ships first with everything off, and the app screen rides the next monthly release. On older apps, the gift link opens the web redeem page instead.</p>
+</li>
+</ul>
+<p><strong>Decisions I inferred that you may want to flip:</strong></p>
+<ul>
+<li>
+<p><strong>D5:</strong> pausing a web plan and resuming billing afterwards, instead of ending the plan.</p>
+</li>
+<li>
+<p><strong>D11:</strong> the 12-month code expiry counts from the day the email is sent, not the purchase day.</p>
+</li>
+<li>
+<p><strong>D13:</strong> revenue for a gift that's waiting behind paid time starts when its gift time starts, not on the redemption day.</p>
+</li>
+<li>
+<p><strong>D15:</strong> a chargeback removes the gift time that's left.</p>
+</li>
+</ul>
+<p><strong>Open questions:</strong></p>
+<ol>
+<li>
+<p><strong>Is there a date to hit?</strong> Christmas is four weeks away. That would mean launching on the web only, with the app screen in January. This blocks the execution plan, not the design.</p>
+</li>
+<li>
+<p><strong>Finance:</strong> confirm D13. This blocks approval of the report section.</p>
+</li>
+<li>
+<p><strong>Finance:</strong> how gifts are taxed (VAT) and how expired gifts are booked. This also blocks the report section.</p>
+</li>
+</ol>
+<p>The side-effects table in §06 is the part most worth reading closely. The biggest risks are places in the app that check "has a subscription" directly, and existing churn numbers counting paused web plans as lost subscribers.</p>
+<p>Comment here and I'll update the RFC. Once it's approved, I'll fill in the approvals and offer the execution plan.</p></div>
+<div class="artifacts"><a href="rfc.html">The RFC →</a></div>
+</div>
+</section>
+<section class="step">
+<div class="num">4</div>
+<div class="step-body">
+<h2><code>plan-execution</code></h2>
+<p class="cap">The path to live, in the shape this work needs, with a pitch to walk the team through it and ticket titles.</p>
+<div class="prompt">No hard date: we launch when the app screen is out, not for Christmas. Finance confirms D13, charges VAT at the time of sale based on the buyer&#x27;s country, and books expired gifts as income on the expiry date. The rest stands. Approved, make the execution plan.</div>
+<div class="answer md"><p>I've marked the RFC APPROVED, and the execution plan is ready for your review at <a href="execution-plan.html">execution-plan.html</a>.</p>
+<p><strong>RFC updates:</strong> D13 is now marked as finance's decision. VAT is charged at sale based on the buyer's country, and expired gifts are booked as income on the expiry date. All open questions are struck through with their answers. I filled the approvals table with today's date as relayed by you, since I don't have the reviewers' names. Launch now waits for the app release. All diagrams on the RFC and the plan passed the parse check.</p>
+<p><strong>The plan:</strong></p>
+<ul>
+<li>
+<p><strong>Contracts come first,</strong> with no change in behaviour: what the apps read about access, how a code is redeemed, gift payments marked apart from subscription payments, and the money events finance gets. Mobile and finance sign them off (G1).</p>
+</li>
+<li>
+<p><strong>Then five lanes run side by side:</strong></p>
+</li>
+<li>Web core</li>
+<li>Web screens and emails</li>
+<li>Mobile redeem screen</li>
+<li>Support tooling</li>
+<li>
+<p>Finance report</p>
+</li>
+<li>
+<p><strong>Mobile depends on web in one place:</strong> it needs redeeming to work on staging before it can test end to end.</p>
+</li>
+<li>
+<p><strong>The access change ships first and alone,</strong> before any gift exists, while it can't change anything for readers yet. That's the main risk, so it goes out where a mistake shows up early.</p>
+</li>
+<li>
+<p><strong>Staff use it for real on the web (G2)</strong> before any reader sees it. This requires that support can cancel and refund, and that finance's money totals match the payment provider's.</p>
+</li>
+<li>
+<p><strong>Launch (G4)</strong> happens once the app release with the redeem screen is approved in both stores (G3). Buying then opens to 10 % of readers, then 50 %, then everyone.</p>
+</li>
+<li>
+<p><strong>The finish line</strong> is finance signing off the first monthly report that includes gifts. After that comes cleanup of the launch flags; the switch that pauses gift emails stays on purpose.</p>
+</li>
+</ul>
+<p>The page has 31 ticket titles across the parts. Two things are left for you because chat isn't connected:</p>
+<ul>
+<li>
+<p><strong>Channel:</strong> I couldn't check for an existing one, so I'm proposing <code>#epic-gifting</code>. Creating it is yours to do.</p>
+</li>
+<li>
+<p><strong>Kickoff post:</strong> the page has a draft for you to send.</p>
+</li>
+</ul>
+<p><strong>What I'd most like your eye on:</strong></p>
+<ul>
+<li>
+<p>Should web core and web screens be one stream, since one squad does both?</p>
+</li>
+<li>
+<p>Is the 10 / 50 / 100 % ramp for buying what you want?</p>
+</li>
+<li>
+<p>Does the ticket cut match how the squads work?</p>
+</li>
+</ul>
+<p>Once you approve the titles, I'll write the tickets with <code>write-tickets</code>.</p></div>
+<div class="artifacts"><a href="execution-plan.html">The path to live →</a></div>
+</div>
+</section>
+<section class="step">
+<div class="num">5</div>
+<div class="step-body">
+<h2><code>write-tickets</code></h2>
+<p class="cap">Outcome-only tickets for the first part. The tracker wasn&#x27;t connected, so they came back as drafts to paste in.</p>
+<div class="prompt">Keep web core and web screens as two lanes, the ramp is fine, and the cut matches how we work. Titles approved. Write the tickets for the contracts part.</div>
+<div class="answer md"><p>I've written the four contracts tickets as drafts in <a href="tickets-contracts.html">tickets-contracts</a>, linked from the Contracts card on the path to live. Your profile would create them in Linear (team BOOK) automatically, but Linear isn't connected in this workspace, so they're Markdown for you to paste in.</p>
+<ol>
+<li>
+<p><strong>Add access source and end date to the access contract.</strong> Adds two optional fields to the access status: where access comes from, and when it ends. Existing readers see no change. The last 4 iOS and Android versions are checked, and mobile signs it off.</p>
+</li>
+<li>
+<p><strong>Define the gift redeem contract for web and apps.</strong> Covers:
+   - checking a code, with every reason one can't be used;
+   - redeeming, with the four ways gift time can start;
+   - how gift links open the app or fall back to the web.</p>
+</li>
+</ol>
+<p>It also asks for fixed test codes on staging, so mobile can start before real gifts exist. Web and mobile sign it off.</p>
+<ol start="3">
+<li>
+<p><strong>Mark payments as gift or subscription.</strong> Every past payment becomes "subscription", and refunds take the same mark as their payment. The check is that a past month's subscription totals don't move.</p>
+</li>
+<li>
+<p><strong>Agree gift ledger events and report lines with finance.</strong> The events, the report lines, and a formula for the open balance. It includes seven worked examples (queued behind a web plan, expired, chargeback, gift time starting mid-month, and others), each shown month by month. Finance signs it off.</p>
+</li>
+</ol>
+<p>None of them sets priority, estimate or assignee. No flag is involved, because the contracts don't change behaviour. The tickets for the five lanes and cleanup are still to write whenever you want them.</p></div>
+<div class="artifacts"><a href="tickets-contracts.html">The contracts tickets →</a></div>
+</div>
+</section>
+<section class="step">
+<div class="num">6</div>
+<div class="step-body">
+<h2><code>plan-task</code></h2>
+<p class="cap">An engineer picks up one ticket and gets a one-screen plan before writing code.</p>
+<div class="prompt">/devloop:plan-task I picked up ticket 3, &quot;Mark payments as gift or subscription&quot;. Plan it before I code.</div>
+<div class="answer md"><p>The full plan is long for this page, so it has its own: approach, steps, tests that prove each criterion, and what to check in the real code first.</p></div>
+<div class="artifacts"><a href="task-plan.html">The task plan →</a></div>
+</div>
+</section>
+<section class="step">
+<div class="num">7</div>
+<div class="step-body">
+<h2><code>status-update</code></h2>
+<p class="cap">A few casual lines for the team, built from real progress, as a draft to post.</p>
+<div class="prompt">/devloop:status-update Write a short update for the gifting epic: design approved, path to live agreed, the four contracts tickets are written and ticket 3 is planned. Next is getting the contracts signed off by mobile and finance.</div>
+<div class="answer md"><p>Here's the draft for you to post. Your profile has chat posting set to draft-only, and chat isn't connected anyway. It's meant for <code>#epic-gifting</code> once that channel exists.</p>
+<blockquote>
+<p>Gifting has a plan. The <a href="rfc.html">design</a> is approved, the <a href="execution-plan.html">path to live</a> is agreed, and we launch when the app release with the redeem screen is in the stores, with no hard date. The four contracts tickets are drafted, and the payments ticket is planned and ready to build. Next: mobile signs off the access and redeem contracts, and finance signs off the money events and report lines. Once both are in, all five lanes can start.</p>
+</blockquote>
+<p>Two facts I couldn't check, so the draft is careful about them:</p>
+<ul>
+<li>
+<p><strong>"Drafted", not "in Linear".</strong> The tickets exist only as Markdown in <a href="tickets-contracts.html">tickets-contracts</a>, since Linear isn't connected. Once you've pasted them in, you can link them from the update.</p>
+</li>
+<li>
+<p><strong>The channel doesn't exist yet.</strong> If you post this before creating <code>#epic-gifting</code>, the kickoff post on the path-to-live page should go first, so this update has something to follow.</p>
+</li>
+</ul></div>
+
+</div>
+</section><section>
+<h2>What it didn't do</h2>
+<p>It didn't build anything: there is no Bookshelf code to change. On a real repo the next steps are building the ticket, <code>self-review</code> before peers see the pull request, <code>qa</code> with evidence, and <code>rollout</code> step by step.</p>
+<p><a href="https://github.com/roflc0pter/devloop#get-started">Install devloop and try it on your own work →</a></p>
+</section>
+</main>
+</body>
+</html>

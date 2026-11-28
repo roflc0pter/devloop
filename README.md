@@ -8,7 +8,7 @@ devloop is a Claude Code plugin. It gives you a visual picture of the problem, a
 
 <p align="center"><img src="docs/examples/book-lending-picture.png" alt="Part of a picture devloop drew: the frame, the personas and the entity diagram for book lending in a book club app" width="760"></p>
 
-<p align="center"><sub>Part of the picture devloop drew for the book club example below (<a href="docs/examples/book-lending-picture.html">the whole page</a>, open it in a browser).</sub></p>
+<p align="center"><sub>Part of the picture devloop drew for the book club example below (<a href="https://roflc0pter.github.io/devloop/examples/book-lending-picture.html">the whole page</a>). For a complete run from the first prompt to a planned ticket, see <a href="https://roflc0pter.github.io/devloop/examples/gift-subscriptions/">the Gifting Bookshelf walkthrough</a>.</sub></p>
 
 ## Why
 
