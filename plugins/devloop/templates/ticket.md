@@ -4,7 +4,7 @@ If the profile's `tracker` has its own ticket template, fill that template and k
 
 ```markdown
 ## Context
-Two to four short lines: why this exists, what it belongs to, links to the RFC section and the plan milestone.
+Two to four short lines: why this exists, what it belongs to, links to the RFC section and the part of the plan it belongs to.
 
 ## Goal
 One sentence: the outcome when this is done.

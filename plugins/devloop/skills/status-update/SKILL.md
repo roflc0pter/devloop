@@ -14,7 +14,7 @@ Read first: [principles.md](../../foundation/principles.md), the execution plan,
 
 From the capabilities, not from memory:
 
-- Tickets per milestone and their state (`tracker`).
+- Tickets per part of the plan and their state (`tracker`).
 - PRs merged and open since the last update (`code-host`).
 - QA verdicts and open findings.
 - Rollout step and its last signals.
@@ -29,7 +29,7 @@ A few lines, in this order: where we are, what moved, blockers named as blockers
 > Contracts are in, so web and mobile have started. Backend is about halfway; search filters merged this week. One open question for the payments team about refund events, waiting on their reply. Next: first test-environment rollout early next week.
 
 - Casual, plain language. No ticket dumps, no IDs unless the channel's habit is to use them; link instead.
-- A milestone boundary gets one extra line on what that milestone delivered.
+- When a milestone or stage completes, one extra line on what it delivered.
 
 ## 3. Post
 

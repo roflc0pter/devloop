@@ -18,20 +18,20 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 
 ## 2. Write each draft
 
-- **Context:** two to four lines. Why, what it belongs to, links to the RFC section and the milestone.
+- **Context:** two to four lines. Why, what it belongs to, links to the RFC section and the part of the plan it belongs to.
 - **Goal:** one sentence.
 - **Acceptance criteria:** observable behaviour, one per line. Include the flag-off AC when a flag is involved, and a compatibility AC when older clients matter.
 - **Technical notes:** only when there is a constraint the engineer can't discover alone.
 
 No file names, functions, libraries or payload shapes. If you catch yourself writing one, it belongs in `plan-task`.
 
-Cleanup tickets from the plan's cleanup milestone are written too, so they exist from day one.
+Cleanup tickets from the plan's cleanup step are written too, so they exist from day one.
 
 ## 3. Show, then create
 
 Show all drafts at once, compactly. Then follow `actions.post-to-tracker`, `ask` when unset:
 
-- `auto`: create them, link each to the epic and the milestone (as the tracker models it), and list the created keys as links.
+- `auto`: create them, link each to the epic and its part of the plan (as the tracker models it), and list the created keys as links.
 - `ask`: name the tracker and project they will go to, and create them only after a yes to creating them. Approving the drafts is not that yes.
 - `draft-only`, `never`, or no tracker capability: hand them over as Markdown and say which of these applied.
 

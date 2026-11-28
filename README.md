@@ -15,7 +15,7 @@ Most spec-driven tools ask dozens of questions at the wrong stage: which validat
 | Entry | `start` | Discovery at the right size, then the epic or task path |
 | Discovery | `discover` | The picture: personas, use cases, entity and state diagrams, journeys, and only the questions common sense can't settle |
 | Solution design | `plan-epic` | An RFC with architecture, diagrams and visible decisions |
-| Execution | `plan-execution` | Milestones, parallel lanes, rollout, communication, ticket titles |
+| Execution | `plan-execution` | The path to live you can pitch: steps, stages, lanes or milestones as the work needs, rollout, communication, ticket titles |
 | | `write-tickets` | Draft tickets with context, goal and observable ACs, for the team to refine |
 | | `plan-task` | One ticket, one screen: approach, steps, tests, flag notes |
 | | `self-review` | A fresh reviewer agent and a fixer agent, up to five rounds, real code-host reviews |

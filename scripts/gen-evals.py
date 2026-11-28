@@ -91,8 +91,14 @@ CASES = [
     ("plan-execution-contracts-first", "The RFC for subscription pause is approved. Summary: the subscription service gets a PAUSED state and a pause window; billing skips paused periods; web and mobile show pause and resume; support tooling can pause; a flag 'subscription-pause' gates it; mobile ships on a two-week release train and old app versions must keep working. Make the execution plan.", [
         skill_fired("plan-execution"),
         llm("contracts-first-titles-only", """
-            PASS if the plan has a contracts milestone (API, type or event changes with no behaviour change) before parallel lanes for backend, web and mobile, a rollout that ships the server dark before clients and flags, accounts for the mobile release train and old versions, includes a communication part, proposes ticket titles without full ticket content, and stops for the user's review of the plan.
+            PASS if the plan starts with a contracts step (API, type or event changes with no behaviour change, as a milestone, stage or first step) before parallel lanes for backend, web and mobile, a rollout that ships the server dark before clients and flags, accounts for the mobile release train and old versions, includes a communication part, proposes ticket titles without full ticket content, and stops for the user's review of the plan.
             FAIL if it writes full tickets, goes on to write tickets without the user's review, or turns the flag on before clients can handle the new state."""),
+    ]),
+    ("plan-execution-fits-small-work", "The design for this is approved: librarians can export the list of overdue loans as a CSV from the admin page. One engineer, web and backend in one repo, behind a flag 'overdue-export', continuous deploys. Make the execution plan so I can walk my lead through it.", [
+        skill_fired("plan-execution"),
+        llm("shape-fits-and-pitches", """
+            PASS if the plan is a short ordered path sized to one engineer, without bootstrap, contracts or cleanup milestones or parallel lanes it doesn't need, includes the flag rollout, and gives a short pitch the engineer could say to their lead.
+            FAIL if it forces a multi-milestone structure or parallel lanes onto this work, or writes full tickets."""),
     ]),
     ("write-tickets-outcome-only", "Approved titles for the contracts milestone: 1) Subscription API exposes the paused state and pause window. 2) Subscription events carry the paused state. Write the tickets.", [
         skill_fired("write-tickets"),

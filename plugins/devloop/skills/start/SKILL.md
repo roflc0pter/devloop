@@ -31,7 +31,7 @@ Run `discover` at that size before anything else. The picture doesn't depend on 
 
 | Signal | Path |
 |---|---|
-| Several milestones, teams, repos or a rollout across clients | Epic: `plan-epic`, then `plan-execution` |
+| Several stages, teams, repos or a rollout across clients | Epic: `plan-epic`, then `plan-execution` |
 | One piece of work one person can deliver | Task: `plan-task` |
 | Could go either way (a coding challenge, a mid-sized feature) | Check `preferences.paths`. If there is no entry, ask once, after the picture |
 

@@ -18,7 +18,7 @@ Each stage owns its decisions and hands the rest down. Never make a lower stage'
 |---|---|---|
 | `discover` | Who the users are, what they do, the domain model, the rules in the brief | Everything about the solution |
 | `plan-epic` | Architecture style, framework, module boundaries, state model, scope in and out, quality bar, compatibility strategy, which flags exist | Order, ticket cut, endpoint shapes, libraries, validation rules |
-| `plan-execution` | Milestones and their goals, what unblocks parallel work, lanes, rollout sequence, communication, ticket titles | Ticket content, how each piece is built |
+| `plan-execution` | The path to live in the shape the work needs (steps, stages, lanes or milestones), what unblocks parallel work, rollout sequence, communication, ticket titles | Ticket content, how each piece is built |
 | `write-tickets` | Ticket content: context, goal, observable ACs | How it is built |
 | `plan-task` | Endpoint shape, libraries, validation, wiring, tests, where the flag check sits | Nothing; this is the bottom |
 
@@ -65,7 +65,7 @@ Run [transition-scan.md](transition-scan.md) at the start of `discover`, `plan-e
 | Stage | Rollout responsibility |
 |---|---|
 | `plan-epic` | Compatibility strategy (additive contracts, versioning, forced update), which flags exist |
-| `plan-execution` | Flag sequence against each repo's release cycle, preconditions per step, a cleanup milestone |
+| `plan-execution` | Flag sequence against each repo's release cycle, preconditions per step, a cleanup step when flags or old paths remain |
 | `write-tickets` | ACs for the flag-off state, cleanup tickets |
 | `plan-task` | Where the flag check sits, how the old path keeps working |
 | `self-review` | Older clients and deploy overlap still work, flag-off path intact |
