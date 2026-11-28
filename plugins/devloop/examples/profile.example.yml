@@ -1,0 +1,88 @@
+# Example devloop profile. Copy to ~/.config/devloop/profile.yml, or run setup-profile.
+# Every value here is fictional. No field ever holds a secret value.
+version: 1
+
+capabilities:
+  chat:          { tool: slack, via: mcp, ref: slack }
+  tracker:       { tool: linear, via: mcp, ref: linear, notes: "Team key BOOK" }
+  docs:          { tool: notion, via: mcp, ref: notion }
+  code-host:     { tool: github, via: cli, ref: gh }
+  hosting:       { tool: aws-ecs, via: cli, ref: aws, notes: "Profile 'bookshelf-dev' for dev, 'bookshelf-prod' is read-only" }
+  flags:         { tool: unleash, via: api, ref: "https://unleash.bookshelf.example/api" }
+  observability: { tool: grafana, via: mcp, ref: grafana }
+  data-access:   { tool: postgres, via: cli, ref: psql, notes: "Read-only replica on staging; no direct production access" }
+  browser:       { tool: browser-extension, via: mcp, ref: browser }
+  publish:       { tool: artifacts, via: mcp, ref: artifacts }
+  secrets:       { tool: 1password, via: cli, ref: op }
+
+environments:
+  dev:        { access: free, urls: { app: "https://dev.bookshelf.example", admin: "https://admin.dev.bookshelf.example" } }
+  staging:    { access: ask }
+  production: { access: read-only, writes: never }
+
+credentials:
+  dev-admin-token:     { how: "make dev-token ROLE=admin", scope: dev, policy: auto }
+  staging-admin-token: { how: "op://Engineering/staging-admin/token", scope: staging, policy: ask }
+  dev-test-password:   { how: "op://Engineering/dev-test-users/password", scope: dev, policy: auto }
+
+personas:
+  reader:  { user: rina.reader@bookshelf.example, env: dev, credential: dev-test-password }
+  support: { user: sol.support@bookshelf.example, env: dev, credential: dev-test-password }
+  admin:   { user: ada.admin@bookshelf.example, env: dev, credential: dev-admin-token }
+
+actions:
+  post-to-tracker: auto
+  post-to-chat: draft-only
+  post-pr-review: auto
+  push-to-pr: auto
+  create-channel: ask
+  merge-pr: never
+
+preferences:
+  stack: ["Python 3.12", "Django for the web app, FastAPI for small services", "PostgreSQL", "React with TypeScript"]
+  architecture: ["Modular monolith, one Django app per business area", "Apps talk through service functions, never each other's models"]
+  principles: ["Small pull requests", "Tests for every behaviour change", "Boring technology first"]
+  quality_bar: "Production-grade for anything readers touch; prototypes may skip the admin UI"
+  writing: ["Plain English", "Lead with the outcome"]
+  paths: { coding-challenge: ask, single-ticket: task }
+
+review:
+  rubric: ["CONTRIBUTING.md", "docs/decisions/", ".devloop/review-checklist.md"]
+  learned: ".devloop/review-patterns.md"
+  max_rounds: 5
+
+release:
+  web:    { cycle: "daily, weekdays only", deploy_overlap: true, notes: "Rolling deploys: old and new tasks serve traffic together for a few minutes" }
+  mobile: { cycle: "monthly", store_review: "1-3 days", adoption_lag: "about 3 weeks to 80 %", support_floor: "the last 4 versions", force_update: false }
+
+flags:
+  how_to_read: "Unleash API, project bookshelf"
+  how_to_flip: "Unleash API on dev; staging and production through the Unleash UI"
+  policy: { dev: auto, staging: ask, production: ask }
+  targeting: [user, percentage, app-version]
+  prod_rollout: advisory
+
+observability:
+  how_to_query: "Grafana MCP: Loki for logs, Prometheus for metrics; always filter by env label"
+  dashboards: { web: "https://grafana.bookshelf.example/d/web-overview" }
+
+communication:
+  teams:
+    web:    { channel: "#squad-web" }
+    mobile: { channel: "#squad-mobile" }
+  epic_channel: { naming: "#epic-{epic-slug}" }
+  status_cadence: weekly
+  sync_style: "async first, meetings only at sign-off gates"
+
+transitions:
+  - what: "tracker: Jira to Linear"
+    state: "new work in Linear, older epics still in Jira"
+    affects: [tracker]
+    noted: 2026-10-01
+    recheck: 2027-01-15
+
+notes:
+  dev:
+    - "The dev database is reset every Sunday night; create fresh test data on Mondays"
+  rollout:
+    - "Unleash clients poll every 15 seconds, so a flip takes up to that long to land"
