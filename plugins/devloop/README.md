@@ -1,4 +1,4 @@
-<p align="center"><img src=".claude-plugin/icon.png" alt="devloop icon: a friendly robot head" width="112"></p>
+![devloop icon: a friendly robot head](.claude-plugin/icon-128.png)
 
 <h1 align="center">devloop</h1>
 
@@ -39,7 +39,7 @@ Skills never name a product. A personal profile maps each capability to the tool
 
 ## What it runs and touches
 
-devloop is Markdown skills plus two agents (a read-only reviewer and a fixer that never merges). It ships no MCP servers, no hooks and no scripts of its own, and sends no data anywhere. It works through the tools you already have connected, under the limits your profile sets: per environment and per action, `auto`, `ask` or `never`. Your profile lives on your machine at `~/.config/devloop/profile.yml` and never stores secret values, only where a secret lives. Pages it publishes may load the mermaid library from cdnjs to draw diagrams.
+devloop is Markdown skills plus two agents (a read-only reviewer and a fixer that never merges). It ships no MCP servers, no hooks and no scripts of its own, and sends no data anywhere. It works through the tools you already have connected, under the limits your profile sets: per environment and per action, `auto`, `ask` or `never`. Your profile lives on your machine at `~/.config/devloop/profile.yml` and never stores secret values, only where a secret lives. Pages it publishes load their fonts from Google Fonts and may load the mermaid library from cdnjs to draw diagrams.
 
 ## Links
 
