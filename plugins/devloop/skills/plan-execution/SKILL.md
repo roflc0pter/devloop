@@ -38,7 +38,7 @@ Build the table from the RFC's compatibility strategy and flags, timed against e
 
 Scale it to the epic. A solo project gets a few lines.
 
-- **Channel:** look for an existing epic channel (link on the epic ticket, then a chat search for the epic key or name). Found: use it and read its recent history. Not found: propose one using `communication.epic_channel.naming`, with members from the teams involved. Creating a channel follows `actions.create-channel`, `ask` by default. Draft the kickoff post: what, the RFC link, milestones, who's involved, where questions go. Record the channel in the plan, and on the epic ticket following `actions.post-to-tracker` (with `draft-only` or `never`, give the user the line to add).
+- **Channel:** look for an existing epic channel (link on the epic ticket, then a chat search for the epic key or name). Found: use it and read its recent history. No `chat` capability: ask the user for the channel and hand every post below to them as a draft. Not found: propose one using `communication.epic_channel.naming`, with members from the teams involved. Creating a channel follows `actions.create-channel`, `ask` by default. Draft the kickoff post: what, the RFC link, milestones, who's involved, where questions go. Record the channel in the plan, and on the epic ticket following `actions.post-to-tracker` (with `draft-only` or `never`, give the user the line to add).
 - **Who per milestone:** owners, reviewers of contracts, people who only need to know.
 - **Sign-off gates:** "contracts need mobile's sign-off before their lane starts". Gates sit in the plan, not in footnotes.
 - **Sync points:** only where a gate or a live dependency needs one. No default meeting cadence.

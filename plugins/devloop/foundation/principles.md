@@ -39,6 +39,7 @@ An unmet requirement is a blocker and is called one. It never sits in a list of 
 ## Boundaries
 
 - Follow the profile's policies for every credential, environment and outward action. See [profile-schema.md](profile-schema.md).
+- A missing or unreachable capability uses its fallback from [capabilities.md](capabilities.md). Say which fallback was used.
 - Never store a secret value anywhere. Store where to fetch it.
 - Never write to the profile without the user's yes.
 - Outward actions (posting, flipping flags, creating channels, merging) are `ask` unless the profile says otherwise.

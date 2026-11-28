@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Goal: each step happens on purpose, with its precondition checked, its signals watched and a rollback ready.
 
-Read first: [principles.md](../../foundation/principles.md), the rollout section of the execution plan, and the profile's `flags`, `release`, `environments`, `observability`, `notes`.
+Read first: [principles.md](../../foundation/principles.md), the rollout section of the execution plan, and the profile's `flags`, `release`, `environments`, `observability`, `notes`. A missing `flags`, `hosting` or `observability` capability uses its fallback from [capabilities.md](../../foundation/capabilities.md).
 
 ## 1. Where are we
 
@@ -31,11 +31,11 @@ The step's policy is the strictest of `environments.<env>.access`, `environments
 | Production, unless `flags.prod_rollout` is `auto` (unset means `advisory`) | Prepare it and hand it to the user to perform; continue once they confirm |
 | `never` or `read-only` | Hand it to the user |
 | `ask`, or no policy set | Show it, do it after a yes |
-| `auto` or `free` | Do it, then report |
+| `auto` or `free` | Do it through `flags`, then report. No `flags` capability: hand it to the user |
 
 ## 4. Watch
 
-For the window the plan names (or 15 minutes when it doesn't), check the signals: error rates, latency, the domain metrics the plan lists, crash rate per client version. Compare with the same window before the step.
+For the window the plan names (or 15 minutes when it doesn't), check the signals: error rates, latency, the domain metrics the plan lists, crash rate per client version. Compare with the same window before the step. No `observability` capability: name each query or dashboard and ask the user to run it and report the numbers.
 
 Remember that flag changes take time to reach running services; read the profile `notes` for how long.
 
