@@ -1,6 +1,8 @@
-# devloop
+<p align="center"><img src="plugins/devloop/.claude-plugin/icon.png" alt="devloop icon: a friendly robot head" width="112"></p>
 
-**Discover. Design. Plan. Execute.** How I deliver software, written down so a coding agent can work the same way.
+<h1 align="center">devloop</h1>
+
+<p align="center"><b>Discover. Design. Plan. Execute.</b><br>How I deliver software, written down so a coding agent can work the same way.</p>
 
 devloop is a Claude Code plugin. It gives you a visual picture of the problem, an RFC where every inferred decision is visible and easy to flip, a plan for the path to live that you can walk your team through, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It learns your tools, your access limits and your preferences through a personal profile, so it works on any stack.
 
