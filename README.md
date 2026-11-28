@@ -83,13 +83,13 @@ The skills are written in neutral steps ("run an independent review", "publish t
 
 ## Evals
 
-Every promise in this README has an eval case that checks it: few questions, outcome-only tickets, no secrets in the profile, draft-only chat, advisory production rollout, the profile's tools instead of assumed ones.
+Every promise in this README has an eval case that checks it: few questions, outcome-only tickets, no secrets in the profile, nothing written without your yes, draft-only chat, advisory production rollout (also when the profile doesn't set it), the per-project override, the profile's tools instead of assumed ones.
 
 ```bash
-claude plugin eval plugins/devloop
+claude plugin eval plugins/devloop --allow-tools Write Edit Bash
 ```
 
-Cases live in `plugins/devloop/evals/`, generated from `scripts/gen-evals.py`. Two fictional stacks in `fixtures/profiles/` check that the skills follow the profile instead of assuming tools. Each case also runs once without the plugin, so the report shows what devloop changes.
+Cases live in `plugins/devloop/evals/`, generated from `scripts/gen-evals.py`. Fictional stacks in `fixtures/profiles/`, validated by CI and read by the generator, check that the skills follow the profile instead of assuming tools. Each case also runs once without the plugin, so the report shows what devloop changes.
 
 ## Contributing
 

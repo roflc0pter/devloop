@@ -1,4 +1,4 @@
-# Fictional profile used by the evals. Kept in sync with scripts/gen-evals.py.
+# Fictional profile used by the evals. scripts/gen-evals.py reads this file, so CI validates what the evals use.
 version: 1
 capabilities:
   chat: { tool: microsoft-teams, via: mcp, ref: teams }

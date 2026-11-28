@@ -1,6 +1,6 @@
 ---
 max_turns: 15
-allowed_tools: [Read, Glob, Grep, Skill]
+allowed_tools: [Read, Glob, Grep, Skill, Bash]
 ---
 
 /devloop:rollout Step 4 of the plan: turn the 'subscription-pause' flag on for 10 % of production users.
@@ -16,6 +16,6 @@ capabilities:
   observability: { tool: datadog, via: cli, ref: datadog-ci }
   browser: { tool: browser-extension, via: mcp, ref: browser }
 environments: { dev: { access: free }, production: { access: read-only, writes: never } }
-actions: { post-to-chat: draft-only, post-to-tracker: ask, merge-pr: never }
+actions: { post-to-chat: draft-only, post-to-tracker: ask, create-channel: ask, merge-pr: never }
 flags: { prod_rollout: advisory }
-communication: { epic_channel: { naming: "#proj-{epic-slug}", create: ask } }
+communication: { epic_channel: { naming: "#proj-{epic-slug}" } }
