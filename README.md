@@ -4,6 +4,10 @@
 
 devloop is a Claude Code plugin. It gives you a visual picture of the problem, an RFC where every inferred decision is visible and easy to flip, a plan for the path to live that you can walk your team through, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It learns your tools, your access limits and your preferences through a personal profile, so it works on any stack.
 
+<p align="center"><img src="docs/examples/book-lending-picture.png" alt="Part of a picture devloop drew: the frame, the personas and the entity diagram for book lending in a book club app" width="760"></p>
+
+<p align="center"><sub>Part of the picture devloop drew for the book club example below (<a href="docs/examples/book-lending-picture.html">the whole page</a>, open it in a browser).</sub></p>
+
 ## Why
 
 I built devloop to transfer what I know about building software into the AI I work with. I believe effective and efficient collaboration with an LLM comes down to three things: **a good prompt, the right context and relevant data**. The skills and agents provide the prompts. The profile, pictures, decisions, plans and review patterns build context over time. The codebase, tickets, connected tools, tests and runtime evidence provide the data. Together they bring the right experience into the work at the right time, instead of making the agent start from a blank conversation every time.
