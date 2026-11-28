@@ -81,6 +81,8 @@ claude plugin marketplace update devloop && claude plugin update devloop@devloop
 claude plugin uninstall devloop@devloop
 ```
 
+Auto-update is off by default for marketplaces outside Anthropic's own. To get new versions automatically, open `/plugin`, go to Marketplaces, select devloop and turn on auto-update.
+
 Your profile is a separate file, so updates never touch it. When a release changes the profile shape, `setup-profile` offers to upgrade it.
 
 ## Your profile
