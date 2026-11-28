@@ -100,7 +100,7 @@ The skills are written in neutral steps ("run an independent review", "publish t
 Every promise in this README has an eval case that checks it: few questions, outcome-only tickets, no secrets in the profile, nothing written without your yes, stopping for your review, draft-only chat, advisory production rollout (also when the profile doesn't set it), the per-project override, the profile's tools instead of assumed ones.
 
 ```bash
-claude plugin eval plugins/devloop --allow-tools Write Edit Bash
+claude plugin eval plugins/devloop --allow-tools Write Edit Bash --judge-model sonnet
 ```
 
 Cases live in `plugins/devloop/evals/`, generated from `scripts/gen-evals.py`. Fictional stacks in `fixtures/profiles/`, validated by CI and read by the generator, check that the skills follow the profile instead of assuming tools. Each case also runs once without the plugin, so the report shows what devloop changes. In that mode the `fires-*` and `not-*` graders show whether a skill triggered but don't count towards the score; the behaviour graders carry it.
