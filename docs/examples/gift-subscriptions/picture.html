@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gifting Bookshelf · the picture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
+  --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
+  --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+    --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+  --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap { font-size: 13px; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-size: 13px; color: var(--muted); background: var(--bg); }
+.badge { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-acc { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<p class="crumb" style="max-width:980px;margin:0 auto 18px"><a href="../../index.html">devloop examples</a> · <a href="index.html">Gifting Bookshelf walkthrough</a> · real devloop output for a fictional app</p>
+<style>
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.card h3 { font-size: .95rem; }
+.note { background: var(--warn-soft); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+.q { border-left: 3px solid var(--accent); }
+</style>
+<main>
+  <header>
+    <div class="eyebrow">Discovery · the picture · questions answered 2026-11-28</div>
+    <h1>Gifting Bookshelf</h1>
+    <p>What gifting is about, who touches it and how a gift moves from purchase to redemption, before anyone designs a solution. Drawn from the brief, not from code: there is no app code in reach.</p>
+    <p class="cap">Next: <a href="rfc.html">the solution design (RFC)</a>.</p>
+  </header>
+
+  <div class="note">
+    <strong>Transition scan.</strong> In transition: the tracker is moving from Jira to Linear (new work in Linear). Effect on this work: tickets for gifting go to Linear, team BOOK. Nothing else is mid-move as far as the profile says. Code, tracker and chat are not connected here, so those fingerprints were not checked; that is a gap, not a clean result.
+  </div>
+
+  <section>
+    <h2>Frame</h2>
+    <div class="cards">
+      <div class="card"><span class="badge b-acc" style="align-self:start">Problem</span><p>A reader who loves Bookshelf has no way to give it to someone else.</p></div>
+      <div class="card"><span class="badge b-good" style="align-self:start">Wanted</span><p>Buy 3, 6 or 12 months for a friend, delivered by email on a chosen day, redeemable on the web or in the app.</p></div>
+      <div class="card"><span class="badge b-bad" style="align-self:start">Must not</span><p>Charge anyone on repeat without asking, or blur gift money into the subscription numbers.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who uses it</h2>
+    <div class="cards">
+      <div class="card"><h3>Gift buyer</h3><p>A reader buying time for a friend. Needs to pick a length, add a message, choose the day it arrives, and trust it got there.</p></div>
+      <div class="card"><h3>Recipient</h3><p>The friend. May be brand new to Bookshelf or already reading. Needs a code that just works, on whatever device they use.</p></div>
+      <div class="card"><h3>Support agent</h3><p>Fixes things when a gift goes wrong: wrong address, lost email, a buyer who changed their mind.</p></div>
+      <div class="card"><h3>Finance</h3><p>Needs gift sales on their own lines in the monthly report, apart from regular subscriptions.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What they do with it</h2>
+    <div class="panel"><pre class="mm">flowchart LR
+  Buyer((Gift buyer))
+  Friend((Recipient))
+  Agent((Support agent))
+  Fin((Finance))
+
+  subgraph Give["Giving"]
+    u1(["Choose 3, 6 or 12 months"])
+    u2(["Add recipient and message"])
+    u3(["Pick the send date"])
+    u4(["Pay once"])
+    u5(["See the gift's status"])
+    u6(["Change date or address before it is sent"])
+  end
+
+  subgraph Get["Receiving"]
+    u7(["Get the gift email"])
+    u8(["Redeem on the web"])
+    u9(["Redeem in the app"])
+    u10(["Read with gift time"])
+  end
+
+  subgraph Help["Support"]
+    u11(["Find a gift"])
+    u12(["Resend the email"])
+    u13(["Cancel and refund"])
+  end
+
+  subgraph Money["Reporting"]
+    u14(["See gift sales apart in the monthly report"])
+  end
+
+  Buyer --- u1 & u2 & u3 & u4 & u5 & u6
+  Friend --- u7 & u8 & u9 & u10
+  Agent --- u11 & u12 & u13
+  Fin --- u14</pre></div>
+    <p class="cap">Buying happens on the web only (see assumptions). Redeeming works on both.</p>
+  </section>
+
+  <section>
+    <h2>The world it works in</h2>
+    <div class="panel"><pre class="mm">erDiagram
+  READER ||--o{ GIFT : "buys"
+  GIFT ||--|| GIFT_CODE : "is unlocked by"
+  GIFT ||--o{ GIFT_EMAIL : "is delivered by"
+  GIFT }o--|| GIFT_LENGTH : "is for"
+  GIFT ||--|| PAYMENT : "is paid by"
+  GIFT ||--o| REFUND : "may be refunded by"
+  GIFT ||--o| REDEMPTION : "ends in"
+  READER ||--o{ REDEMPTION : "redeems"
+  REDEMPTION ||--|| GIFT_TIME : "grants"
+  READER ||--o{ GIFT_TIME : "reads with"
+  READER ||--o| SUBSCRIPTION : "may also have"
+  GIFT ||--o{ SUPPORT_ACTION : "is handled through"
+  PAYMENT }o--|| MONTHLY_REPORT : "shows up in"
+  REFUND }o--|| MONTHLY_REPORT : "shows up in"</pre></div>
+    <p class="cap">Existing today: Reader, Subscription, Payment, Refund, Monthly report. New with gifting: everything else. A recipient is a Reader once they redeem; before that the gift only knows their email address.</p>
+  </section>
+
+  <section>
+    <h2>How things change state</h2>
+    <h3>A gift</h3>
+    <div class="panel"><pre class="mm">stateDiagram-v2
+  [*] --> Scheduled: buyer pays
+  Scheduled --> Scheduled: buyer changes date or address
+  Scheduled --> Sent: send date arrives
+  Sent --> Sent: support resends
+  Sent --> Redeemed: recipient enters the code
+  Scheduled --> Cancelled: support cancels, buyer refunded
+  Sent --> Cancelled: support cancels, buyer refunded
+  Sent --> Expired: 12 months pass unused
+  Redeemed --> [*]
+  Cancelled --> [*]
+  Expired --> [*]</pre></div>
+
+    <h3>The gift email</h3>
+    <div class="panel"><pre class="mm">stateDiagram-v2
+  [*] --> Waiting: gift created
+  Waiting --> Delivered: sent on the date
+  Waiting --> Bounced: address rejected
+  Bounced --> Waiting: address fixed
+  Delivered --> Delivered: resent
+  Waiting --> Withdrawn: gift cancelled
+  Delivered --> [*]
+  Withdrawn --> [*]</pre></div>
+
+    <h3>Gift time on the recipient's account</h3>
+    <div class="panel"><pre class="mm">stateDiagram-v2
+  [*] --> Queued: redeemed while paid or earlier gift time runs
+  [*] --> Active: redeemed, nothing else running
+  Queued --> Active: that time ends
+  Active --> Ended: months used up
+  Ended --> [*]: back to free, invited to subscribe</pre></div>
+    <p class="cap">Gift time starts when the friend's paid time ends, so nobody pays twice (answered, question 1).</p>
+  </section>
+
+  <section>
+    <h2>Key journeys</h2>
+    <h3>1. Buy a birthday gift</h3>
+    <div class="panel"><pre class="mm">sequenceDiagram
+  actor Buyer as Gift buyer
+  participant Web as Bookshelf web
+  participant Pay as Payment provider
+  participant BS as Bookshelf
+  participant Mail as Email
+  actor Friend as Recipient
+  Buyer->>Web: Pick 6 months, friend's email, message, 14 March
+  Web->>Pay: Charge once
+  Pay-->>Web: Paid
+  Web->>BS: Create gift and code, status Scheduled
+  BS->>Mail: Receipt to buyer
+  Note over BS: Waits until 14 March
+  BS->>Mail: Gift email with code
+  Mail->>Friend: Happy birthday, here are 6 months
+  BS->>Mail: Your gift was sent, to buyer</pre></div>
+
+    <h3>2. Redeem in the app</h3>
+    <div class="panel"><pre class="mm">sequenceDiagram
+  actor Friend as Recipient
+  participant App as Bookshelf app
+  participant BS as Bookshelf
+  Friend->>App: Open the link or enter the code
+  App->>BS: Is this code valid?
+  alt Valid
+    BS-->>App: 6 months, from your friend
+    Friend->>App: Sign in or create an account
+    App->>BS: Redeem for this reader
+    BS-->>App: Gift time active until 14 September
+    App-->>Friend: Start reading
+  else Used, cancelled or expired
+    BS-->>App: Why it can't be used
+    App-->>Friend: Explain and point to support
+  end</pre></div>
+
+    <h3>3. Support fixes a gift</h3>
+    <div class="panel"><pre class="mm">sequenceDiagram
+  actor Buyer as Gift buyer
+  actor Agent as Support agent
+  participant BS as Bookshelf
+  participant Pay as Payment provider
+  participant Mail as Email
+  Buyer->>Agent: My friend never got it / I want my money back
+  Agent->>BS: Find gift by buyer or recipient email
+  alt Resend
+    Agent->>BS: Resend, optionally to a corrected address
+    BS->>Mail: Same code, again
+  else Cancel
+    Agent->>BS: Cancel (only if not redeemed)
+    BS->>BS: Void the code
+    BS->>Pay: Refund buyer in full
+    BS->>Mail: Cancellation note to buyer
+  end
+  BS->>BS: Record who did what and when</pre></div>
+  </section>
+
+  <section>
+    <h2>Where things live</h2>
+    <div class="panel"><pre class="mm">flowchart LR
+  subgraph Ours["Bookshelf"]
+    Web["Web app"]
+    Core["Gifts, codes, reader accounts"]
+    Admin["Support tool"]
+    Report["Monthly report"]
+  end
+  subgraph Stores["App stores, their rules"]
+    iOS["iOS app"]
+    Android["Android app"]
+  end
+  Pay["Payment provider"]
+  Mail["Email service"]
+  Web --> Core
+  iOS --> Core
+  Android --> Core
+  Admin --> Core
+  Core --> Report
+  Web --> Pay
+  Core --> Mail</pre></div>
+    <p class="cap">The store boundary matters: the apps ship monthly through store review, old versions stay around for weeks, and store rules shape what the app may sell. That is why buying is web only and redemption in the app arrives later than on the web.</p>
+  </section>
+
+  <section>
+    <h2>Rules the brief sets</h2>
+    <div class="cards">
+      <div class="card"><h3>Gifts</h3><ul><li>Lengths are 3, 6 or 12 months.</li><li>The recipient gets an email with a code.</li><li>The buyer can schedule the email for a date.</li></ul></div>
+      <div class="card"><h3>Redemption</h3><ul><li>Works on the web.</li><li>Works in the app.</li></ul></div>
+      <div class="card"><h3>Support and finance</h3><ul><li>Support can resend a gift.</li><li>Support can cancel a gift.</li><li>Gift sales sit apart from regular subscriptions in the monthly report.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Assumed, unless you say otherwise</h2>
+    <ul>
+      <li><strong>Gifts are bought on the web only.</strong> App stores don't support gifting subscriptions well and take a cut; the app only redeems. Confirmed.</li>
+      <li>A gift is a one-off payment. Nobody is charged again when gift time ends; the recipient drops to free and is invited to subscribe.</li>
+      <li>The buyer needs a Bookshelf account, so support can find the gift and the buyer can see its status.</li>
+      <li>The recipient needs an account to redeem, and can create one during redemption.</li>
+      <li>One code, one redemption. A reader can redeem several gifts; the time adds up.</li>
+      <li>The email goes out on the morning of the chosen date in the buyer's time zone. Without a date, it goes out right away.</li>
+      <li>The buyer can change the date or the recipient's address until the email is sent. Cancelling goes through support.</li>
+      <li>Resend uses the same code. Cancel works only before redemption, voids the code and refunds the buyer in full. After redemption it's an ordinary refund case.</li>
+      <li>Codes expire 12 months after the gift email is sent (finance, answered). Counting from the send date, not the purchase, so a gift scheduled far ahead keeps its full year.</li>
+      <li>The usual payment fraud checks apply to gift purchases; cancelling covers the rest.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <div class="card q">
+      <span class="badge b-good" style="align-self:start">Product · 1 · answered</span>
+      <p><strong>What happens when the recipient already pays for Bookshelf?</strong> Does gift time pause their paid plan, or start after it? And if they pay through the App Store or Google Play, Bookshelf can't pause that billing, so do we let them redeem anyway?</p>
+      <p class="cap">Why it matters: it decides the gift time lifecycle, the redemption journey and whether the existing subscription changes at all. <strong>Answer (product):</strong> gift months start when the friend's paid time ends, so nobody pays twice.</p>
+    </div>
+    <div class="card q">
+      <span class="badge b-good" style="align-self:start">Finance · 2 · answered</span>
+      <p><strong>When does a gift count as revenue in the monthly report: when it's sold, when it's redeemed, or spread over the months it covers?</strong> And how should unredeemed or expired gifts show up?</p>
+      <p class="cap">Why it matters: "separate lines" is clear, but which events feed those lines changes the report and the money side of the entity diagram. <strong>Answer (finance):</strong> report sales when sold, spread revenue over the gift months from redemption, keep unredeemed gifts as an open balance. Codes expire after 12 months.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Words used here</h2>
+    <div class="tbl"><table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Gift</td><td>One purchase of 3, 6 or 12 months for one recipient.</td></tr>
+      <tr><td>Gift code</td><td>What the recipient enters, or opens as a link, to claim the gift.</td></tr>
+      <tr><td>Send date</td><td>The day the gift email goes out. Chosen by the buyer, or right away.</td></tr>
+      <tr><td>Redeem</td><td>Claim a gift on a reader account, which turns it into gift time.</td></tr>
+      <tr><td>Gift time</td><td>Months of full access on the recipient's account, paid for by someone else.</td></tr>
+      <tr><td>Resend</td><td>Send the same gift email again, possibly to a corrected address.</td></tr>
+      <tr><td>Cancel</td><td>Void an unredeemed gift and refund the buyer.</td></tr>
+    </table></div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
+<script>
+(async function () {
+  if (!window.mermaid) return;
+  const css = getComputedStyle(document.documentElement);
+  const v = (n) => css.getPropertyValue(n).trim();
+  mermaid.initialize({
+    startOnLoad: false, theme: "base", securityLevel: "strict",
+    fontFamily: "Inter, system-ui, sans-serif",
+    themeVariables: {
+      primaryColor: v("--accent-soft"), primaryTextColor: v("--fg"), primaryBorderColor: v("--accent"),
+      lineColor: v("--muted"), secondaryColor: v("--bg"), tertiaryColor: v("--surface"),
+      clusterBkg: v("--bg"), clusterBorder: v("--line"), edgeLabelBackground: v("--surface"),
+      actorBkg: v("--accent-soft"), actorBorder: v("--accent"), actorTextColor: v("--fg"),
+      signalColor: v("--muted"), signalTextColor: v("--fg"), noteBkgColor: v("--warn-soft"), fontSize: "13px"
+    }
+  });
+  // Measure labels with the real font, or mermaid sizes boxes for the fallback font and clips text.
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  let i = 0;
+  for (const el of document.querySelectorAll("pre.mm")) {
+    try {
+      const { svg } = await mermaid.render("mm" + (i++), el.textContent);
+      const holder = document.createElement("div");
+      holder.innerHTML = svg;
+      el.replaceWith(holder);
+    } catch (e) {
+      el.textContent = "Diagram failed to render.\n\n" + el.textContent;
+    }
+  }
+})();
+</script>
+</body>
+</html>

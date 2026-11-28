@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gifting Bookshelf · task plan</title>
+<meta name="description" content="The task plan devloop wrote for one gifting ticket.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
+  --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
+  --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+    --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161e; --surface: #1a1f2a; --fg: #e4e8f0; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cf5; --accent-soft: #232d48; --good: #4cc9a3; --good-soft: #16332b;
+  --warn: #f0b45a; --warn-soft: #3a2d17; --bad: #f3877d; --bad-soft: #3b1f1d; --code-bg: #222938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 70ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap { font-size: 13px; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-size: 13px; color: var(--muted); background: var(--bg); }
+.badge { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-good { background: var(--good-soft); color: var(--good); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-acc { background: var(--accent-soft); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+.crumb { font-size: 13px; color: var(--muted); }
+.crumb a { color: var(--muted); }
+.md { display: flex; flex-direction: column; gap: 12px; }
+.md h1 { font-size: 1.8rem; } .md h2 { font-size: 1.2rem; margin-top: 12px; } .md h3 { font-size: 1rem; margin-top: 8px; }
+.md ul, .md ol { display: block; } .md li { margin: 3px 0; } .md li > ul, .md li > ol { margin-top: 4px; }
+.md table { margin: 4px 0; } .md pre { background: var(--code-bg); padding: 12px; border-radius: 8px; overflow-x: auto; }
+.md blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.step { display: grid; grid-template-columns: 2.4rem 1fr; gap: 14px; align-items: start; }
+.num { font-family: var(--display); font-weight: 600; font-size: 1.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.step-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prompt { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; }
+.prompt::before { content: "you  "; color: var(--accent); font-weight: 500; }
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.answer > * + * { margin-top: 10px; }
+.artifacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.artifacts a { text-decoration: none; font: 13px var(--mono); padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg); }
+.card:hover { border-color: var(--accent); }
+.card .t { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero img { width: 104px; height: 104px; }
+.hero p { margin: 0 auto; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../../index.html">devloop examples</a> · <a href="index.html">Gifting Bookshelf walkthrough</a></p>
+<article class="md"><h1>Plan: mark payments as gift or subscription</h1>
+<p>There's no app code in this workspace, so this plan comes from the ticket, the RFC and your stack (Django, PostgreSQL, one app per business area). Step 0 checks my assumptions against the real billing code before anything else. No migration touches billing, as far as the profile says; I couldn't confirm that in code.</p>
+<p><strong>Criteria (all <code>open</code>)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Criterion</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Every existing payment is marked as subscription</td>
+<td>open</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Every new payment is marked, including payments taken mid-deploy</td>
+<td>open</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>A refund carries the same mark as its payment</td>
+<td>open</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>A past month's subscription totals are the same before and after</td>
+<td>open</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Readers see no change in receipts or billing history</td>
+<td>open</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Approach</strong>
+- Add a required <code>kind</code> field to Payment (<code>subscription</code> or <code>gift</code>) with a database-level default of <code>subscription</code>. In PostgreSQL that makes existing rows read as subscription with no backfill. It also covers rows written by old tasks during a rolling deploy.
+- A refund doesn't get its own mark. It reads the mark of the payment it belongs to, so the two can never disagree.
+- The monthly report's subscription lines filter on <code>kind = subscription</code>.</p>
+<p><strong>Steps</strong>
+0. <strong>Check the code:</strong>
+   - where Payment and Refund live, and that every refund points to its payment;
+   - every path that creates a payment: web checkout, renewal webhooks, store receipt sync, admin or data scripts;
+   - where the monthly report sums payments: the database, or an export from the payment provider.</p>
+<p>If the report reads the provider export, step 3 moves there.
+1. <strong>Field and migration:</strong> <code>PaymentKind</code> choices and <code>kind</code> with <code>db_default="subscription"</code> (Django 5+), not null.
+2. <strong>Service functions:</strong> the billing service that creates payments takes <code>kind</code>, defaulting to subscription, so existing callers don't change. Refund exposes its payment's kind. Gift checkout passes <code>gift</code> later (lane A).
+3. <strong>Report:</strong> the subscription lines filter on subscription. Nothing else in the report changes.
+4. <strong>Check on the staging replica (read-only):</strong> last month's subscription totals before and after. The numbers go in the PR as evidence for criterion 4.</p>
+<p><strong>Tests</strong>
+- <strong>Criteria 1 and 2:</strong> a row inserted with raw SQL, without the column (as old code would write it), reads back as subscription. One test per real creation path from step 0 confirms the result is subscription.
+- <strong>Criterion 3:</strong> refunding a subscription payment reports subscription, and refunding a gift payment reports gift.
+- <strong>Criterion 4:</strong> report test with mixed fixtures: gift payments and their refunds are left out of the subscription lines, and subscription totals match the all-subscription baseline. Plus the staging comparison from step 4.
+- <strong>Criterion 5:</strong> the existing receipt and billing-history tests pass unchanged, and neither shows the mark.</p>
+<p><strong>Flags and rollout</strong>
+- No flag: nothing changes for anyone until gift checkout exists.
+- One small PR: the migration runs before the new code, and old tasks keep inserting safely thanks to the database default.
+- Rollback is reverting the code. The column can stay, since it's harmless.</p>
+<p><strong>Risks</strong>
+- <strong>Payments written outside the service function</strong> (provider sync jobs, scripts) would skip the new parameter. The database default covers them, and step 0 lists them.
+- <strong>The report reading the provider export instead of the database.</strong> Step 0 settles it before any code.</p>
+<p>One thing before "go": I can't build this here because there's no code in this workspace. On "go", point me at the repo with the billing app and I'll start with step 0.</p></article>
+</main>
+</body>
+</html>
