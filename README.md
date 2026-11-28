@@ -1,14 +1,20 @@
 # devloop
 
-How I deliver software, from the first look at a problem to a staged rollout, written down so a coding agent can work the same way.
+**Discover. Design. Plan. Execute.** How I deliver software, written down so a coding agent can work the same way.
 
-devloop is a Claude Code plugin. You give it context, data and a good prompt; it gives you a visual picture of the problem, an RFC where every inferred decision is visible and easy to flip, a plan for the path to live that you can walk your team through, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It learns your tools, your access limits and your preferences through a personal profile, so it works on any stack.
+devloop is a Claude Code plugin. It gives you a visual picture of the problem, an RFC where every inferred decision is visible and easy to flip, a plan for the path to live that you can walk your team through, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It learns your tools, your access limits and your preferences through a personal profile, so it works on any stack.
 
 ## Why
 
-I have been building software for more than ten years. Over that time my way of working settled into a shape, and most of it was learned the hard way: projects that ran long because nobody drew the picture first, migrations that stalled halfway, decisions that surfaced only in review, releases that had to be rolled back. After each of those I looked back at what actually worked and kept it.
+I built devloop to transfer what I know about building software into the AI I work with. I believe effective and efficient collaboration with an LLM comes down to three things: **a good prompt, the right context and relevant data**. The skills and agents provide the prompts. The profile, pictures, decisions, plans and review patterns build context over time. The codebase, tickets, connected tools, tests and runtime evidence provide the data. Together they bring the right experience into the work at the right time, instead of making the agent start from a blank conversation every time.
 
-What came out of that is a handful of habits I follow every day:
+The process underneath it is simple:
+
+**Discover. Design. Plan. Execute.**
+
+Discovery creates a shared picture of the problem. Design makes the important decisions and their trade-offs visible. Planning turns the solution into a path the team can follow. Execution builds, reviews, tests and rolls it out, while feeding what was learned back into the next cycle.
+
+More than ten years of building software have given me a handful of habits I follow every day:
 
 - **Understand before designing.** Draw who is involved, what they do and how things change state, before anyone talks about endpoints or libraries.
 - **Make decisions visible.** Every call I make gets its reason and an alternative, so people can disagree early instead of in review.
@@ -18,7 +24,7 @@ What came out of that is a handful of habits I follow every day:
 - **Review my own work first.** An independent read before I ask a colleague for their time.
 - **Test what users see, with evidence.** Then roll out in steps I can take back.
 
-Coding agents didn't make these habits obsolete. They made them more valuable, because an agent repeats whatever process it is given, good or bad. There are many ways to work with one: from no process at all, a plain "finish ticket X", to writing a full specification up front and having it filled in. devloop is my everyday process, handed to the agent: it gets the context and the data, decides what it can with its reasoning on display, asks only what changes the result, and stops wherever a person should look.
+Coding agents make these habits reusable. devloop gives the agent the relevant part of the process for the job in front of it: enough direction to work well, enough context to stay consistent and enough evidence to check the result. It decides what it can with its reasoning on display, asks only what changes the result, and stops wherever a person should look.
 
 It isn't meant to be the one right way. It is the way that works for me, and the profile adapts it to your tools and habits. If parts of it fit how you work, take those.
 
@@ -26,13 +32,13 @@ It isn't meant to be the one right way. It is the way that works for me, and the
 
 | Phase | Skill | What you get |
 |---|---|---|
-| Entry | `plan` | A few lines on what kind of work it is and where to start, then the epic or task path |
-| Discovery | `discover` | The picture: personas, use cases, entity and state diagrams, journeys, and only the questions common sense can't settle |
-| Solution design | `plan-epic` | An RFC with architecture, diagrams and visible decisions |
-| Execution | `plan-execution` | The path to live you can pitch: steps, stages, lanes or milestones as the work needs, rollout, communication, ticket titles |
+| Discover | `plan` | A few lines on what kind of work it is and where to start, then the epic or task path |
+| | `discover` | The picture: personas, use cases, entity and state diagrams, journeys, and only the questions common sense can't settle |
+| Design | `plan-epic` | An RFC with architecture, diagrams and visible decisions |
+| Plan | `plan-execution` | The path to live you can pitch: steps, stages, lanes or milestones as the work needs, rollout, communication, ticket titles |
 | | `write-tickets` | Draft tickets with context, goal and observable ACs, for the team to refine |
 | | `plan-task` | One ticket, one screen: approach, steps, tests, flag notes |
-| | `self-review` | A fresh reviewer agent and a fixer agent, up to five rounds, real code-host reviews |
+| Execute | `self-review` | A fresh reviewer agent and a fixer agent, up to five rounds, real code-host reviews |
 | | `learn-from-review` | Peer review conventions turned into rules self-review checks next time |
 | | `qa` | Browser checks for what users see, automation around it, an evidence page, findings on the ticket |
 | | `rollout` | Step by step, with preconditions, signals and rollback. Advisory on production by default |
