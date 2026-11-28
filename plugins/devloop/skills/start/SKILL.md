@@ -1,6 +1,6 @@
 ---
 name: start
-description: Front door for any new piece of work, whether an epic to lead, a coding challenge, a feature brief or a single ticket. Runs discovery at the size the input deserves, then routes to solution design (plan-epic) or task planning (plan-task). Use when the user hands over something new and asks where to begin, says "let's start on this", pastes a brief, challenge or ticket, or asks how to approach a piece of work.
+description: Front door for any new piece of work, whether an epic to lead, a coding challenge, a feature brief or a single ticket. Runs discovery at the size the input deserves, then routes to solution design (plan-epic) or task planning (plan-task). Use when the user hands over something new and asks where to begin, says "let's start on this", pastes a brief, challenge or ticket, or asks how to approach a piece of work. Also use when the user hands over a multi-part brief to build and no picture, RFC or plan exists for it yet, before writing any code.
 argument-hint: "<brief, ticket link or challenge text>"
 ---
 
