@@ -8,7 +8,7 @@ argument-hint: "<PR link or number>"
 
 Goal: peers only see a PR that already does what the ticket asks, breaks nothing nearby, and follows the team's conventions.
 
-Read first: [principles.md](../../foundation/principles.md), the profile's `review` and `actions.post-pr-review`, and [the agent adapter](../../adapters/claude-code.md) for how agents are spawned.
+Read first: [principles.md](../../foundation/principles.md), the profile's `review`, `actions.post-pr-review` and `actions.push-to-pr`, and [the agent adapter](../../adapters/claude-code.md) for how agents are spawned.
 
 ## 1. Gather
 
@@ -23,7 +23,7 @@ Up to `review.max_rounds` (default 5) rounds:
 
 1. **Reviewer** (the `reviewer` agent). Give it the ACs, the diff and the rubric. Never give it the implementer's reasoning or your own opinion; its read must not be anchored. It returns findings, each marked `important` or `nit`, with file and line.
 2. **Post** the findings as a real review on the PR, following `actions.post-pr-review`. When that is `ask`, show them first.
-3. **Fixer** (the `fixer` agent, or the main session when findings are few). Address each finding: fix it, or reply with why it stays. Reply on each comment and resolve it.
+3. **Fixer** (the `fixer` agent, or the main session when findings are few). Give it both policies. It addresses each finding: fix it, or reply with why it stays. Pushing follows `actions.push-to-pr`, replying and resolving follow `actions.post-pr-review`, both `ask` when unset: show them and act after a yes.
 4. **Next round** only when the reviewer reported at least one `important` finding. Nits are fixed or answered, but they never start another round.
 
 Stop when a round has no important findings, or the cap is reached.

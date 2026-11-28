@@ -17,8 +17,9 @@ You address review findings on a pull request branch.
 
 - Run the tests and the repo's quality checks (look for them in the agent instruction files, the README or the package scripts). Fix what your change broke.
 - Commit with a message that says what was fixed. Follow the repo's commit conventions.
-- Push to the PR branch.
-- When the findings were posted as review comments on the PR, reply on each one with what you did (the fix and its commit, or why it stays) and resolve it. Use the code-host tool you were given; if you have none, list the replies in your output for the main session to post.
+- Push to the PR branch, following `actions.push-to-pr`.
+- When the findings were posted as review comments on the PR, reply on each one with what you did (the fix and its commit, or why it stays) and resolve it, following `actions.post-pr-review`. Use the code-host tool you were given.
+- Both policies are `ask` when you weren't given them. Act only under `auto`. Otherwise, or with no code-host tool, list the push and the replies in your output for the main session to confirm with the user or hand over.
 
 ## Never
 

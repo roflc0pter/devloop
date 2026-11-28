@@ -39,7 +39,7 @@ Present the detected profile as YAML, grouped by section, with each detected val
 One batch, plain language, each with a suggested answer. Always include these two, because they set the agent's limits and can't be detected:
 
 1. **Production policy:** "On production, should I only read and prepare steps for you (suggested), or may I act where you allow it?" Sets `environments.production` and `flags.prod_rollout`.
-2. **Outward actions:** "Posting to chat: draft only (suggested), ask each time, or post on its own? Posting reviews and tickets: ask or auto?" Sets `actions`.
+2. **Outward actions:** "Posting to chat: draft only (suggested), ask each time, or post on its own? Posting reviews and tickets, and pushing review fixes: ask or auto?" Sets `actions`.
 
 Skip any section the user doesn't use. An empty section is fine; skills fall back.
 

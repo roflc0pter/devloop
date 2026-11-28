@@ -34,6 +34,7 @@ actions:
   post-to-tracker: auto
   post-to-chat: draft-only
   post-pr-review: auto
+  push-to-pr: auto
   create-channel: ask
   restart-services: never
   merge-pr: never
