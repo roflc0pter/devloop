@@ -1,6 +1,6 @@
 ---
 name: self-review
-description: Reviews the user's own pull request before peers see it, using two independent agents, a reviewer that starts fresh and posts a real code-host review, and a fixer that addresses, replies and resolves, for up to five rounds. Always checks that the change does what the ticket asks and that other code paths touching the changed code still behave, plus the user's own rubric. Use when a PR is open and the user wants it reviewed before asking colleagues, says "review my PR", "self-review" or "get this ready for review".
+description: Reviews the user's own pull request before peers see it, using two independent agents, a reviewer that starts fresh and whose findings are posted as a real code-host review, and a fixer that addresses, replies and resolves, for up to five rounds. Always checks that the change does what the ticket asks and that other code paths touching the changed code still behave, plus the user's own rubric. Use when a PR is open and the user wants it reviewed before asking colleagues, says "review my PR", "self-review" or "get this ready for review".
 argument-hint: "<PR link or number>"
 ---
 

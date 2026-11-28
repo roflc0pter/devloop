@@ -7,7 +7,7 @@ One personal file that tells every skill about the user's tools, access, prefere
 | File | Purpose |
 |---|---|
 | `~/.config/devloop/profile.yml` | The user's profile |
-| `<repo>/.devloop.local.yml` | Optional per-project override, merged on top. Must be gitignored |
+| `<repo>/.devloop.local.yml` | Optional per-project override, merged on top one level deep: an entry in the override (a capability, an environment, a credential) replaces the same entry in the profile, a scalar section replaces the profile's, and everything else is kept. Must be gitignored |
 
 Read both at the start of a skill. Keys in the project file win. If neither exists, suggest `setup-profile` once and continue with fallbacks.
 
@@ -42,7 +42,7 @@ Three values everywhere a policy appears:
 | `ask` | Ask every time, with the exact action shown |
 | `never` | Don't do it, and don't offer to |
 
-`draft-only` is allowed for chat posts: prepare the message, never send it.
+`draft-only` works for any posting action: prepare the message, the comment or the ticket, never send it. It is the suggested default for chat.
 
 Defaults when a policy is missing: reading is `auto` on non-production environments and `ask` on production; every outward action is `ask`; `merge-pr` is `never`.
 
