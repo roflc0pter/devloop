@@ -8,9 +8,9 @@ Skills never name a product. They name a capability, and the profile maps it to 
 | `tracker` | Read and write tickets, epics, checklists | Jira, Linear, GitHub Issues, GitLab Issues, Azure Boards |
 | `docs` | Read specs and decision records, publish long-form docs | Confluence, Notion, Google Docs, a docs folder in the repo |
 | `code-host` | PRs, reviews, CI status, code search across repos | GitHub, GitLab, Bitbucket, Azure Repos |
-| `hosting` | Deploys, logs, release state, process health | Heroku, Render, Kubernetes, Fly.io, AWS, Vercel |
-| `flags` | Read and change feature flags and their targeting | LaunchDarkly, Unleash, Amplitude Experiment, Flagsmith, homegrown |
-| `observability` | Metrics, logs, traces, dashboards, alerts | Datadog, New Relic, Grafana, Sentry, Honeycomb |
+| `hosting` | Deploys, logs, release state, process health | Kubernetes, AWS ECS, Fly.io, Google Cloud Run, Vercel, Heroku |
+| `flags` | Read and change feature flags and their targeting | LaunchDarkly, Unleash, Flagsmith, ConfigCat, GrowthBook, homegrown |
+| `observability` | Metrics, logs, traces, dashboards, alerts | Datadog, Grafana, Sentry, Honeycomb, Elastic |
 | `data-access` | Read data to verify behaviour | A read replica, an admin endpoint, a query tool, none |
 | `browser` | Drive a real browser for user-facing checks | A browser automation tool or extension |
 | `publish` | Put a page (picture, RFC, plan, evidence) where the user can open and share it | An artifact host, a docs tool, a local HTML file |
@@ -24,7 +24,7 @@ Each mapping in the profile says how to use the tool:
 capabilities:
   tracker:
     tool: linear
-    via: mcp            # mcp | cli | api | manual
+    via: mcp            # mcp | cli | api | file | manual
     ref: linear         # the MCP server name, CLI binary, or API base URL
     notes: "Team key DEV. Epics are projects."
 ```

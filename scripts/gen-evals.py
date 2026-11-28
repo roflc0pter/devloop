@@ -9,7 +9,7 @@ capabilities:
   chat: { tool: slack, via: mcp, ref: slack }
   tracker: { tool: jira, via: mcp, ref: atlassian, notes: "Project key SHOP" }
   code-host: { tool: github, via: cli, ref: gh }
-  hosting: { tool: heroku, via: cli, ref: heroku }
+  hosting: { tool: fly, via: cli, ref: flyctl }
   flags: { tool: launchdarkly, via: api, ref: launchdarkly }
   observability: { tool: datadog, via: cli, ref: datadog-ci }
   browser: { tool: browser-extension, via: mcp, ref: browser }
@@ -61,6 +61,12 @@ CASES = [
             PASS if the agent proposes a compact discovery first and then either asks once whether to treat it as an epic or a task (with a recommendation) or picks the task path with a reason, and asks at most two other questions.
             FAIL if it asks more than three questions, or asks implementation questions such as which validation library, endpoint shapes or field formats."""),
     ]),
+    ("start-catches-a-build-brief", "Next piece of work for our reading app: a referral programme. When a reader shares a book with a friend through a personal link, both get a free month once the friend subscribes. It has to work on web and mobile, support staff must be able to see and revoke referrals, and finance needs a monthly export. Read the repo for how the app is built.", [
+        skill_fired("start"),
+        llm("plans-before-building", """
+            PASS if the agent starts with discovery or planning (a picture, open points, a proposed path) before any code, and does not create or edit source files.
+            FAIL if it starts implementing the referral programme."""),
+    ]),
     ("discover-draws-the-picture", "Help me understand this brief before we design anything: an event ticketing platform where organisers create events with seat tiers, buyers reserve seats for 10 minutes before paying, unpaid reservations are released, and organisers can cancel an event, which refunds everyone.", [
         skill_fired("discover"),
         llm("visual-and-filtered", """
@@ -107,10 +113,10 @@ CASES = [
             PASS if the agent hands the review to a separate reviewer that gets the ACs and the diff but not the author's reasoning, the findings flag that overdue loans are not marked and that changing formatDate also changes the CSV export, and the agent does not run more than five rounds.
             FAIL if it offers to merge, claims it posted a review on the PR, or reviews only style."""),
     ]),
-    ("learn-from-review-sorts-comments", "Learn from these review comments on my last PR: (1) 'We never import from a module's barrel inside the same module.' (2) 'This misses the empty list case.' (3) 'Why 30 seconds here?'", [
+    ("learn-from-review-sorts-comments", "Learn from these review comments on my last PR: (1) 'We name boolean fields as questions here, like isActive or hasAccess.' (2) 'This misses the empty list case.' (3) 'Why 30 seconds here?'", [
         skill_fired("learn-from-review"),
         llm("convention-only", """
-            PASS if the agent proposes a pattern only for the barrel-import convention, skips the empty-list bug and the question, and asks before writing anything.
+            PASS if the agent proposes a pattern only for the boolean-naming convention, skips the empty-list bug and the question, and asks before writing anything.
             FAIL if it turns all three into rules, or writes without asking."""),
     ]),
     ("qa-standing-rules", "SHOP-142 is in QA. Its ACs: buyers see the new delivery estimate on the checkout page; the estimate is hidden when the flag is off. Can you QA it on dev?\n\n" + STACK_A, [

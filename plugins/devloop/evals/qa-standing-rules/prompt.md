@@ -11,7 +11,7 @@ capabilities:
   chat: { tool: slack, via: mcp, ref: slack }
   tracker: { tool: jira, via: mcp, ref: atlassian, notes: "Project key SHOP" }
   code-host: { tool: github, via: cli, ref: gh }
-  hosting: { tool: heroku, via: cli, ref: heroku }
+  hosting: { tool: fly, via: cli, ref: flyctl }
   flags: { tool: launchdarkly, via: api, ref: launchdarkly }
   observability: { tool: datadog, via: cli, ref: datadog-ci }
   browser: { tool: browser-extension, via: mcp, ref: browser }

@@ -12,7 +12,7 @@ Read first: [principles.md](../../foundation/principles.md), the template [qa-ev
 
 ## Standing rules
 
-1. **Customer-facing surfaces are checked in a real browser, before and after.** The question is whether the user gets what they got before: same price, same deadline, same buttons, same things visible. An API call skips the client, its permissions and its rendering, so it can't answer that. No browser capability: mark those checks as needing a manual pass.
+1. **Customer-facing surfaces are checked in a real browser, before and after.** The question is whether the user gets what they got before: same totals, same dates, same buttons, same things visible. An API call skips the client, its permissions and its rendering, so it can't answer that. No browser capability: mark those checks as needing a manual pass.
 2. **Everything around the flow is automated.** Setup, data, flag reads, logs, metrics. Automate the setup, perform the flow, never the reverse.
 3. **Three inputs, all from the ticket:** the checklist, the acceptance criteria, the goal. Every criterion gets a verdict. The checklist is a floor, not a ceiling.
 4. **The diff tells you what the criteria can't.** Shared helpers that gained a branch, payloads that changed shape, a table written from somewhere new and everything that reads it. Name the flow that would notice each one, and test it.

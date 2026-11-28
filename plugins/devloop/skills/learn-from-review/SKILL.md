@@ -19,7 +19,7 @@ Read first: [principles.md](../../foundation/principles.md), the profile's `revi
 
 | Kind | Example | What to do |
 |---|---|---|
-| Convention | "We don't import from barrels inside a module", "Drop this comment, it restates the code" | Propose a pattern |
+| Convention | "We name booleans as questions", "Errors from this layer are always wrapped" | Propose a pattern |
 | Design feedback for this change only | "Could this be a separate use case?" | Skip |
 | Bug in this change | "This misses the empty case" | Skip; it was fixed in the PR |
 | Question | "Why this timeout?" | Skip, unless the answer is a convention |

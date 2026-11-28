@@ -10,7 +10,7 @@ Read the profile's `transitions`. Re-check any entry past its `recheck` date.
 
 | Where | Signs |
 |---|---|
-| Code | The same logic in two repos or two modules, dual writes, freeze markers ("migrated, do not change"), flags named `migrate`, `legacy`, `v2`, deprecated paths still called |
+| Code | The same logic in two repos or two modules, dual writes, comments pointing to where the code moved, flags named `migrate`, `legacy`, `v2`, deprecated paths still called |
 | Infrastructure | Config for two hosting platforms side by side, two databases, environment variables for both |
 | Docs and decisions | Recent decision records, migration RFCs, agent instruction files that mention phases |
 | Tracker | Open migration epics, cleanup tickets |
@@ -33,7 +33,7 @@ Build on the target side of a migration, never the side being left. A cross-syst
 
 Apply the triage test from [planning.md](planning.md). If the unclear part changes where the work happens or how it gets verified, ask now:
 
-> I see the new platform has no read access to the database set up. How do you check data today: an access request, an admin endpoint, logs? Or is that still open?
+> I see logs going to two observability tools, and the new one has no alerts yet. Which one should the rollout watch: the old one, the new one, or both until the move is done?
 
 Otherwise list it as an open point in the note.
 

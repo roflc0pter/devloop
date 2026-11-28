@@ -23,8 +23,8 @@ Collect evidence before asking anything:
 | Look at | Tells you |
 |---|---|
 | Connected MCP servers and their tool names | chat, tracker, docs, observability, flags, browser, publish |
-| CLIs on the PATH (`gh`, `glab`, `kubectl`, `heroku`, `render`, `flyctl`, `aws`, `op`, `vault`, `psql`, observability CLIs) | code-host, hosting, secrets, data-access |
-| Repo files: `Procfile`, `render.yaml`, `fly.toml`, Helm charts, `Dockerfile`, CI workflows, `.nvmrc`, package manifests | hosting, release cycle, stack |
+| CLIs on the PATH (`gh`, `glab`, `kubectl`, `aws`, `gcloud`, `flyctl`, `vercel`, `heroku`, `op`, `vault`, `psql`, `mysql`, observability CLIs) | code-host, hosting, secrets, data-access |
+| Repo files: Helm charts, `Dockerfile`, `fly.toml`, `vercel.json`, `Procfile`, Terraform, CI workflows, `.nvmrc`, package manifests | hosting, release cycle, stack |
 | Agent instruction files (`AGENTS.md`, `CLAUDE.md`), decision records, review checklists | preferences, review rubric |
 | Git remote | code-host |
 
