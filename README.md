@@ -75,7 +75,7 @@ The profile lives at `~/.config/devloop/profile.yml`, never leaves your machine,
 
 Working in a repo whose tools differ from your usual ones, say a side project on GitHub Issues when work uses Jira? Put a `.devloop.local.yml` in that repo (and in its `.gitignore`); its entries replace the matching ones in your profile.
 
-See [the profile reference](plugins/devloop/foundation/profile-schema.md) and [a full example](plugins/devloop/examples/profile.example.yml). To check a profile by hand: `python3 scripts/validate-profiles.py ~/.config/devloop/profile.yml`.
+See [the profile reference](plugins/devloop/foundation/profile-schema.md) and [a full example](plugins/devloop/examples/profile.example.yml). To check a profile by hand: `pip install pyyaml jsonschema`, then `python3 scripts/validate-profiles.py ~/.config/devloop/profile.yml`.
 
 ## Other agents
 
