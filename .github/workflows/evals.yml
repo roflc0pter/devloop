@@ -30,6 +30,13 @@ jobs:
           node-version: 22
       # Pinned, so a CLI release can't change validation or eval results without a change here.
       - run: npm install -g @anthropic-ai/claude-code@2.1.332
+      # Claude Code confines granted shell tools in a sandbox and refuses to run without one.
+      # Ubuntu runners lack its tools, and Ubuntu 24.04 restricts the user namespaces bubblewrap needs.
+      - name: Install the sandbox Claude Code needs for shell tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - name: Run evals
         env:
           # Either secret works: an API key bills per use, an OAuth token from `claude setup-token` uses a Claude plan.
