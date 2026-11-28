@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Pinned, so a CLI release can't change validation or eval results without a change here.
+      - run: npm install -g @anthropic-ai/claude-code@2.1.332
+      - name: Validate marketplace
+        run: claude plugin validate . --strict
+      - name: Validate plugin
+        run: claude plugin validate plugins/devloop --strict
+
+  leak-guard:
+    runs-on: ubuntu-latest
+    steps:
+      # On a pull request, check out its head, not GitHub's synthetic merge commit: that commit is
+      # authored with the account's primary email and is never part of the repo's history.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      # Pull requests from forks get no secrets, so the maintainer's check runs after merge instead.
+      - name: Leak guard, files and history
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        run: scripts/leak-guard.sh --history
+        env:
+          LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
+      - name: Skipped on forks
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: echo "::notice::Leak guard skipped on a fork pull request. It runs on main after merge."

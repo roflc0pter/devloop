@@ -1,0 +1,12 @@
+{
+  "name": "devloop",
+  "description": "devloop: the delivery lifecycle for coding agents, from discovery to rollout, without the questionnaire.",
+  "owner": { "name": "roflc0pter", "url": "https://github.com/roflc0pter" },
+  "plugins": [
+    {
+      "name": "devloop",
+      "source": "./plugins/devloop",
+      "description": "Discovery, solution design, execution planning, tickets, task plans, self-review, QA, rollout and status updates, adapted to your stack through a personal profile."
+    }
+  ]
+}
