@@ -33,7 +33,7 @@ A few lines, in this order: where we are, what moved, blockers named as blockers
 
 ## 3. Post
 
-Follows `actions.post-to-chat`, `draft-only` by default: show the draft and hand it to the user to post. Post to the epic channel recorded in the plan.
+Follows `actions.post-to-chat`, `ask` when unset: show the draft and post it to the epic channel recorded in the plan after a yes. With `draft-only`, `never` or no `chat` capability, hand it to the user to post.
 
 ## Rules
 

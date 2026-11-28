@@ -44,7 +44,7 @@ Three values everywhere a policy appears:
 | `ask` | Ask every time, with the exact action shown |
 | `never` | Don't do it, and don't offer to |
 
-`draft-only` works for any posting action: prepare the message, the comment or the ticket, never send it. It is the suggested default for chat.
+`draft-only` works for any posting action: prepare the message, the comment or the ticket, never send it. `setup-profile` suggests it for chat; when the profile sets nothing, posting is `ask` like every outward action.
 
 Defaults when a policy is missing: reading is `auto` on non-production environments and `ask` on production; every outward action is `ask`; `merge-pr` is `never`; `flags.prod_rollout` is `advisory`.
 
