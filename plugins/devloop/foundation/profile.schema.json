@@ -10,6 +10,7 @@
     "postPolicy": { "enum": ["auto", "ask", "never", "draft-only"] },
     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "learnedMeta": {
+      "description": "Optional fields every entry can carry. Entries reference it and close with unevaluatedProperties.",
       "type": "object",
       "properties": {
         "learned": { "$ref": "#/$defs/date" },
@@ -23,11 +24,10 @@
         "tool": { "type": "string" },
         "via": { "enum": ["mcp", "cli", "api", "manual", "file"] },
         "ref": { "type": "string" },
-        "notes": { "type": "string" },
-        "learned": { "$ref": "#/$defs/date" },
-        "unverified_since": { "$ref": "#/$defs/date" }
+        "notes": { "type": "string" }
       },
-      "additionalProperties": false
+      "$ref": "#/$defs/learnedMeta",
+      "unevaluatedProperties": false
     }
   },
   "properties": {
@@ -50,7 +50,8 @@
           "urls": { "type": "object", "additionalProperties": { "type": "string" } },
           "notes": { "type": "string" }
         },
-        "additionalProperties": false
+        "$ref": "#/$defs/learnedMeta",
+        "unevaluatedProperties": false
       }
     },
     "credentials": {
@@ -61,12 +62,10 @@
         "properties": {
           "how": { "type": "string", "description": "Where to fetch it or how to mint it. Never the value." },
           "scope": { "type": "string" },
-          "policy": { "$ref": "#/$defs/policy" },
-          "secret": { "type": "boolean", "description": "false only for a shared test fixture the team treats as public" },
-          "learned": { "$ref": "#/$defs/date" },
-          "unverified_since": { "$ref": "#/$defs/date" }
+          "policy": { "$ref": "#/$defs/policy" }
         },
-        "additionalProperties": false
+        "$ref": "#/$defs/learnedMeta",
+        "unevaluatedProperties": false
       }
     },
     "personas": {
@@ -80,7 +79,8 @@
           "credential": { "type": "string" },
           "notes": { "type": "string" }
         },
-        "additionalProperties": false
+        "$ref": "#/$defs/learnedMeta",
+        "unevaluatedProperties": false
       }
     },
     "actions": {
@@ -128,7 +128,8 @@
           "force_update": { "type": "boolean" },
           "notes": { "type": "string" }
         },
-        "additionalProperties": false
+        "$ref": "#/$defs/learnedMeta",
+        "unevaluatedProperties": false
       }
     },
     "flags": {
@@ -140,7 +141,8 @@
         "targeting": { "type": "array", "items": { "type": "string" } },
         "prod_rollout": { "enum": ["advisory", "auto"] }
       },
-      "additionalProperties": false
+      "$ref": "#/$defs/learnedMeta",
+      "unevaluatedProperties": false
     },
     "observability": {
       "type": "object",
@@ -149,7 +151,8 @@
         "dashboards": { "type": "object", "additionalProperties": { "type": "string" } },
         "notes": { "type": "string" }
       },
-      "additionalProperties": false
+      "$ref": "#/$defs/learnedMeta",
+      "unevaluatedProperties": false
     },
     "communication": {
       "type": "object",
@@ -162,7 +165,8 @@
               "channel": { "type": "string" },
               "contact": { "type": "string" }
             },
-            "additionalProperties": false
+            "$ref": "#/$defs/learnedMeta",
+            "unevaluatedProperties": false
           }
         },
         "epic_channel": {
@@ -170,10 +174,10 @@
           "properties": {
             "lookup": { "type": "array", "items": { "enum": ["ticket-link", "chat-search"] } },
             "naming": { "type": "string" },
-            "create": { "$ref": "#/$defs/policy" },
             "post_kickoff": { "$ref": "#/$defs/postPolicy" }
           },
-          "additionalProperties": false
+          "$ref": "#/$defs/learnedMeta",
+          "unevaluatedProperties": false
         },
         "status_cadence": { "type": "string" },
         "sync_style": { "type": "string" }

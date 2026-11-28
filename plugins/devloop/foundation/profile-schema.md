@@ -7,7 +7,7 @@ One personal file that tells every skill about the user's tools, access, prefere
 | File | Purpose |
 |---|---|
 | `~/.config/devloop/profile.yml` | The user's profile |
-| `<repo>/.devloop.local.yml` | Optional per-project override, merged on top one level deep: an entry in the override (a capability, an environment, a credential) replaces the same entry in the profile, a scalar section replaces the profile's, and everything else is kept. Must be gitignored |
+| `<repo>/.devloop.local.yml` | Optional per-project override, merged on top one level deep: an entry in the override (a capability, an environment, a credential) replaces the same entry in the profile, a scalar section replaces the profile's, and everything else is kept. `version` is optional here. Must be gitignored |
 
 Read both at the start of a skill. Keys in the project file win. If neither exists, suggest `setup-profile` once and continue with fallbacks.
 
@@ -44,7 +44,9 @@ Three values everywhere a policy appears:
 
 `draft-only` works for any posting action: prepare the message, the comment or the ticket, never send it. It is the suggested default for chat.
 
-Defaults when a policy is missing: reading is `auto` on non-production environments and `ask` on production; every outward action is `ask`; `merge-pr` is `never`.
+Defaults when a policy is missing: reading is `auto` on non-production environments and `ask` on production; every outward action is `ask`; `merge-pr` is `never`; `flags.prod_rollout` is `advisory`.
+
+When more than one policy covers an action, the strictest wins. For a flag change or rollback that means the strictest of `environments.<env>.access`, `environments.<env>.writes` and `flags.policy.<env>`. On production a skill acts itself only when `flags.prod_rollout` is `auto` and every other policy that applies allows it; otherwise it prepares the change and hands it to the user.
 
 ## Credentials hold recipes, never values
 
@@ -56,8 +58,7 @@ credentials:
     policy: ask
 ```
 
-- No field anywhere in the profile holds a secret. If a user pastes one, refuse to store it and suggest a secret store.
-- A shared test fixture that the team treats as public (a seeded test account on a dev environment) may be stored when the user explicitly marks it `secret: false`.
+- No field anywhere in the profile holds a secret, including a shared test password the team treats as public. If a user pastes one, refuse to store it and suggest a secret store.
 
 ## Learning
 
@@ -68,11 +69,13 @@ Entries are added only through propose-then-confirm:
 3. It proposes the entry, showing the exact YAML.
 4. It writes only after a yes.
 
-Entries carry two optional fields:
+Every entry under `capabilities`, `environments`, `credentials`, `personas`, `release` and `communication.teams`, and the `flags`, `observability` and `communication.epic_channel` sections, can carry two optional fields:
 
 - `learned: <date>`: when it was added.
-- `unverified_since: <date>`: set by the transition scan when a migration may have broken it. A skill that meets an unverified entry checks it before relying on it, and asks if the check fails.
+- `unverified_since: <date>`: proposed by the transition scan when a migration may have broken it, and written after a yes like any other entry. A skill that meets an unverified entry checks it before relying on it, and asks if the check fails.
 
 ## Upgrades
 
 When `version` is older than the plugin expects, read it anyway, and offer `setup-profile` to upgrade it. Never rewrite the file silently.
+
+When `version` is newer than the plugin knows, the profile was written by a later release. Use the sections this release understands, say once that the plugin is older than the profile and suggest updating it, and never downgrade or rewrite the file.

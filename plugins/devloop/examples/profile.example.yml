@@ -70,7 +70,7 @@ communication:
   teams:
     web:    { channel: "#squad-web" }
     mobile: { channel: "#squad-mobile" }
-  epic_channel: { lookup: [ticket-link, chat-search], naming: "#epic-{epic-slug}", create: ask, post_kickoff: draft-only }
+  epic_channel: { lookup: [ticket-link, chat-search], naming: "#epic-{epic-slug}", post_kickoff: draft-only }
   status_cadence: weekly
   sync_style: "async first, meetings only at sign-off gates"
 

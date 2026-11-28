@@ -39,5 +39,5 @@ Otherwise list it as an open point in the note.
 
 ## Update the profile
 
-- Profile entries the transition affects get `unverified_since: <date>`. Never reuse a recipe that may no longer work.
-- Propose a `transitions` entry with `what`, `state`, `affects`, `noted` and `recheck`. Write it only after the user's yes.
+- Treat the profile entries the transition affects as unverified for this run. Never reuse a recipe that may no longer work.
+- Propose, as one change with the exact YAML: `unverified_since: <date>` on each affected entry, and a `transitions` entry with `what`, `state`, `affects`, `noted` and `recheck`. Write any of it only after the user's yes.
