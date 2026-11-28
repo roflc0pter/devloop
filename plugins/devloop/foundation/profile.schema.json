@@ -85,7 +85,15 @@
     },
     "actions": {
       "type": "object",
-      "additionalProperties": { "$ref": "#/$defs/postPolicy" }
+      "properties": {
+        "post-to-chat": { "$ref": "#/$defs/postPolicy" },
+        "post-to-tracker": { "$ref": "#/$defs/postPolicy" },
+        "post-pr-review": { "$ref": "#/$defs/postPolicy" },
+        "push-to-pr": { "$ref": "#/$defs/policy" },
+        "create-channel": { "$ref": "#/$defs/policy" },
+        "merge-pr": { "$ref": "#/$defs/policy" }
+      },
+      "additionalProperties": false
     },
     "preferences": {
       "type": "object",
@@ -109,8 +117,7 @@
       "properties": {
         "rubric": { "type": "array", "items": { "type": "string" } },
         "learned": { "type": "string", "description": "Path to the learned review patterns file, default .devloop/review-patterns.md" },
-        "max_rounds": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "reviewer_model": { "type": "string" }
+        "max_rounds": { "type": "integer", "minimum": 1, "maximum": 10 }
       },
       "additionalProperties": false
     },
@@ -172,9 +179,7 @@
         "epic_channel": {
           "type": "object",
           "properties": {
-            "lookup": { "type": "array", "items": { "enum": ["ticket-link", "chat-search"] } },
-            "naming": { "type": "string" },
-            "post_kickoff": { "$ref": "#/$defs/postPolicy" }
+            "naming": { "type": "string" }
           },
           "$ref": "#/$defs/learnedMeta",
           "unevaluatedProperties": false

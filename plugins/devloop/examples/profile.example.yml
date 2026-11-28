@@ -36,7 +36,6 @@ actions:
   post-pr-review: auto
   push-to-pr: auto
   create-channel: ask
-  restart-services: never
   merge-pr: never
 
 preferences:
@@ -71,7 +70,7 @@ communication:
   teams:
     web:    { channel: "#squad-web" }
     mobile: { channel: "#squad-mobile" }
-  epic_channel: { lookup: [ticket-link, chat-search], naming: "#epic-{epic-slug}", post_kickoff: draft-only }
+  epic_channel: { naming: "#epic-{epic-slug}" }
   status_cadence: weekly
   sync_style: "async first, meetings only at sign-off gates"
 

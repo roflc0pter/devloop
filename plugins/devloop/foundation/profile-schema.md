@@ -22,15 +22,15 @@ The machine-checkable shape is [profile.schema.json](profile.schema.json). A ful
 | `version` | Schema version, currently `1` | Every skill |
 | `capabilities` | Which tool backs each capability, see [capabilities.md](capabilities.md) | Every skill |
 | `environments` | Access ceiling per environment: `free`, `ask`, `read-only`, `never` | qa, rollout, plan-task |
-| `credentials` | Where each secret lives and how to mint it, with policy per environment | qa, rollout, self-review |
+| `credentials` | Where each secret lives, how to mint it, the environment it is scoped to and its policy | qa, rollout, self-review |
 | `personas` | Test users by role, resolved through credentials | qa |
-| `actions` | Outward actions and their policy | Every skill |
+| `actions` | Outward actions and their policy, see [Actions](#actions) | Every skill |
 | `preferences` | Stack, architecture, principles, quality bar, writing style, path choices | start, discover, plan-epic, plan-execution, plan-task |
-| `review` | Rubric files, learned review patterns, reviewer model, round cap | self-review, learn-from-review |
+| `review` | Rubric files, learned review patterns, round cap | self-review, learn-from-review |
 | `release` | Release cycle per repo or app, adoption lag, support floor | plan-epic, plan-execution, rollout |
 | `flags` | Flag tool, how to read and flip, policy per environment, targeting | plan-execution, rollout, qa |
 | `observability` | How to query, which dashboards exist | rollout, qa |
-| `communication` | Teams, channels, epic channel lookup and naming, status cadence | plan-execution, status-update |
+| `communication` | Teams, channels, epic channel naming, status cadence | plan-execution, status-update |
 | `transitions` | Migrations in flight, what they affect, when to re-check | discover, plan-epic, plan-task |
 | `notes` | Gotchas learned per environment | qa, rollout |
 
@@ -47,6 +47,19 @@ Three values everywhere a policy appears:
 `draft-only` works for any posting action: prepare the message, the comment or the ticket, never send it. `setup-profile` suggests it for chat; when the profile sets nothing, posting is `ask` like every outward action.
 
 Defaults when a policy is missing: reading is `auto` on non-production environments and `ask` on production; every outward action is `ask`; `merge-pr` is `never`; `flags.prod_rollout` is `advisory`.
+
+## Actions
+
+`actions` accepts these names and no others:
+
+| Action | What it covers | Policies |
+|---|---|---|
+| `post-to-chat` | Status updates and other posts to chat channels | `auto`, `ask`, `never`, `draft-only` |
+| `post-to-tracker` | Creating and editing tickets, comments and checklists | `auto`, `ask`, `never`, `draft-only` |
+| `post-pr-review` | Posting review findings on a PR, replying to them and resolving them | `auto`, `ask`, `never`, `draft-only` |
+| `push-to-pr` | Pushing review fixes to the PR branch | `auto`, `ask`, `never` |
+| `create-channel` | Creating an epic channel | `auto`, `ask`, `never` |
+| `merge-pr` | Merging a pull request. No skill merges, so leave it at `never` | `auto`, `ask`, `never` |
 
 When more than one policy covers an action, the strictest wins. For a flag change or rollback that means the strictest of `environments.<env>.access`, `environments.<env>.writes` and `flags.policy.<env>`. On production a skill acts itself only when `flags.prod_rollout` is `auto` and every other policy that applies allows it; otherwise it prepares the change and hands it to the user.
 
