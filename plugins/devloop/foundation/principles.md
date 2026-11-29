@@ -9,12 +9,15 @@ Every devloop skill follows these. The profile's `preferences.writing` can tight
 - Name things by what people recognise, not by how the system calls them.
 - Diagrams over prose wherever a relationship, flow or state is involved.
 - Organise documents around use cases a reader can picture, not around endpoints or classes.
+- Every page passes the at-a-glance test: the outcome or summary at the top, diagrams before bullets before text, tables only for real comparisons.
+- References point to where things are: "users, flows and rules: see the picture", with a link to the right spot. Never "not repeated here".
+- Pages and files are named `<topic>_<stage>`, with the topic as a short kebab-case slug: `_discovery`, `_decisions`, `_rfc`, `_execution-plan`, `_tickets`, `_task-plan`, `_qa-evidence`. The same name is the page title.
 
 ## Decisions
 
 - Decide at the right stage. See [planning.md](planning.md) for who owns which decision.
-- Ask only what changes the shape of the result and can't be inferred. Everything else is a decision with its reason, visible where the user reviews it.
-- A decision you inferred is marked as inferred, with the alternative, so the user can flip it in one sentence.
+- Design decisions, product questions, dependency questions and scope are never settled by common sense: put them to the user as choices, the recommended option first (see [planning.md](planning.md), "Open points").
+- A small design call you decide yourself is marked as inferred, with its reason and the alternative, so the user can flip it in one sentence.
 
 ## Done means verified
 

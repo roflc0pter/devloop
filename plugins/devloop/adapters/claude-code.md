@@ -4,11 +4,13 @@ Skills describe steps in neutral words. This file says how each step is done in 
 
 | Neutral step | In Claude Code |
 |---|---|
-| Ask the user a question | Plain text, or the question tool for a choice between options |
+| Ask the user a question | Plain text for an open question |
+| Put open points to the user as choices | The AskUserQuestion tool: up to four questions per call, each with two to four options. The option label is the short title, its description the sub-line of context. The recommended option comes first with "(Recommended)" in its label. The tool adds "Other" for free text on its own. More choices than two or three calls hold: publish a `<topic>_decisions` page from [the template](../templates/decisions.md) and ask the user to paste back what its button copies |
 | Run an independent review | Spawn the `devloop:reviewer` agent with the Agent tool. Give it the ACs, the diff and the rubric; never your own reasoning |
 | Apply review findings | Spawn the `devloop:fixer` agent, or fix in the main session when the findings are few |
 | Research in parallel | Spawn read-only research agents on a cheaper model; keep synthesis in the main session |
-| Publish a page | The Artifact tool when it is available, otherwise write a single HTML file and give its absolute path (it loads fonts and mermaid from a CDN, so offline the diagrams show as source) |
+| Publish a page | The Artifact tool when it is available, otherwise write a single HTML file and give its absolute path (it loads fonts and mermaid from a CDN, so offline the diagrams show as source). Name the file `<topic>_<stage>.html` and give the page the same title |
+| Write a living document | The `docs` capability when the profile names one (for example a wiki or docs connector), so the team keeps it up to date. Otherwise a published page that devloop updates in place |
 | Read comments on a published page | The artifact comments tool, when the page was published as an artifact |
 | Open the PR and watch it | `/ship` when the user types it; otherwise the code-host CLI. Never merge |
 | Handle CI and peer comments until merge | `/steward` when the user types it; otherwise watch with the code-host CLI |
