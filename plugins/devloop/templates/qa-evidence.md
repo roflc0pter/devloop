@@ -1,6 +1,6 @@
 # Template: QA evidence page
 
-Built on [page-shell.md](page-shell.md). The only fixed part is the overview; the rest is designed per run.
+Named `<topic>_qa-evidence`. Built on [page-shell.md](page-shell.md). The only fixed part is the overview; the rest is designed per run.
 
 | Section | Content |
 |---|---|

@@ -1,68 +1,62 @@
 ---
 name: plan-execution
-description: Turns an approved RFC or solution design into the path to live, a visual plan the engineer can use to show, explain and pitch how the agreed solution comes true. Its shape fits the work (a short ordered path, stages with gates, parallel lanes, or milestones for long work), with a rollout against each repo's release cycle, communication scaled to who is involved, and proposed ticket titles. Use after a design is approved, when the user asks for an execution plan, delivery plan, milestones, rollout plan, "how do we split this up" or "how do I explain the plan to the team". Not for writing full tickets.
+description: Turns an approved RFC or solution design into the path to live, written as a living document the team keeps up to date. A TL;DR that works as the pitch, a change map showing what changes where in the system, who owns it and in which part, the parts as an index of real work, design rules, ownership, open questions with owners, and scope with its history. Its shape fits the work. Use after a design is approved, when the user asks for an execution plan, delivery plan, milestones, rollout plan, "how do we split this up" or "how do I explain the plan to the team". Not for writing full tickets, and not for small one-person work, which goes to plan-task.
 argument-hint: "<link to the approved RFC>"
 ---
 
 # Plan the execution
 
-Goal: the path from the agreed solution to it being live, told so the engineer can show it, explain it and pitch it to the team, a lead or anyone who has to agree. Everyone sees the order, what can run at the same time, how it reaches users and who needs to know what. Tickets come later, as titles only here.
+Goal: the single source of truth for how the agreed solution becomes live. Anyone who opens it sees in a minute what changes where, in which order, who owns what and what is still open, and it stays true because the team keeps it up to date.
 
 Read first: [principles.md](../../foundation/principles.md), [planning.md](../../foundation/planning.md), the template [execution-plan.md](../../templates/execution-plan.md), and the profile's `release`, `flags`, `communication`, `actions`.
 
 ## 1. Read the design
 
-Read the published RFC itself, not a summary. If the RFC isn't approved yet, say so and ask whether to continue anyway.
+Read the published RFC itself, not a summary. If the RFC isn't approved yet, say so and ask whether to continue anyway. Small one-person work doesn't need this skill: suggest `plan-task` instead.
 
 ## 2. Choose the shape
 
-Pick the shape the work needs, not a fixed one. Structure that carries no information is noise.
+Pick the shape the work needs, not a fixed one.
 
 | The work | Shape |
 |---|---|
-| One person, a few days to a few weeks | A short ordered path: steps, each with what it delivers |
-| Steps with gates (a migration, a sign-off, a data backfill) | Stages, each ending in a gate with its check |
-| Several people or teams at once | Parallel lanes. The usual unblocker comes first: contracts (type, API, interface and event extensions with no behaviour change), so every lane can start at once |
-| Long enough that people need to see progress | Milestones with goals, each holding whichever of the above fits inside it |
+| A few people, a few weeks | A short ordered set of parts |
+| Steps with gates (a migration, a sign-off, a backfill) | Parts that end in a gate with its check |
+| Several people or teams at once | Parallel parts. The usual unblocker comes first: contracts (type, API, interface and event extensions with no behaviour change), so every part after it can start at once |
+| Long enough that people need to see progress | Milestones, each holding whichever of the above fits |
 
-Mix them when it helps: milestones that each contain lanes, or a path with one gate. Every step, stage, lane or milestone has a goal and an observable "done when".
+Every part has a goal and a one-line "done when".
 
-Under a tight quality bar (an exercise, a prototype), order by "what's left if we stop here".
+## 3. Map the change
 
-## 3. Draw the path and write the pitch
+Build the change map, the centre of the page: where in the system each change lands, who owns it and in which part it happens.
 
-The diagram is the centre of the page: where we start, what unblocks what, what runs side by side, where the gates are and when users see it. Name every cross-lane dependency in its caption.
+- A column per system or owner, each with a one-line boundary statement: what this work does not touch there.
+- A card per component that changes: its name, a subtitle (new or existing, owner, where it lives), the part it belongs to, and two to five bullets on what changes.
+- Cards coloured by part, with a legend. Spikes, rollout and cross-cutting work get their own rows. Arrows only where they say something.
 
-Then the pitch: three to five plain sentences the engineer could say in a meeting. The approach in one line, why this order, the riskiest part and how the plan handles it, and when users notice something.
+## 4. Write the parts
 
-## 4. Rollout plan
+Each part: a heading with its dependency note ("only gate", "in parallel"), done-when in one line, then a numbered list of the work: type (spike, task, story), title, one line of outcome. Rollout is the last part, timed against each repo's cycle in `release`: server first and dark, then clients that can read the new shape, then flags on (internal, a percentage, everyone), and a cleanup once old clients are below the support floor. Each rollout item names its precondition, what to watch and the rollback.
 
-Build the table from the RFC's compatibility strategy and flags, timed against each repo's cycle in `release`:
+## 5. Rules, owners, scope
 
-- Server first, dark. Then clients that can read the new shape, timed to their release train. Then flags on, internal users first, then a percentage, then everyone.
-- For each step: precondition, what to watch (from `observability`), rollback.
-- A cleanup step removes flags and old paths once old client versions are below the support floor. Leave it out when there are none.
+- **Design rules:** the binding constraints every engineer follows while building (from the RFC's decisions).
+- **Ownership:** who owns which area or system. For cross-team work, the channel (look for an existing epic channel first; creating one follows `actions.create-channel`), sign-off gates and sync points only where a gate needs one. Status updates follow `communication.status_cadence`.
+- **Open questions:** each with an owner.
+- **Scope:** in, out, and changes with the date and the decision that caused them. Work deliberately left out of this effort goes under follow-ups.
 
-## 5. Communication
+## 6. The TL;DR
 
-Scale it to the epic. A solo project gets a few lines.
+Write it last and put it first: the problem in two sentences, one line per part, and one line on what users see at each point (for example: parts 1 and 2 change no behaviour, part 3 wires it with the old default, part 4 turns it on). It is the pitch.
 
-- **Channel:** look for an existing epic channel (link on the epic ticket, then a chat search for the epic key or name). Found: use it and read its recent history. No `chat` capability: ask the user for the channel and hand every post below to them as a draft. Not found: propose one using `communication.epic_channel.naming`, with members from the teams involved. Creating a channel follows `actions.create-channel`, `ask` by default. Draft the kickoff post: what, the RFC link, the path, who's involved, where questions go. Record the channel in the plan, and on the epic ticket following `actions.post-to-tracker` (with `draft-only` or `never`, give the user the line to add).
-- **Who per part of the path:** owners, reviewers of contracts, people who only need to know.
-- **Sign-off gates:** for example "contracts need mobile's sign-off before their lane starts". Gates sit in the plan, not in footnotes.
-- **Sync points:** only where a gate or a live dependency needs one. No default meeting cadence.
-- **Status rhythm:** from `communication.status_cadence`, plus one when a milestone or stage completes. `status-update` produces them.
+## 7. Publish as a living document
 
-## 6. Ticket titles
-
-A short list of titles per step, stage, lane or milestone; a flat list for a small path. No content, no estimates, no priority.
-
-## 7. Publish and review
-
-Publish through the `publish` capability, link it from the RFC, and stop for review. The user reviews the shape, the order, the rollout, the pitch and the ticket cut. When they approve the titles, offer `write-tickets`.
+Name it `<topic>_execution-plan`. When the profile has a `docs` capability, write it there so the team keeps it up to date; otherwise publish a page and update it in place (see the agent adapter). Link it from the RFC and stop for review. The user reviews the shape, the change map, the order and the work titles. When they approve the titles, offer `write-tickets`; once tickets exist, their titles in the plan become links.
 
 ## Rules
 
-- Anything the finish line needs is on the path, never in "nice to have".
-- No scaffolding for its own sake: a two-week task gets no bootstrap, contracts or cleanup milestone unless it really has that work.
-- Don't write tickets here, however tempting.
+- Anything the finish line needs is in a part, never in "nice to have".
+- No scaffolding for its own sake: no bootstrap, contracts or cleanup part unless the work really has it.
+- Don't write tickets here. Titles only until the user approves the cut.
+- Cancelled work stays visible on the change map, struck through, with the reason.

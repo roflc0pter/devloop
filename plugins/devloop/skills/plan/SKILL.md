@@ -12,14 +12,16 @@ Read first: [planning.md](../../foundation/planning.md), [principles.md](../../f
 
 ## 1. Read the input
 
-Take what the user gave: brief, ticket, challenge text, links. Follow links through the profile's capabilities (tracker, docs, code-host). Glance at the code if it is in reach, only enough to size the work. Note the quality bar if the input implies one.
+Take what the user gave: brief, ticket, challenge text, links. Follow links through the profile's capabilities (tracker, docs, code-host). Glance at the code if it is in reach, only enough to size the work.
+
+Read the situation (planning.md, "Read the situation first"): a coding challenge, a tracker ticket, an epic, a spike, or no recognisable context. It sets the quality bar and what you may assume.
 
 ## 2. Size it
 
 | Signal | Kind | Where it starts |
 |---|---|---|
 | Several stages, teams, repos or a rollout across clients | Epic | Full picture (`discover`), then the solution design (`plan-epic`), then the path to live (`plan-execution`) |
-| A coding challenge or a feature one person can deliver | Task | Compact picture (`discover`), then a task plan (`plan-task`) |
+| A coding challenge or a feature one person can deliver | Task | The picture (`discover`), then a task plan (`plan-task`) |
 | A single ticket in a known codebase | Task | Task plan (`plan-task`); a small picture first only if the domain is new to the user |
 | A trivial change | Just do it | Say so; no devloop skill needed |
 
@@ -27,13 +29,13 @@ When it could go either way, check `preferences.paths` first. Without an entry, 
 
 ## 3. Answer in a few lines, then stop
 
-Lead with the verdict, give the reason in one sentence, name where you would start, and ask for a go:
+Lead with the verdict and how you read the situation, give the reason in one sentence, name where you would start, and ask for a go:
 
 > **Epic.** Three teams, a mobile release train and a migration in flight. I'd start with the picture to get everyone on the same page, then the solution design. Go?
 
-> **Task.** One person, 90 minutes, nothing to roll out. I'd draw a compact picture so the rules are clear, then a plan where stopping at any point leaves something that works. Go?
+> **Task.** I read this as a coding challenge: not production, so I'll aim for clean and tested, not production-ready. I'd draw the picture so the rules are clear, then a task plan. Is there a time limit, live or take-home? Otherwise: go?
 
-No questionnaire. Ask nothing else here unless the answer would flip the verdict; that is at most one question, with your guess. Don't list the brief's open points or rules in the verdict: finding and filtering those is the picture's job. Offer to remember the choice under `preferences.paths` when it was a close call.
+No questionnaire. Ask only what the situation leaves unclear and what would change the approach (a time limit for a challenge, the purpose when there is no context), with your guess. Don't list the brief's open points or rules in the verdict: finding and filtering those is the picture's job. Offer to remember the choice under `preferences.paths` when it was a close call.
 
 Skip the verdict when the user already named the stage ("write the RFC", "plan this ticket"): go straight to that skill.
 
