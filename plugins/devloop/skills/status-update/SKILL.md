@@ -15,12 +15,14 @@ Read first: [principles.md](../../foundation/principles.md), the execution plan,
 From the capabilities, not from memory:
 
 - Tickets per part of the plan and their state (`tracker`).
-- PRs merged and open since the last update (`code-host`).
-- QA verdicts and open findings.
+- PRs merged, opened and closed since the last update (`code-host`), with their comments and reviews. A closed or superseded pull request often holds a QA verdict or a review finding.
+- QA verdicts and open findings, wherever they were recorded: ticket comments, pull request comments, evidence pages.
 - Rollout step and its last signals.
 - Open blockers, and who they wait on.
 
 Find the last update in the epic channel so this one only covers what changed.
+
+A fact counts wherever it sits. Mark something unverified only after looking in every place above, and say where you looked.
 
 ## 2. Write
 

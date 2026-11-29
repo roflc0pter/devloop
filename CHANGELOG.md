@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-11-29)
+
+- `status-update` reads closed and superseded pull requests with their comments, and QA findings wherever they were recorded, before calling anything unverified (#35). New eval case for a finding that only exists on a closed pull request.
+
 ## 1.1.0 (2026-11-29)
 
 The first feedback round, from comparing devloop's pages with the owner's own work on real tasks.
