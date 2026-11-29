@@ -22,11 +22,11 @@ Then run `/devloop:setup-profile`, and `/devloop:plan` with a brief, a ticket or
 | Phase | Skill | What it does |
 |---|---|---|
 | Discover | `plan` | Says in a few lines what kind of work it is (epic or task) and where to start |
-| | `discover` | The picture: personas, use cases, entity and state diagrams, journeys and the few open questions |
+| | `discover` | The picture: the whole ask restated, personas, use cases, entity and state diagrams, journeys, and the open points as choices |
 | Design | `plan-epic` | An RFC with architecture, diagrams, trade-offs and inferred decisions you can flip |
-| Plan | `plan-execution` | The path to live in the shape the work needs, with rollout, communication and a short pitch for the team |
+| Plan | `plan-execution` | The path to live as a living document: a TL;DR, a change map of what changes where, the parts, ownership and scope |
 | | `write-tickets` | Tickets with context, goal and testable acceptance criteria, no implementation details |
-| | `plan-task` | A one-screen plan for a single ticket: approach, steps and the tests that prove it |
+| | `plan-task` | A page for a single ticket: outcome, before and after, steps with switch and rollback, side effects, done when |
 | Execute | `self-review` | An independent reviewer agent and a fixer agent, up to five rounds, real pull request reviews |
 | | `learn-from-review` | Turns your team's review conventions into rules for the next self-review |
 | | `qa` | Browser checks for what users see, an evidence page and findings on the ticket |

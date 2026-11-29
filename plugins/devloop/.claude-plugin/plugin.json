@@ -1,7 +1,7 @@
 {
   "name": "devloop",
   "displayName": "devloop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Discover. Design. Plan. Execute. A complete software delivery workflow for Claude Code, from the first look at a problem to a staged rollout.",
   "author": {
     "name": "roflc0pter",

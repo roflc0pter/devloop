@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+
+The first feedback round, from comparing devloop's pages with the owner's own work on real tasks.
+
+- `plan` reads the situation from the input (a coding challenge, a tracker ticket, an epic, a spike), says it in one line, and asks only what stays unclear and changes the approach.
+- Open points are sorted by who answers them: design decisions, product questions, dependency questions, scope and expectations. None of them is settled by common sense; each goes to the user as a choice with the recommended option first, each option with a title and a line of context, plus free text. In Claude Code this uses the question tool, with a new decisions page for longer lists.
+- `discover` restates the whole ask concretely, follows the domain's conventions instead of clever readings, thinks every lifecycle through, brings the domain's own open decisions, and ends with a direction on the task path. The picture keeps its size; the content gets sharper.
+- `plan-execution` writes a living document: a TL;DR that is the pitch, a change map of what changes where and who owns it, the parts as an index of real work, design rules, ownership, open questions with owners and scope with its history. The pitch box, facts strip and step cards are gone, and small one-person work is sent to `plan-task`.
+- `plan-task` publishes a page: outcome, use cases, acceptance criteria, before and after, the new flow, the path with switch, rollback and status per step, side effects, done when per criterion, decisions and out of scope. "One screen" is gone.
+- RFC: the executive summary leads with the task, references say where things are.
+- Pages and files are named `<topic>_<stage>`.
+- New templates: decisions and task plan. Eval cases updated, plus one for reading the situation.
+
 ## 1.0.0 (2026-11-28)
 
 First public release.
