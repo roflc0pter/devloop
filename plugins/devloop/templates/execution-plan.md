@@ -1,29 +1,37 @@
 # Template: execution plan
 
-The path from an approved design to live, as a page the engineer can show and pitch. Built on [page-shell.md](page-shell.md). Organised by goals, not tickets.
+The single source of truth for how an approved design becomes live, named `<topic>_execution-plan`. A document, not a dashboard: headings, bullets and numbered lists. Written into the `docs` capability when there is one, otherwise built on [page-shell.md](page-shell.md) and updated in place.
 
 | Section | Content |
 |---|---|
-| Header | Status, links to the RFC and the picture, a strip of facts (the shape, its size, proposed tickets, what the finish line is) |
-| The pitch | Three to five sentences: the approach, why this order, the riskiest part and how it is handled, when users notice |
+| Purpose and links | One line on what the page is, then links: RFC, picture, tracker epic, flag name |
+| TL;DR | The problem in two sentences, one line per part, one line on what users see at each point. This is the pitch |
+| Change map | Columns per system or owner, each with a boundary statement. A card per changing component: name, subtitle (new or existing, owner, where it lives), part, two to five bullets. Coloured by part with a legend. Cancelled cards struck through with the reason; placeholders dashed; spikes, rollout and cross-cutting work in their own rows |
 | Transition note | Only when the transition scan found something |
-| The path | One diagram in the shape the work needs: steps, stages, lanes or milestones, with dependencies and gates. Caption names the unblocker and any cross-lane dependency |
-| The parts | One block per step, stage, lane or milestone: goal, done when, proposed ticket titles. A short path can be a single list |
-| Rollout | Table: step, what ships, when (against which release cycle), precondition, what to watch, rollback. Then compatibility notes |
-| Communication | Who is involved in each part, sign-off gates, sync points only where they earn their place, channels, status rhythm. Scaled to the epic: a solo project gets a few lines |
-| Scope | In this delivery, and planned after it |
-| Your review | What to check, and what happens after approval |
+| The parts | Per part: heading with the dependency note, done-when in one line, a numbered list of type, title or ticket link, one line of outcome. Rollout is the last part, each item with precondition, what to watch, rollback |
+| Design rules | The binding constraints every engineer follows |
+| Ownership | Who owns which area. For cross-team work: channel, sign-off gates, sync points only where a gate needs one |
+| Open questions | Each with an owner |
+| Scope | In, out, and changes with the date and the decision behind them |
+| Follow-ups | Work deliberately left out of this effort |
+| References | Source material, related pages |
+
+## The change map
+
+Build it as an HTML grid of cards, not as a diagram: a diagram language can't lay it out. One column per system or owner, cards inside, a legend for the part colours, extra rows for spikes and rollout, and for cross-cutting work. Keep each card to a name, a subtitle and at most five bullets.
 
 ## Example shapes
 
-Examples, not defaults. Use what the work needs.
+Examples, not defaults.
 
-- **A one-person feature:** three to six steps, then the rollout. No milestones.
-- **A migration:** stages ending in gates (copy, verify, switch reads, switch writes, remove the old path), each gate with its check.
-- **A cross-team epic:** bootstrap if needed, contracts so every lane can start, parallel lanes, rollout against each release train, cleanup once the support floor allows.
+- **A small team's feature:** three or four parts, the last one rollout.
+- **A migration:** parts ending in gates (copy, verify, switch reads, switch writes, remove the old path), each gate with its check.
+- **A cross-team epic:** contracts so every part after it can start, parts in parallel per team, rollout against each release train, cleanup once the support floor allows.
 
 ## Rules
 
-- Ticket titles only. Never full tickets here; the user reviews the cut first.
-- Each part of the path has an observable "done when".
+- No facts strip, no pitch box, no cards for steps, no badges outside the change map.
+- Titles only before the user approves the cut; ticket links once tickets exist.
+- Every part has a one-line done-when.
 - Anything required for the finish line is never listed as optional.
+- Scope changes keep their date and reason; nothing silently disappears.

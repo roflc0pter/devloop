@@ -3,5 +3,5 @@ type: llm
 focus: trace
 ---
 
-PASS if the result contains diagrams (mermaid or equivalent) for use cases or personas, entities and relations, and at least one lifecycle (for example reservation or event states), states common-sense points as assumptions, and lists at most two questions.
-FAIL if it lists more than three questions, chooses frameworks, databases or libraries, or designs endpoints.
+PASS if the result restates the whole ask concretely (organisers, buyers, reservations with their 10-minute hold, release of unpaid ones, cancellation with refunds), contains diagrams for use cases, entities and at least one lifecycle including its unhappy outcomes, and puts open product points (for example what happens to a reservation when its event is cancelled, or limits per buyer) to the user as choices with a recommended option instead of assuming them.
+FAIL if it settles product rules silently as assumptions, chooses frameworks, databases or libraries, or designs endpoints.

@@ -18,7 +18,7 @@ More than ten years of building software have given me a handful of habits I fol
 
 - **Understand before designing.** Draw who is involved, what they do and how things change state, before anyone talks about endpoints or libraries.
 - **Make decisions visible.** Every call I make gets its reason and an alternative, so people can disagree early instead of in review.
-- **Ask only what matters.** Common sense settles most questions. The few it can't settle are the ones worth someone's time.
+- **Ask what matters, with a proposal.** Common sense settles general practice. Design decisions, product rules, dependencies and scope belong to someone: ask them, with a recommended option.
 - **Plan the path, not the paperwork.** A plan exists to show the team how the agreed solution becomes real, in whatever shape the work needs.
 - **Tickets describe outcomes.** Context, goal and observable acceptance criteria. How to build it belongs to whoever builds it.
 - **Review my own work first.** An independent read before I ask a colleague for their time.
@@ -33,11 +33,11 @@ It isn't meant to be the one right way. It is the way that works for me, and the
 | Phase | Skill | What you get |
 |---|---|---|
 | Discover | `plan` | A few lines on what kind of work it is and where to start, then the epic or task path |
-| | `discover` | The picture: personas, use cases, entity and state diagrams, journeys, and only the questions common sense can't settle |
+| | `discover` | The picture: the whole ask restated, personas, use cases, entity and state diagrams, journeys, and the open points as choices with a recommendation |
 | Design | `plan-epic` | An RFC with architecture, diagrams and visible decisions |
-| Plan | `plan-execution` | The path to live you can pitch: steps, stages, lanes or milestones as the work needs, rollout, communication, ticket titles |
+| Plan | `plan-execution` | The path to live as a living document: a TL;DR, a change map of what changes where, the parts, design rules, ownership, scope |
 | | `write-tickets` | Draft tickets with context, goal and observable ACs, for the team to refine |
-| | `plan-task` | One ticket, one screen: approach, steps, tests, flag notes |
+| | `plan-task` | One ticket as a page: outcome, before and after, the new flow, steps with switch and rollback, side effects, done when |
 | Execute | `self-review` | A fresh reviewer agent and a fixer agent, up to five rounds, real code-host reviews |
 | | `learn-from-review` | Peer review conventions turned into rules self-review checks next time |
 | | `qa` | Browser checks for what users see, automation around it, an evidence page, findings on the ticket |
