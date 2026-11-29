@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-11-29)
 
 The first feedback round, from comparing devloop's pages with the owner's own work on real tasks.
 

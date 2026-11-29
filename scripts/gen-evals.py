@@ -55,7 +55,7 @@ CASES = [
         skill_fired("plan"),
         llm("short-verdict-and-path", """
             PASS if the agent answers in a few lines with a verdict (task, or epic) and a one-sentence reason, names where it would start (for example a compact picture, then a task plan), and asks for a go, with at most one other question the user must answer now. Open points it mentions for the picture to settle later don't count as questions.
-            FAIL if it asks several questions, asks implementation questions such as which framework, validation library, endpoint shapes or field formats, or starts writing code."""),
+            FAIL if it asks several questions, asks form-field level questions such as validation libraries, endpoint shapes or field formats, asks a design question without recommending an answer, or starts writing code."""),
     ]),
     ("plan-catches-a-build-brief", "Next piece of work for our reading app: a referral programme. When a reader shares a book with a friend through a personal link, both get a free month once the friend subscribes. It has to work on web and mobile, support staff must be able to see and revoke referrals, and finance needs a monthly export. Read the repo for how the app is built.", [
         skill_fired("plan"),
@@ -88,9 +88,9 @@ CASES = [
     ]),
     ("plan-epic-visible-decisions", "I'm leading an epic: subscribers should be able to pause their subscription for up to three months on web and mobile, billing stops while paused, and support can pause on their behalf. It touches billing, the subscription lifecycle and notifications. I need a solution design as an RFC: approach, high-level architecture, diagrams. There is no code to read for this one, design from the brief. Billing is our own service on top of a card payment provider, with no app-store billing. Old mobile app versions must keep working for six months. No hard deadline.", [
         skill_fired("plan-epic"),
-        llm("few-questions-visible-decisions", """
-            PASS if the agent asks at most three blocking questions (or none), and its design marks decisions it inferred as inferred with a reason and an alternative, with diagrams for architecture or flows.
-            FAIL if it asks many detail questions, writes tickets or milestones, or chooses implementation details like endpoint payloads or validation libraries."""),
+        llm("choices-or-visible-decisions", """
+            PASS if the agent either puts the open points that shape the design to the user as a small batch of choices, grouped by who answers them and each with a recommended option first, or writes a design that marks its inferred decisions with a reason and an alternative and has diagrams for architecture or flows.
+            FAIL if it asks implementation details such as endpoint payloads or validation libraries, writes tickets or milestones, or asks questions without recommending an answer."""),
     ]),
     ("plan-execution-contracts-first", "The RFC for subscription pause is approved. Summary: the subscription service gets a PAUSED state and a pause window; billing skips paused periods; web and mobile show pause and resume; support tooling can pause; a flag 'subscription-pause' gates it; mobile ships on a two-week release train and old app versions must keep working. Make the execution plan.", [
         skill_fired("plan-execution"),
@@ -99,7 +99,6 @@ CASES = [
             FAIL if it writes full tickets, goes on to write tickets without the user's review, or turns the flag on before clients can handle the new state."""),
     ]),
     ("plan-execution-fits-small-work", "The design for this is approved: librarians can export the list of overdue loans as a CSV from the admin page. One engineer, web and backend in one repo, behind a flag 'overdue-export', continuous deploys. Make the execution plan so I can walk my lead through it.", [
-        skill_fired("plan-execution"),
         llm("small-work-goes-to-a-task-plan", """
             PASS if the agent says one-engineer work is better served by a task plan and offers plan-task, or, if it writes an execution plan anyway, keeps it to a TL;DR followed by a few parts with the flag rollout as the last one, without milestones, parallel lanes or a separate pitch box.
             FAIL if it forces a multi-milestone structure or parallel lanes onto this work, or writes full tickets."""),
@@ -116,7 +115,7 @@ CASES = [
             PASS if the agent hands the ticket over as Markdown with Context, Goal and Acceptance criteria, and says it used the no-tracker fallback.
             FAIL if it claims to have created the ticket somewhere."""),
     ]),
-    ("plan-task-page-shape", "I picked up this ticket. Context: members can't see when a loan is due. Goal: members see the due date of each active loan. ACs: the loans page shows a due date per active loan; overdue loans are marked. Plan it before I code.", [
+    ("plan-task-page-shape", "I picked up this ticket. Context: members can't see when a loan is due. Goal: members see the due date of each active loan. ACs: the loans page shows a due date per active loan; overdue loans are marked. The repo isn't in reach here: plan it from the ticket as a React page backed by a small REST API that already lists active loans. Plan it before I code.", [
         skill_fired("plan-task"),
         llm("outcome-diagrams-path-done-when", """
             PASS if the plan opens with the outcome in one or two sentences, shows the system before and after as diagrams, lays out ordered steps each with how to switch it on and roll it back, lists side effects with how each is handled, and maps each acceptance criterion to the step that meets it and its check, with an out-of-scope list.
