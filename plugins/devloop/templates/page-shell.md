@@ -1,15 +1,11 @@
 # Page shell
 
-The HTML every devloop page is built on: the picture, the RFC, the execution plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the `<main>` content, and keep the tokens and the script. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`.
+The HTML every devloop page is built on: the picture, the RFC, the execution plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`.
 
 The page loads its fonts from Google Fonts and the mermaid library from cdnjs, pinned to one version.
 
 ```html
 <!doctype html>
-<!--
-  devloop page shell. Copy it, replace the title and the <main> content, keep the tokens and the script.
-  Works as a standalone file and on an artifact host. Diagrams: put mermaid source in <pre class="mm">.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
