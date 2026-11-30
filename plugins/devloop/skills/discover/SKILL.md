@@ -8,7 +8,7 @@ argument-hint: "<brief, epic or challenge>"
 
 Goal: the user understands what they are dealing with, at a glance, and knows which open points to settle and with whom. The picture is written for the human, not for the next skill.
 
-Read first: [principles.md](../../foundation/principles.md), [planning.md](../../foundation/planning.md), [transition-scan.md](../../foundation/transition-scan.md), the templates [picture.md](../../templates/picture.md) and [decisions.md](../../templates/decisions.md).
+Read first: [principles.md](../../foundation/principles.md), [planning.md](../../foundation/planning.md), [transition-scan.md](../../foundation/transition-scan.md), the templates [picture.md](../../templates/picture.md) and [choices.md](../../templates/choices.md).
 
 ## 1. Gather
 
@@ -30,7 +30,7 @@ Follow the template. Diagrams carry the page:
 - **Use cases** per persona, grouped by area.
 - **Entities and relations.** Domain entities, not tables. Split into two diagrams past about 15 entities.
 - **States** for every entity with a lifecycle, with the events that move it. Think every lifecycle through: for each state, especially end states and unhappy outcomes, what can happen next? A missing transition becomes an open point.
-- **Journeys** for the two or three paths that matter most, as sequence diagrams.
+- **Journeys** for the two or three paths that matter most, as sticky-note flows (see the template): what people do and see, step by step, coloured by who acts, pain points marked. No sequence diagrams between systems; that is the solution, and it comes later.
 - **Where things live** only when systems, ownership or trust boundaries matter.
 
 Then the rules the brief sets. Follow the domain's conventions; when the brief seems to conflict with them, raise it as an open point instead of inventing a reading.
@@ -41,7 +41,7 @@ Size: the page as it is, not shorter. At the bottom the reader should think "I h
 
 Sort every open point by who answers it (planning.md, "Open points"): design decisions, product questions, dependency questions, scope and expectations. Bring the domain's own open decisions too: the product questions practitioners in that domain always settle and the brief leaves open.
 
-Each one becomes a choice: a few options, the recommended one first, each with a short title and a sub-line of context, plus a free text field. Only general software practice that changes neither design nor behaviour stays a one-line assumption.
+Each one becomes a choice on the page ([choices.md](../../templates/choices.md)): a few options, the recommended one first and preselected, each with a short title and a sub-line of context, plus a free text field. Never plain text with "Recommended:" in front. Only general software practice that changes neither design nor behaviour stays a one-line assumption.
 
 Never ask how to build something at this stage. "Which library validates this?" is not a discovery question.
 
@@ -53,7 +53,7 @@ When the work goes down the task path (no RFC follows), the picture ends with a 
 
 Build the page from [page-shell.md](../../templates/page-shell.md), name it `<topic>_discovery`, and publish it through the `publish` capability (see [the agent adapter](../../adapters/claude-code.md)). Check that every diagram parses, without touching the user's repo (the adapter says how).
 
-Then ask the choices, grouped by who answers, the way the adapter describes. When there are more than a handful, publish them as a `<topic>_decisions` page from the template, so the user can take each group to the right person.
+The choices are on the page, so the user answers them there and pastes back what "Copy my answers" copies (see the adapter). Don't ask them again as chat prompts.
 
 Tell the user in a few lines what the page shows and which choices are waiting. Then stop. The next step is the user's: answer, or take questions to the owner, then move on to `plan-epic` or `plan-task`.
 

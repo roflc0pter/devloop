@@ -5,7 +5,7 @@ Skills describe steps in neutral words. This file says how each step is done in 
 | Neutral step | In Claude Code |
 |---|---|
 | Ask the user a question | Plain text for an open question |
-| Put open points to the user as choices | The AskUserQuestion tool: up to four questions per call, each with two to four options. The option label is the short title, its description the sub-line of context. The recommended option comes first with "(Recommended)" in its label. The tool adds "Other" for free text on its own. More choices than two or three calls hold: publish a `<topic>_decisions` page from [the template](../templates/decisions.md) and ask the user to paste back what its button copies |
+| Put open points to the user as choices | On the published page itself, as choices ([the template](../templates/choices.md)): the user clicks an option or types their own, presses "Copy my answers" and pastes the result into the chat. In the chat, name the page and how many choices wait on it, grouped by who answers; don't repeat the options there. Use the AskUserQuestion tool only when no page can be published, or for one question that blocks before any page exists |
 | Run an independent review | Spawn the `devloop:reviewer` agent with the Agent tool. Give it the ACs, the diff and the rubric; never your own reasoning |
 | Apply review findings | Spawn the `devloop:fixer` agent, or fix in the main session when the findings are few |
 | Research in parallel | Spawn read-only research agents on a cheaper model; keep synthesis in the main session |

@@ -1,6 +1,6 @@
 # Page shell
 
-The HTML every devloop page is built on: the picture, the RFC, the execution plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`.
+The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the "Copy my answers" bar on its own. Journeys in the picture are sticky notes (`.journey`, `.note`, see [picture.md](picture.md)).
 
 The page loads its fonts from Google Fonts and the mermaid library from cdnjs, pinned to one version.
 
@@ -62,6 +62,23 @@ th { font-family: var(--display); font-size: 13px; color: var(--muted); backgrou
 .b-bad { background: var(--bad-soft); color: var(--bad); }
 .b-acc { background: var(--accent-soft); color: var(--accent); }
 ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+fieldset.choice { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+fieldset.choice legend { font: 600 1rem var(--display); padding: 0 4px; }
+fieldset.choice label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+fieldset.choice label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+fieldset.choice input[type="radio"] { margin-top: 5px; accent-color: var(--accent); }
+fieldset.choice label .cap { display: block; }
+fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); width: 100%; }
+.answers { position: sticky; bottom: 12px; align-self: flex-end; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 8px 8px 14px; box-shadow: 0 4px 16px rgba(0,0,0,.14); }
+.answers button { font: 600 14px var(--body); border: 0; border-radius: 8px; padding: 8px 14px; background: var(--accent); color: var(--surface); cursor: pointer; }
+.journey { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: stretch; padding: 6px 0; }
+.note { position: relative; width: 158px; min-height: 92px; padding: 10px 12px; font-size: 13px; line-height: 1.4; color: #1b2230; background: #fff3a6; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.14); }
+.note b { display: block; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; opacity: .7; }
+.journey > .note:not(:last-child)::after { content: "\2192"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--muted); }
+.n1 { background: #fff3a6; } .n2 { background: #cfe6ff; } .n3 { background: #d4f5d0; } .n4 { background: #ffd8e8; }
+.note.pain { background: #ffd9d4; outline: 2px solid #e5484d; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.legend .note { width: auto; min-height: 0; padding: 3px 10px; font-size: 12px; box-shadow: none; }
 </style>
 </head>
 <body>
@@ -109,6 +126,35 @@ ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; g
       el.textContent = "Diagram failed to render.\n\n" + el.textContent;
     }
   }
+})();
+</script>
+<script>
+(function () {
+  const choices = document.querySelectorAll("fieldset.choice");
+  if (!choices.length) return;
+  const bar = document.createElement("div");
+  bar.className = "answers";
+  bar.innerHTML = '<span class="cap">' + choices.length + ' open point' + (choices.length > 1 ? 's' : '') + '. Pick, copy, paste into the chat.</span><button type="button">Copy my answers</button>';
+  (choices[0].closest("main") || document.body).appendChild(bar);
+  const button = bar.querySelector("button");
+  button.addEventListener("click", function () {
+    const lines = [];
+    choices.forEach(function (f) {
+      const field = f.querySelector('input[type="text"]');
+      const other = field ? field.value.trim() : "";
+      const picked = f.querySelector('input[type="radio"]:checked');
+      lines.push((f.dataset.question || f.querySelector("legend").textContent) + " -> " + (other || (picked ? picked.value : "no answer")));
+    });
+    const text = lines.join("\n");
+    const fallback = function () {
+      let box = bar.querySelector("textarea");
+      if (!box) { box = document.createElement("textarea"); box.rows = Math.min(lines.length + 1, 12); bar.appendChild(box); }
+      box.value = text; box.focus(); box.select();
+      button.textContent = "Copy the text below";
+    };
+    if (!navigator.clipboard) return fallback();
+    navigator.clipboard.writeText(text).then(function () { button.textContent = "Copied. Paste it into the chat"; }, fallback);
+  });
 })();
 </script>
 </body>

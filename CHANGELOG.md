@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 (2026-11-30)
+
+- Open points are answered on the page itself. The picture, the RFC, the task plan and the decisions page show each one as a choice: options with the recommended one preselected, a line of context each, and a free text field. The page shell styles them and adds a "Copy my answers" bar, so the user picks, copies and pastes the answers into the chat. Before, pages showed them as plain text and the choices only came up as prompts in the terminal.
+- The decisions template is now `choices.md`, the building block every page uses. The question tool is only a fallback when no page can be published.
+- Journeys in the picture are sticky-note flows, like a whiteboard: one note per step, coloured by who acts, pain points marked. No more sequence diagrams between systems at discovery; those stay in the RFC and the task plan.
+- The discover eval fails a page that shows open points as plain text or draws journeys as sequence diagrams.
+
 ## 1.1.1 (2026-11-29)
 
 - `status-update` reads closed and superseded pull requests with their comments, and QA findings wherever they were recorded, before calling anything unverified (#35). New eval case for a finding that only exists on a closed pull request.
