@@ -47,7 +47,7 @@ Follow the template, name the page `<topic>_task-plan` and publish it through th
 10. **Decisions:** the ones taken, with their reason; open ones as choices the user answers on the page.
 11. **Out of scope.**
 
-Then wait for "go", the answers, or adjustments.
+Hand back as the adapter describes: how many choices wait, never the questions themselves, and the user reads the page first. Then wait for "go", the answers, or adjustments.
 
 ## 6. Then
 

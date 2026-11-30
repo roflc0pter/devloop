@@ -28,7 +28,7 @@ Skills describe steps in neutral words. This file says how each step is done in 
 ## Choices and answers
 
 - Publish with the Artifact tool and `capabilities: {db: {}}`, so every pick is saved as the user makes it. Open the page.
-- In the chat, say how many choices wait on the page and ask the user to read it first. Offer two ways back: answer on the page and say so, or say "ask me". Then stop.
+- In the chat, say how many choices wait on the page and who answers them, and ask the user to read it first. Never list or restate the questions in the chat: they are read on the page. Offer two ways back: answer on the page and say so, or say "ask me". Then stop.
 - Answered on the page: read the `answers` collection with the ArtifactData tool (`list`), one document per choice; its `answer` field is the answer (free text wins over the preselected option). Count a document only when its `question` matches a choice still open on the page and its option still exists there (or it has free text); any other choice is unanswered. Read the page's comments with the artifact comments tool.
 - "Ask me": the AskUserQuestion tool, up to four questions per call, the option label as the short title, its description as the sub-line, the recommended option first with "(Recommended)" in its label.
 - A plain HTML file saves nothing. Offer "Copy my answers" and paste, or "ask me", never "answer on the page and say so".
