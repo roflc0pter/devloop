@@ -4,7 +4,20 @@
 
 <p align="center"><b>Discover. Design. Plan. Execute.</b><br>How I deliver software, written down so a coding agent can work the same way.</p>
 
-devloop is a Claude Code plugin. It gives you a visual picture of the problem, an RFC where every inferred decision is visible and easy to flip, a plan for the path to live that you can walk your team through, outcome-only tickets, task plans, an independent self-review, evidence-based QA, a staged rollout and casual status updates. It learns your tools, your access limits and your preferences through a personal profile, so it works on any stack.
+devloop is a Claude Code plugin.
+
+## Key features
+
+- **From idea to rollout:** one guided workflow for discovery, design, planning, implementation, QA and release.
+- **Visual discovery:** personas, use cases, journeys, entities and state diagrams create a shared picture before implementation starts.
+- **Decisions you can challenge:** RFCs make assumptions, trade-offs and alternatives explicit and easy to change.
+- **Plans built for delivery:** turn a solution into an understandable path to production, with ownership, dependencies and scope.
+- **Outcome-focused tickets:** clear context, goals and testable acceptance criteria without prescribing the implementation.
+- **Independent self-review:** a separate reviewer and fixer iterate on the code before a human review.
+- **Learns from peer review:** turn recurring team feedback into rules for future self-reviews.
+- **Evidence-based QA and safe rollout:** verify real user flows, capture evidence and release in reversible steps.
+- **Review gates that keep you in control:** devloop asks only consequential questions and pauses before important decisions or external actions.
+- **Adapted to your stack and permissions:** a local profile maps devloop to your tools and controls what it may do automatically.
 
 **See it in action:** [a full run](https://roflc0pter.github.io/devloop/examples/gift-subscriptions/) of one feature brief, from the first prompt to a planned ticket, with every prompt and every page devloop produced. More on the [examples site](https://roflc0pter.github.io/devloop/).
 
