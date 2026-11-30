@@ -1,6 +1,6 @@
 # Page shell
 
-The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the answer bar on its own: on an artifact host the answers save as the user picks (publish with the `db` capability), in a plain file a "Copy my answers" button takes them back to the chat.
+The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the answer bar on its own: on an artifact host the answers save as the user picks (publish with the `db` capability), and a "Copy my answers" button takes them back to the chat everywhere, for a plain file and for people who may not save on the page.
 
 The page loads its fonts from Google Fonts and the mermaid library from cdnjs, pinned to one version.
 
@@ -123,84 +123,113 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
 </script>
 <script>
 (async function () {
-  const choices = Array.from(document.querySelectorAll("fieldset.choice"));
+  const choices = Array.from(document.querySelectorAll("fieldset.choice"))
+    .filter((f) => f.querySelector('input[type="radio"]'));
   if (!choices.length) return;
   const idOf = (f) => f.querySelector('input[type="radio"]').name;
-  const questionOf = (f) => f.dataset.question || f.querySelector("legend").textContent;
+  const questionOf = (f) => f.dataset.question || (f.querySelector("legend") || {}).textContent || idOf(f);
   const read = (f) => {
     const field = f.querySelector('input[type="text"]');
     const picked = f.querySelector('input[type="radio"]:checked');
     return { question: questionOf(f), choice: picked ? picked.value : "", other: field ? field.value.trim() : "" };
   };
+  const count = choices.length + " open point" + (choices.length > 1 ? "s" : "");
   const bar = document.createElement("div");
   bar.className = "answers";
   const note = document.createElement("span");
   note.className = "cap";
-  const button = document.createElement("button");
-  button.type = "button";
-  bar.append(note, button);
+  note.textContent = count + ". Pick, copy, paste into the chat.";
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.textContent = "Copy my answers";
+  bar.append(note, copy);
   (choices[0].closest("main") || document.body).appendChild(bar);
 
-  const db = window.claude && window.claude.use ? await window.claude.use("db").catch(() => null) : null;
-  if (db) {
-    // On an artifact host: every answer is saved where Claude can read it back.
-    const answers = db.collection("answers");
-    note.textContent = choices.length + " open point" + (choices.length > 1 ? "s" : "") + ". Answers save as you pick.";
-    button.textContent = "Confirm the rest as shown";
-    const touched = new Set();
-    const writing = {};
-    const save = async (f) => {
-      const id = idOf(f);
-      if (writing[id]) { writing[id].again = true; return; }
-      writing[id] = { again: false };
-      try {
-        do { writing[id].again = false; await answers.doc(id).set(Object.assign(read(f), { savedAt: new Date().toISOString() })); }
-        while (writing[id].again);
-        f.dataset.saved = "yes";
-      } catch (e) { note.textContent = "Could not save: " + (e && e.code ? e.code : "unknown error") + ". Your picks stay on screen."; }
-      delete writing[id];
-    };
-    choices.forEach((f) => {
-      let timer;
-      f.addEventListener("change", () => { touched.add(idOf(f)); save(f); });
-      f.addEventListener("input", (e) => {
-        if (e.target.type !== "text") return;
-        touched.add(idOf(f)); clearTimeout(timer); timer = setTimeout(() => save(f), 700);
-      });
-    });
-    button.addEventListener("click", async () => {
-      for (const f of choices) if (f.dataset.saved !== "yes") await save(f);
-      button.textContent = "All answers saved";
-    });
-    try {
-      const snap = await answers.get();
-      snap.docs.forEach((d) => {
-        const f = choices.find((c) => idOf(c) === d.id);
-        if (!f || touched.has(d.id)) return;
-        const v = d.data() || {};
-        f.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = r.value === v.choice; });
-        const field = f.querySelector('input[type="text"]');
-        if (field && typeof v.other === "string") field.value = v.other;
-        f.dataset.saved = "yes";
-      });
-    } catch (e) { note.textContent = "Saved answers could not be loaded yet."; }
-    return;
-  }
-
-  // A plain file: no store, so the answers go back by copy and paste.
-  note.textContent = choices.length + " open point" + (choices.length > 1 ? "s" : "") + ". Pick, copy, paste into the chat.";
-  button.textContent = "Copy my answers";
-  button.addEventListener("click", function () {
+  // Copy and paste works everywhere, also for people who may not save on the page.
+  copy.addEventListener("click", function () {
     const text = choices.map((f) => { const a = read(f); return a.question + " -> " + (a.other || a.choice || "no answer"); }).join("\n");
     const fallback = function () {
       let box = bar.querySelector("textarea");
       if (!box) { box = document.createElement("textarea"); box.rows = Math.min(choices.length + 1, 12); bar.appendChild(box); }
       box.value = text; box.focus(); box.select();
-      button.textContent = "Copy the text below";
+      copy.textContent = "Copy the text below";
     };
     if (!navigator.clipboard) return fallback();
-    navigator.clipboard.writeText(text).then(function () { button.textContent = "Copied. Paste it into the chat"; }, fallback);
+    navigator.clipboard.writeText(text).then(function () { copy.textContent = "Copied. Paste it into the chat"; }, fallback);
   });
+
+  // Listen from the start, so a pick made before the store answers is not lost.
+  const touched = new Set();
+  let save = null;
+  const markUnsaved = (f) => { delete f.dataset.saved; };
+  choices.forEach((f) => {
+    let timer;
+    f.addEventListener("change", () => { touched.add(idOf(f)); markUnsaved(f); if (save) save(f); });
+    f.addEventListener("input", (e) => {
+      if (e.target.type !== "text") return;
+      touched.add(idOf(f)); markUnsaved(f);
+      clearTimeout(timer); timer = setTimeout(() => { if (save) save(f); }, 700);
+    });
+  });
+
+  const db = window.claude && window.claude.use ? await window.claude.use("db").catch(() => null) : null;
+  if (!db) return;
+  const early = new Set(touched);
+
+  // On an artifact host: every answer is saved where Claude can read it back.
+  const answers = db.collection("answers");
+  const running = {};
+  save = (f) => {
+    const id = idOf(f);
+    if (running[id]) { running[id].again = true; return running[id].done; }
+    const job = { again: false };
+    job.done = (async () => {
+      try {
+        do {
+          job.again = false;
+          await answers.doc(id).set(Object.assign(read(f), { savedAt: new Date().toISOString() }));
+        } while (job.again);
+        f.dataset.saved = "yes";
+        return true;
+      } catch (e) {
+        markUnsaved(f);
+        note.textContent = e && e.code === "invalid_argument"
+          ? "You can't save answers on this page. Use Copy my answers and paste them into the chat."
+          : "Could not save (" + (e && e.code ? e.code : "unknown error") + "). Your picks stay on screen; try again or copy them.";
+        return false;
+      } finally { delete running[id]; }
+    })();
+    running[id] = job;
+    return job.done;
+  };
+  note.textContent = count + ". Answers save as you pick.";
+  const confirm = document.createElement("button");
+  confirm.type = "button";
+  confirm.textContent = "Confirm the rest as shown";
+  bar.insertBefore(confirm, copy);
+  confirm.addEventListener("click", async () => {
+    confirm.textContent = "Saving...";
+    const results = await Promise.all(choices.map((f) => f.dataset.saved === "yes" ? true : save(f)));
+    confirm.textContent = results.every(Boolean) ? "All answers saved" : "Some answers were not saved";
+  });
+
+  try {
+    const snap = await answers.get();
+    snap.docs.forEach((d) => {
+      const f = choices.find((c) => idOf(c) === d.id);
+      const v = d.data() || {};
+      // Skip answers to an earlier question under the same name, and anything the user already changed.
+      if (!f || touched.has(d.id) || v.question !== questionOf(f)) return;
+      const radios = Array.from(f.querySelectorAll('input[type="radio"]'));
+      const match = radios.find((r) => r.value === v.choice);
+      const field = f.querySelector('input[type="text"]');
+      if (!match && !(field && v.other)) return;
+      if (match) radios.forEach((r) => { r.checked = r === match; });
+      if (field && typeof v.other === "string") field.value = v.other;
+      f.dataset.saved = "yes";
+    });
+  } catch (e) { note.textContent = count + ". Saved answers could not be loaded yet; new picks still save."; }
+  early.forEach((id) => { const f = choices.find((c) => idOf(c) === id); if (f && f.dataset.saved !== "yes") save(f); });
 })();
 </script>
 </body>

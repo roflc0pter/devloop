@@ -2,7 +2,7 @@
 
 How open points appear on a page: as choices the user answers right there, not as plain text. Used wherever a page raises open points: the picture (open points and direction), the RFC (open questions), the task plan (open decisions), and the `<topic>_decisions` page when points have to be settled before the page that will hold them exists.
 
-The [page shell](page-shell.md) already styles choices and adds the answer bar as soon as a page holds one. Published as an artifact with the `db` capability, every pick is saved as the user makes it, in the `answers` collection, one document per choice: the question, the chosen option, the free text. The user comes back and says they answered; the agent reads the answers from there. In a plain HTML file there is no store, so a "Copy my answers" button takes them back to the chat instead.
+The [page shell](page-shell.md) already styles choices and adds the answer bar as soon as a page holds one. Published as an artifact with the `db` capability, every pick is saved as the user makes it, in the `answers` collection, one document per choice: the question, the chosen option, the free text. The user comes back and says they answered; the agent reads the answers from there. A "Copy my answers" button takes them back to the chat as pasted text: in a plain HTML file, which has no store, and for anyone who can view the page but not save on it.
 
 ## A choice
 
@@ -37,5 +37,6 @@ No button and no script per page: the shell adds them.
 - An open point is never plain text with "Recommended:" in front of it. It is a choice the user can click.
 - Only design, product, dependency and scope points. General software practice is not a choice; it is a one-line assumption on the page that raised it.
 - No question without a recommendation. "It depends" is not an option.
+- Give each choice a name that stays with its question: a saved answer is shown again only while its question reads the same.
 - A choice with no saved answer is not answered yet, even though its recommendation is preselected; the bar's "Confirm the rest as shown" saves those too.
 - When the answers come back, record each one where the point was raised, replace the choice with the decision and its reason, and republish the page.

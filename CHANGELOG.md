@@ -4,7 +4,7 @@
 
 - Open points are answered on the page itself. The picture, the RFC, the task plan and the decisions page show each one as a choice: options with the recommended one preselected, a line of context each, and a free text field. The page shell styles them and saves every pick as it is made when the page is a Claude artifact, so the user comes back and says "answered" and devloop reads the answers. A plain HTML file gets a "Copy my answers" button instead. Nothing is asked before the user has read the page; then they answer on it, or ask for the questions in the chat. Before, pages showed them as plain text and the choices only came up as prompts in the terminal.
 - The decisions template is now `choices.md`, the building block every page uses. The chat questions come only on request, after the page was read.
-- The discover eval fails a page that shows open points as plain text.
+- The discover eval fails a page that shows open points as plain text, and a new case checks that discover lets the page be read before asking anything.
 
 ## 1.1.1 (2026-11-29)
 

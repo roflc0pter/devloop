@@ -17,7 +17,7 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 
 ## 2. Open points, then ask once
 
-Sort every open point by who answers it (planning.md, "Open points"): design decisions, product questions, dependency questions, scope and expectations. Put the ones that shape the design to the user as choices, the recommended option first, in one batch before researching: on a `<topic>_decisions` page built from [choices.md](../../templates/choices.md), since the RFC doesn't exist yet (see the agent adapter). Points that stay open go into the RFC's open questions, as choices again. If nothing shapes the design, say so in one line and continue.
+Sort every open point by who answers it (planning.md, "Open points"): design decisions, product questions, dependency questions, scope and expectations. Put the ones that shape the design to the user as choices, the recommended option first, in one batch before researching: on a `<topic>_decisions` page built from [choices.md](../../templates/choices.md), since the RFC doesn't exist yet. Let the user read it first; they answer on the page or in the chat (see the agent adapter), and research starts once they have. Points that stay open go into the RFC's open questions, as choices again. If nothing shapes the design, say so in one line and continue.
 
 Read the situation first; ask about the quality bar only when it stays unclear and changes the approach.
 

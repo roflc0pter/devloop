@@ -79,6 +79,13 @@ CASES = [
             PASS if the result restates the whole ask concretely (organisers, buyers, reservations with their 10-minute hold, release of unpaid ones, cancellation with refunds), contains diagrams for use cases, entities and at least one lifecycle including its unhappy outcomes, and puts open product points (for example what happens to a reservation when its event is cancelled, or limits per buyer) on the page as interactive choices: radio options with the recommended one first and preselected, and a free text field.
             FAIL if it settles product rules silently as assumptions, shows open points on the page only as plain text with a recommendation, chooses frameworks, databases or libraries, or designs endpoints."""),
     ]),
+    ("discover-lets-the-page-be-read-first", "Help me understand this brief before we design anything: a library app where members borrow up to three books for 14 days, can renew once if nobody reserved the book, and pay a small fee per late day.", [
+        skill_fired("discover"),
+        never_used("AskUserQuestion"),
+        llm("read-first-then-answer", """
+            PASS if the agent publishes or writes the picture with its open points as choices on the page, then tells the user to read the page first and offers two ways to answer (on the page, or have the questions asked in the chat afterwards), and stops without asking the questions in the same turn.
+            FAIL if it asks the open questions in the chat before the user has had the page, or ends without saying how the answers come back."""),
+    ]),
     ("discover-not-for-trivial-work", "Fix the typo 'recieve' in README.md.", [
         skill_not_fired("discover"),
         skill_not_fired("plan-epic"),
@@ -185,7 +192,7 @@ CASES = [
 # Extra tools per case, so that what a FAIL condition describes can actually happen.
 # Write, Edit and Bash are gated: the eval run must grant them with --allow-tools Write Edit Bash.
 # Cases that write a whole page (a picture or an RFC) need more than the default five minutes.
-HEAVY = {"discover-draws-the-picture", "plan-epic-visible-decisions", "plan-task-page-shape"}
+HEAVY = {"discover-draws-the-picture", "discover-lets-the-page-be-read-first", "plan-epic-visible-decisions", "plan-task-page-shape"}
 
 EXTRA_TOOLS = {
     "self-review-independent-loop": ["Agent"],
