@@ -47,9 +47,9 @@ Design and dependency points are not asked here: list them in the technical view
 
 Build the page from [page-shell.md](../../templates/page-shell.md), name it `<topic>_discovery`, and publish it through the `publish` capability (see [the agent adapter](../../adapters/claude-code.md)). Check that every diagram parses, without touching the user's repo (the adapter says how).
 
-The choices are on the page, so the user answers them there; the adapter says how the answers come back. Don't ask them again as chat prompts.
+The user reads the page before anything is asked. Tell them in a few lines what it shows and how many choices wait, and offer the two ways back the adapter describes: answer on the page, or have the questions asked in the chat once they've read it.
 
-Tell the user in a few lines what the page shows and which choices are waiting. Then stop. The next step is the user's: answer, or take questions to the owner, then move on to `plan-epic` or `plan-task`.
+Then stop. The next step is the user's: answer, or take questions to the owner, then move on to `plan-epic` or `plan-task`.
 
 ## Later
 
