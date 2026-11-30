@@ -132,7 +132,8 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
   const read = (f) => {
     const field = f.querySelector('input[type="text"]');
     const picked = f.querySelector('input[type="radio"]:checked');
-    return { question: questionOf(f), choice: picked ? picked.value : "", other: field ? field.value.trim() : "" };
+    const choice = picked ? picked.value : "", other = field ? field.value.trim() : "";
+    return { question: questionOf(f), answer: other || choice, choice, other };
   };
   const count = choices.length + " open point" + (choices.length > 1 ? "s" : "");
   const bar = document.createElement("div");
@@ -148,7 +149,7 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
 
   // Copy and paste works everywhere, also for people who may not save on the page.
   copy.addEventListener("click", function () {
-    const text = choices.map((f) => { const a = read(f); return a.question + " -> " + (a.other || a.choice || "no answer"); }).join("\n");
+    const text = choices.map((f) => { const a = read(f); return a.question + " -> " + (a.answer || "no answer"); }).join("\n");
     const fallback = function () {
       let box = bar.querySelector("textarea");
       if (!box) { box = document.createElement("textarea"); box.rows = Math.min(choices.length + 1, 12); bar.appendChild(box); }
@@ -181,6 +182,15 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
   const early = new Set(touched);
 
   // On an artifact host: every answer is saved where Claude can read it back.
+  // The store asks for one retry after a short pause when it is briefly unavailable.
+  const once = async (call) => {
+    try { return await call(); }
+    catch (e) {
+      if (!e || e.code !== "unavailable") throw e;
+      await new Promise((r) => setTimeout(r, 400 + Math.random() * 600));
+      return call();
+    }
+  };
   const answers = db.collection("answers");
   const running = {};
   save = (f) => {
@@ -194,7 +204,7 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
           job.again = false;
           const answer = read(f);
           written = JSON.stringify(answer);
-          await answers.doc(id).set(Object.assign(answer, { savedAt: new Date().toISOString() }));
+          await once(() => answers.doc(id).set(Object.assign(answer, { savedAt: new Date().toISOString() })));
         } while (job.again);
         // Text typed during the write is not in it yet; the input timer saves it.
         if (JSON.stringify(read(f)) === written) f.dataset.saved = "yes";
@@ -203,7 +213,7 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
         markUnsaved(f);
         note.textContent = e && e.code === "invalid_argument"
           ? "You can't save answers on this page. Use Copy my answers and paste them into the chat."
-          : "Could not save (" + (e && e.code ? e.code : "unknown error") + "). Your picks stay on screen; try again or copy them.";
+          : "Could not save (" + (e && e.code ? e.code : "unknown error") + "). Your picks stay on screen; use Copy my answers.";
         return false;
       } finally { delete running[id]; }
     })();
@@ -212,7 +222,7 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
   };
   note.textContent = count + ". Answers save as you pick.";
   try {
-    const snap = await answers.get();
+    const snap = await once(() => answers.get());
     snap.docs.forEach((d) => {
       const f = choices.find((c) => idOf(c) === d.id);
       const v = d.data() || {};
@@ -236,7 +246,7 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
       const results = await Promise.all(choices.map((f) => f.dataset.saved === "yes" ? true : save(f)));
       confirm.textContent = results.every(Boolean) ? "All answers saved" : "Some answers were not saved";
     });
-  } catch (e) { note.textContent = count + ". Saved answers could not be loaded yet; new picks still save."; }
+  } catch (e) { note.textContent = count + ". Saved answers could not be loaded; reload the page, or use Copy my answers."; }
   early.forEach((id) => { const f = choices.find((c) => idOf(c) === id); if (f && f.dataset.saved !== "yes") save(f); });
 })();
 </script>

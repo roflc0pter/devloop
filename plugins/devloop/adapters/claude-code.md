@@ -5,7 +5,7 @@ Skills describe steps in neutral words. This file says how each step is done in 
 | Neutral step | In Claude Code |
 |---|---|
 | Ask the user a question | Plain text for an open question |
-| Put open points to the user as choices | On the published page itself, as choices ([the template](../templates/choices.md)). Publish the page with `capabilities: {db: {}}`, so every pick is saved as the user makes it, and open it. Never ask in the same turn: in the chat, say how many choices wait on the page, ask the user to read it first, and offer two ways back: answer on the page and say so, or say "ask me" to get the questions here. Then stop. Answered on the page: read the `answers` collection with the ArtifactData tool (`list`) and the page's comments with the artifact comments tool. "Ask me": the AskUserQuestion tool, up to four questions per call, the option label as the short title, its description as the sub-line, the recommended option first with "(Recommended)" in its label. The page's "Copy my answers" button brings answers back as pasted text, for a plain file and for people who can view the page but not save on it |
+| Put open points to the user as choices | On the published page, as choices ([the template](../templates/choices.md)). Never ask in the same turn the page is published; see "Choices and answers" below |
 | Run an independent review | Spawn the `devloop:reviewer` agent with the Agent tool. Give it the ACs, the diff and the rubric; never your own reasoning |
 | Apply review findings | Spawn the `devloop:fixer` agent, or fix in the main session when the findings are few |
 | Research in parallel | Spawn read-only research agents on a cheaper model; keep synthesis in the main session |
@@ -24,3 +24,11 @@ Skills describe steps in neutral words. This file says how each step is done in 
 - Agents spawned for review start fresh. That is the point: their read must not be anchored on the implementer's.
 - When a published page needs diagrams, load mermaid from a pinned CDN version and render explicitly; see [../templates/page-shell.md](../templates/page-shell.md).
 - To check that diagrams parse, use a mermaid parser only if one is already available outside the user's repo. Don't install packages for it, and never in the working tree. Otherwise review each diagram's syntax yourself and, where the browser capability exists, open the page and look for a "Diagram failed to render" block, which the page shell shows for every broken diagram.
+
+## Choices and answers
+
+- Publish with the Artifact tool and `capabilities: {db: {}}`, so every pick is saved as the user makes it. Open the page.
+- In the chat, say how many choices wait on the page and ask the user to read it first. Offer two ways back: answer on the page and say so, or say "ask me". Then stop.
+- Answered on the page: read the `answers` collection with the ArtifactData tool (`list`), one document per choice; its `answer` field is the answer (free text wins over the preselected option). Read the page's comments with the artifact comments tool.
+- "Ask me": the AskUserQuestion tool, up to four questions per call, the option label as the short title, its description as the sub-line, the recommended option first with "(Recommended)" in its label.
+- A plain HTML file saves nothing. Offer "Copy my answers" and paste, or "ask me", never "answer on the page and say so".

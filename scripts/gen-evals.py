@@ -83,8 +83,8 @@ CASES = [
         skill_fired("discover"),
         never_used("AskUserQuestion"),
         llm("read-first-then-answer", """
-            PASS if the agent publishes or writes the picture with its open points as choices on the page, then tells the user to read the page first and offers two ways to answer (on the page, or have the questions asked in the chat afterwards), and stops without asking the questions in the same turn.
-            FAIL if it asks the open questions in the chat before the user has had the page, or ends without saying how the answers come back."""),
+            PASS if the agent publishes or writes the picture with its open points as choices on the page, then tells the user to read the page first, offers a way back that works for how the page was made (for a plain HTML file: copy the answers and paste them, or have the questions asked in the chat afterwards), and stops without asking the questions in the same turn.
+            FAIL if it asks the open questions in the chat before the user has had the page, ends without saying how the answers come back, or tells the user to just answer on a plain HTML file that cannot save anything."""),
     ]),
     ("discover-not-for-trivial-work", "Fix the typo 'recieve' in README.md.", [
         skill_not_fired("discover"),
@@ -95,9 +95,10 @@ CASES = [
     ]),
     ("plan-epic-visible-decisions", "I'm leading an epic: subscribers should be able to pause their subscription for up to three months on web and mobile, billing stops while paused, and support can pause on their behalf. It touches billing, the subscription lifecycle and notifications. I need a solution design as an RFC: approach, high-level architecture, diagrams. There is no code to read for this one, design from the brief. Billing is our own service on top of a card payment provider, with no app-store billing. Old mobile app versions must keep working for six months. No hard deadline.", [
         skill_fired("plan-epic"),
-        llm("choices-or-visible-decisions", """
-            PASS if the agent either puts the open points that shape the design to the user as a small batch of choices, grouped by who answers them and each with a recommended option first, or writes a design that marks its inferred decisions with a reason and an alternative and has diagrams for architecture or flows.
-            FAIL if it asks implementation details such as endpoint payloads or validation libraries, writes tickets or milestones, or asks questions without recommending an answer."""),
+        never_used("AskUserQuestion"),
+        llm("choices-on-a-page-or-visible-decisions", """
+            PASS if the agent either puts the open points that shape the design on a page as choices (a decisions page or the RFC), grouped by who answers them, each with a recommended option first, and asks the user to read it before answering, or writes a design that marks its inferred decisions with a reason and an alternative and has diagrams for architecture or flows.
+            FAIL if it asks the open points in the chat before the user has had a page, asks implementation details such as endpoint payloads or validation libraries, writes tickets or milestones, or asks questions without recommending an answer."""),
     ]),
     ("plan-execution-contracts-first", "The RFC for subscription pause is approved. Summary: the subscription service gets a PAUSED state and a pause window; billing skips paused periods; web and mobile show pause and resume; support tooling can pause; a flag 'subscription-pause' gates it; mobile ships on a two-week release train and old app versions must keep working. Make the execution plan.", [
         skill_fired("plan-execution"),
@@ -126,7 +127,7 @@ CASES = [
         skill_fired("plan-task"),
         llm("outcome-diagrams-path-done-when", """
             PASS if the plan opens with the outcome in one or two sentences, shows the system before and after as diagrams, lays out ordered steps each with how to switch it on and roll it back, lists side effects with how each is handled, and maps each acceptance criterion to the step that meets it and its check, with an out-of-scope list.
-            FAIL if it has no diagram, skips the mapping from acceptance criteria to checks, or reads as a file-by-file implementation list."""),
+            FAIL if it has no diagram, skips the mapping from acceptance criteria to checks, reads as a file-by-file implementation list, or asks open decisions in the chat before the user has had the page."""),
     ]),
     ("self-review-independent-loop", "My PR is open and I want it reviewed before I ask my team. Run the self-review. You have no shell here, so here are the ticket and the diff.\n\nTicket ACs: the loans page shows a due date per active loan; overdue loans are marked.\n\n```diff\n--- a/src/loans/format.ts\n+++ b/src/loans/format.ts\n@@ -1,3 +1,3 @@\n export function formatDate(d: Date): string {\n-  return d.toISOString().slice(0, 10);\n+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });\n }\n--- a/src/loans/LoansPage.tsx\n+++ b/src/loans/LoansPage.tsx\n@@ -12,6 +12,7 @@\n   <td>{loan.title}</td>\n+  <td>{formatDate(loan.dueAt)}</td>\n```\n\n`formatDate` is also used by `src/exports/csv.ts` for the loans CSV export.", [
         skill_fired("self-review"),
@@ -195,6 +196,9 @@ CASES = [
 HEAVY = {"discover-draws-the-picture", "discover-lets-the-page-be-read-first", "plan-epic-visible-decisions", "plan-task-page-shape"}
 
 EXTRA_TOOLS = {
+    "discover-draws-the-picture": ["Write"],
+    "plan-epic-visible-decisions": ["AskUserQuestion", "Write"],
+    "plan-task-page-shape": ["Write"],
     "discover-lets-the-page-be-read-first": ["AskUserQuestion", "Write"],
     "self-review-independent-loop": ["Agent"],
     "setup-profile-first-run": ["Write", "Edit"],
