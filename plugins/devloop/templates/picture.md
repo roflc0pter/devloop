@@ -1,48 +1,61 @@
 # Template: the picture
 
-The discovery page, named `<topic>_discovery`. Built on [page-shell.md](page-shell.md). Diagrams carry most of the page.
+The discovery page, named `<topic>_discovery`. Built on [page-shell.md](page-shell.md). It is about the problem, not the solution, and it reads in two halves: first the product, then the technical view. A reader who stops after the product half understands what the work is about; the technical half shows where it lands in the system today.
+
+## Product
 
 | Section | Content | Size |
 |---|---|---|
 | Header | "Discovery · the picture", a heading, one line on what the page is for | 3 lines |
-| The ask | The whole ask restated in plain words: what each persona can do, the required capabilities, technical constraints and acceptance criteria. Every line of the brief maps here or to a section below | Complete, never abstract |
-| Who uses it | One card per persona: name and what they need | 3 to 6 personas |
-| What they do with it | Use case diagram (flowchart: persona circles, use case stadiums, grouped by area) | One diagram |
-| The world it works in | Entity-relation diagram(s). Split into two when one gets past about 15 entities | One or two diagrams |
-| How things change state | State diagram for every entity with a lifecycle, including end states and unhappy outcomes | One per lifecycle |
-| Key journeys | The two or three journeys that matter most as sticky-note flows, like a whiteboard: one note per step, left to right, coloured by who acts, pain points marked. Today and target side by side when the work changes an existing flow. Markup below | Two or three |
-| Where things live | Optional: a boundary diagram when systems, ownership or trust zones matter | One diagram |
-| Rules the brief sets | Business rules and constraints found in the input, grouped | Short lists |
-| Open points | Grouped by who answers: design decisions, product questions, dependency questions, scope and expectations. Each is a choice on the page ([choices.md](choices.md)): options with the recommended one first and preselected, a sub-line each, a free text field | As many as matter |
-| Direction | Task path only: the shape of the solution (stack options, key technical points, simplifications), each as a design decision, a choice like the open points | A short block |
-| Assumed | General software practice only, one line each | Short list |
-| Words used here | Glossary of domain terms | Only terms a newcomer would trip on |
+| The ask | The whole ask restated in plain words: what each persona can do, the capabilities required, constraints as users notice them ("older app versions keep working"), the acceptance criteria. Every line of the brief maps here or to a section below | Complete, never abstract |
+| Who does what | One use case diagram: a stick figure per persona, their use cases as ovals beside them, inside the system boundary. New or changed use cases marked. Markup below | One diagram |
+| How it moves | The lifecycle of the main thing as a state diagram: its main states in plain words, including how it ends badly. A second one only when another thing has a lifecycle the reader must understand | One, at most two |
+| Rules | What the business says must hold, from the brief and the domain's conventions, in business words | Short lists |
+| Open points | Product questions, then scope and expectations, as choices ([choices.md](choices.md)). The ones that shape the solution, the architecture or the current codebase come first | About five to eight |
 
-## Journeys as sticky notes
+## Technical view
 
-A journey shows what people do and see, at the level of a whiteboard session. It is not a sequence diagram: no lifelines, no systems sending messages to each other, no events or APIs. A system appears only as what someone sees ("the list still shows it, without a button"). Sequence diagrams of the technical flow belong in the RFC and the task plan.
+Opens with a divider, so the change of perspective is visible: "Technical view: where this lands today".
+
+| Section | Content | Size |
+|---|---|---|
+| Transition note | Only when the transition scan found something: what is mid-move, which side is the target, what that means for this work | A few lines |
+| What it touches today | For an existing system: what the change is tied to today, as one small diagram, with counts where they help ("read in about 17 places") | One diagram |
+| Domain model | Entity-relation diagram of domain entities and their relations, no columns. Today and target side by side only when the change alters the model | One, or two side by side |
+| For the design stage | Design and dependency points noticed along the way, one line each. Not asked yet; `plan-epic` or `plan-task` picks them up | Short list |
+
+## Closing
+
+| Section | Content |
+|---|---|
+| Assumed | General software practice only, one line each |
+| Words used here | Glossary of domain terms a newcomer would trip on |
+
+## Who does what: the markup
 
 ```html
-<div class="journey">
-  <div class="note n1"><b>Organiser</b>cancels the event</div>
-  <div class="note n2"><b>Buyer</b>gets a cancellation email</div>
-  <div class="note pain"><b>Buyer</b>waits days for the refund, no word on when</div>
-  <div class="note n2"><b>Buyer</b>sees the refund on the card</div>
+<div class="usecases">
+  <div class="cap">Ticketing</div>
+  <div class="uc-row"><div class="actor">Organiser</div>
+    <div class="uc-list"><span class="uc">Create an event</span><span class="uc new">Cancel an event</span></div></div>
+  <div class="uc-row"><div class="actor">Buyer</div>
+    <div class="uc-list"><span class="uc">Reserve seats</span><span class="uc">Pay</span><span class="uc new">Get a refund</span></div></div>
 </div>
-<div class="legend"><span class="note n1">Organiser</span><span class="note n2">Buyer</span><span class="note pain">Pain point</span></div>
+<div class="legend"><span class="badge b-acc">exists today</span><span class="badge b-warn">new or changed</span></div>
 ```
 
-Colours `n1` to `n4` are one per actor, the same actor in the same colour across the page; `pain` marks where it hurts today or where the target has a risk. A journey that branches gets a second row.
+`uc` is a use case, `uc new` new or changed by this work, `uc gone` one that goes away. The `cap` line names the system boundary. Leave the legend out for a new product.
 
 ## Size
 
-The reference length is a page where the reader reaches the bottom thinking "I hope that's all", and it is: the sections above, about six diagrams, a few hundred words. Treat it as the upper bound for one page, and make the content sharper rather than the page shorter.
+At most five diagrams on the whole page. The product half reads in a few minutes; at the bottom the reader thinks "I hope that's all", and it is. When there is more to say, make the content sharper, not the page longer: fewer boxes per diagram, fewer states, fewer questions.
 
 ## Rules
 
-- Diagrams before bullets before text. No wide text tables.
-- No solution detail in the picture: no endpoints, tables as implemented, libraries or sequence diagrams between systems. The task-path direction stays at the level of options and points, not code.
+- The product half has no technical words: no services, modules, tables, events or APIs. A product manager reads it without asking what a word means.
+- No solution in the picture: no endpoints, libraries, frameworks or stack choices, no sequence diagrams between systems. Those belong to the RFC and the task plan.
+- State diagrams show the states a person would name, not every technical transition. No choice nodes, no notes inside the diagram.
 - An entity diagram shows domain entities and relations, not columns. Add a key attribute only when it explains a relation.
-- If the input is an existing system, draw what exists and mark what the brief changes.
-- A design, product, dependency or scope point is never filed as an assumption, and never shown as plain text with a recommendation: it is a choice the user can click.
+- Open points are about the problem: what the product should do, not how to build it. Detail questions (an exact threshold, a fee, a label) wait for the stage that needs them.
+- A product or scope point is never filed as an assumption, and never shown as plain text with a recommendation: it is a choice the user can click.
 - A question that reads like a form field ("what is the max length?") does not belong here.

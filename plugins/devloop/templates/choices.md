@@ -1,6 +1,6 @@
 # Template: choices
 
-How open points appear on a page: as choices the user answers right there, not as plain text. Used wherever a page raises open points: the picture (open points and direction), the RFC (open questions), the task plan (open decisions), and the `<topic>_decisions` page when points have to be settled before the page that will hold them exists.
+How open points appear on a page: as choices the user answers right there, not as plain text. Used wherever a page raises open points: the picture (product and scope open points), the RFC (open questions), the task plan (open decisions), and the `<topic>_decisions` page when points have to be settled before the page that will hold them exists.
 
 The [page shell](page-shell.md) already styles choices and adds a "Copy my answers" bar as soon as a page holds one. The user picks, copies and pastes the answers into the chat.
 

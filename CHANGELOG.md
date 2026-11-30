@@ -4,8 +4,8 @@
 
 - Open points are answered on the page itself. The picture, the RFC, the task plan and the decisions page show each one as a choice: options with the recommended one preselected, a line of context each, and a free text field. The page shell styles them and adds a "Copy my answers" bar, so the user picks, copies and pastes the answers into the chat. Before, pages showed them as plain text and the choices only came up as prompts in the terminal.
 - The decisions template is now `choices.md`, the building block every page uses. The question tool is only a fallback when no page can be published.
-- Journeys in the picture are sticky-note flows, like a whiteboard: one note per step, coloured by who acts, pain points marked. No more sequence diagrams between systems at discovery; those stay in the RFC and the task plan.
-- The discover eval fails a page that shows open points as plain text or draws journeys as sequence diagrams.
+- The picture reads in two halves. The product half: the whole ask, one use case diagram with stick figures (it replaces persona cards and journeys), the main lifecycle in plain states, the rules, and five to eight product and scope questions ranked by how much they shape the solution. Then a technical view: the transition note, what the change touches today, the domain model, and design and dependency points listed for the design stage. At most five diagrams. The direction block moves out of discovery: `plan-task` and `plan-epic` settle the solution.
+- The discover eval fails a page that shows open points as plain text, asks design questions, or draws sequence diagrams between systems.
 
 ## 1.1.1 (2026-11-29)
 

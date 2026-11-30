@@ -33,7 +33,7 @@ It isn't meant to be the one right way. It is the way that works for me, and the
 | Phase | Skill | What you get |
 |---|---|---|
 | Discover | `plan` | A few lines on what kind of work it is and where to start, then the epic or task path |
-| | `discover` | The picture: the whole ask restated, personas, use cases, entity and state diagrams, journeys, and the open points as choices with a recommendation |
+| | `discover` | The picture, product first: the whole ask restated, who does what, the main lifecycle, the open product questions as clickable choices. Then the technical view: transition, coupling, domain model |
 | Design | `plan-epic` | An RFC with architecture, diagrams and visible decisions |
 | Plan | `plan-execution` | The path to live as a living document: a TL;DR, a change map of what changes where, the parts, design rules, ownership, scope |
 | | `write-tickets` | Draft tickets with context, goal and observable ACs, for the team to refine |

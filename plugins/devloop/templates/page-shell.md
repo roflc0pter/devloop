@@ -1,6 +1,6 @@
 # Page shell
 
-The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the "Copy my answers" bar on its own. Journeys in the picture are sticky notes (`.journey`, `.note`, see [picture.md](picture.md)).
+The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the "Copy my answers" bar on its own. The picture's use case diagram (`.usecases`) and the divider before its technical view (`.divider`) are styled here too, see [picture.md](picture.md).
 
 The page loads its fonts from Google Fonts and the mermaid library from cdnjs, pinned to one version.
 
@@ -71,14 +71,18 @@ fieldset.choice label .cap { display: block; }
 fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); width: 100%; }
 .answers { position: sticky; bottom: 12px; align-self: flex-end; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 8px 8px 14px; box-shadow: 0 4px 16px rgba(0,0,0,.14); }
 .answers button { font: 600 14px var(--body); border: 0; border-radius: 8px; padding: 8px 14px; background: var(--accent); color: var(--surface); cursor: pointer; }
-.journey { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: stretch; padding: 6px 0; }
-.note { position: relative; width: 158px; min-height: 92px; padding: 10px 12px; font-size: 13px; line-height: 1.4; color: #1b2230; background: #fff3a6; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.14); }
-.note b { display: block; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; opacity: .7; }
-.journey > .note:not(:last-child)::after { content: "\2192"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--muted); }
-.n1 { background: #fff3a6; } .n2 { background: #cfe6ff; } .n3 { background: #d4f5d0; } .n4 { background: #ffd8e8; }
-.note.pain { background: #ffd9d4; outline: 2px solid #e5484d; }
+.usecases { display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); }
+.usecases > .cap { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.uc-row { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; }
+.actor { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 600 13px var(--display); text-align: center; }
+.actor::before { content: ""; width: 30px; height: 46px; background: var(--fg); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 46' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='15' cy='7' r='5.5'/%3E%3Cpath d='M15 12.5v16M4 19h22M15 28.5 6 43M15 28.5 24 43'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 46' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='15' cy='7' r='5.5'/%3E%3Cpath d='M15 12.5v16M4 19h22M15 28.5 6 43M15 28.5 24 43'/%3E%3C/svg%3E") center / contain no-repeat; }
+.uc-list { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 14px; border-left: 2px solid var(--line); }
+.uc { padding: 7px 16px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-soft); font-size: 13.5px; }
+.uc.new { border-color: var(--warn); background: var(--warn-soft); }
+.uc.gone { opacity: .55; text-decoration: line-through; }
+@media (max-width: 560px) { .uc-row { grid-template-columns: 1fr; } .actor { flex-direction: row; } .actor::before { width: 20px; height: 30px; } }
 .legend { display: flex; flex-wrap: wrap; gap: 8px; }
-.legend .note { width: auto; min-height: 0; padding: 3px 10px; font-size: 12px; box-shadow: none; }
+.divider { border-top: 2px solid var(--line); padding-top: 18px; }
 </style>
 </head>
 <body>
