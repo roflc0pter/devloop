@@ -1,6 +1,6 @@
 # Template: choices
 
-How open points appear on a page: as choices the user answers right there, not as plain text. Used wherever a page raises open points: the picture (product and scope open points), the RFC (open questions), the task plan (open decisions), and the `<topic>_decisions` page when points have to be settled before the page that will hold them exists.
+How open points appear on a page: as choices the user answers right there, not as plain text. Used wherever a page raises open points: the picture (open points and direction), the RFC (open questions), the task plan (open decisions), and the `<topic>_decisions` page when points have to be settled before the page that will hold them exists.
 
 The [page shell](page-shell.md) already styles choices and adds the answer bar as soon as a page holds one. Published as an artifact with the `db` capability, every pick is saved as the user makes it, in the `answers` collection, one document per choice: the question, the chosen option, the free text. The user comes back and says they answered; the agent reads the answers from there. In a plain HTML file there is no store, so a "Copy my answers" button takes them back to the chat instead.
 

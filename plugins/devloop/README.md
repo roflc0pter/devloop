@@ -22,7 +22,7 @@ Then run `/devloop:setup-profile`, and `/devloop:plan` with a brief, a ticket or
 | Phase | Skill | What it does |
 |---|---|---|
 | Discover | `plan` | Says in a few lines what kind of work it is (epic or task) and where to start |
-| | `discover` | The picture, product first: the whole ask restated, who does what, the main lifecycle, the open product questions as clickable choices. Then the technical view: transition, coupling, domain model |
+| | `discover` | The picture: the whole ask restated, personas, use cases, entity and state diagrams, journeys, and the open points as choices |
 | Design | `plan-epic` | An RFC with architecture, diagrams, trade-offs and inferred decisions you can flip |
 | Plan | `plan-execution` | The path to live as a living document: a TL;DR, a change map of what changes where, the parts, ownership and scope |
 | | `write-tickets` | Tickets with context, goal and testable acceptance criteria, no implementation details |
