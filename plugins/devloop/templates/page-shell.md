@@ -1,6 +1,6 @@
 # Page shell
 
-The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the "Copy my answers" bar on its own. The picture's use case diagram (`.usecases`) and the divider before its technical view (`.divider`) are styled here too, see [picture.md](picture.md).
+The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the answer bar on its own: on an artifact host the answers save as the user picks (publish with the `db` capability), in a plain file a "Copy my answers" button takes them back to the chat. The picture's use case diagram (`.usecases`) and the divider before its technical view (`.divider`) are styled here too, see [picture.md](picture.md).
 
 The page loads its fonts from Google Fonts and the mermaid library from cdnjs, pinned to one version.
 
@@ -66,6 +66,7 @@ fieldset.choice { margin: 0; padding: 14px 16px; border: 1px solid var(--line); 
 fieldset.choice legend { font: 600 1rem var(--display); padding: 0 4px; }
 fieldset.choice label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 fieldset.choice label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+fieldset.choice[data-saved="yes"] legend::after { content: "  saved"; font: 11px var(--mono); color: var(--good); }
 fieldset.choice input[type="radio"] { margin-top: 5px; accent-color: var(--accent); }
 fieldset.choice label .cap { display: block; }
 fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); width: 100%; }
@@ -133,26 +134,79 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
 })();
 </script>
 <script>
-(function () {
-  const choices = document.querySelectorAll("fieldset.choice");
+(async function () {
+  const choices = Array.from(document.querySelectorAll("fieldset.choice"));
   if (!choices.length) return;
+  const idOf = (f) => f.querySelector('input[type="radio"]').name;
+  const questionOf = (f) => f.dataset.question || f.querySelector("legend").textContent;
+  const read = (f) => {
+    const field = f.querySelector('input[type="text"]');
+    const picked = f.querySelector('input[type="radio"]:checked');
+    return { question: questionOf(f), choice: picked ? picked.value : "", other: field ? field.value.trim() : "" };
+  };
   const bar = document.createElement("div");
   bar.className = "answers";
-  bar.innerHTML = '<span class="cap">' + choices.length + ' open point' + (choices.length > 1 ? 's' : '') + '. Pick, copy, paste into the chat.</span><button type="button">Copy my answers</button>';
+  const note = document.createElement("span");
+  note.className = "cap";
+  const button = document.createElement("button");
+  button.type = "button";
+  bar.append(note, button);
   (choices[0].closest("main") || document.body).appendChild(bar);
-  const button = bar.querySelector("button");
-  button.addEventListener("click", function () {
-    const lines = [];
-    choices.forEach(function (f) {
-      const field = f.querySelector('input[type="text"]');
-      const other = field ? field.value.trim() : "";
-      const picked = f.querySelector('input[type="radio"]:checked');
-      lines.push((f.dataset.question || f.querySelector("legend").textContent) + " -> " + (other || (picked ? picked.value : "no answer")));
+
+  const db = window.claude && window.claude.use ? await window.claude.use("db").catch(() => null) : null;
+  if (db) {
+    // On an artifact host: every answer is saved where Claude can read it back.
+    const answers = db.collection("answers");
+    note.textContent = choices.length + " open point" + (choices.length > 1 ? "s" : "") + ". Answers save as you pick.";
+    button.textContent = "Confirm the rest as shown";
+    const touched = new Set();
+    const writing = {};
+    const save = async (f) => {
+      const id = idOf(f);
+      if (writing[id]) { writing[id].again = true; return; }
+      writing[id] = { again: false };
+      try {
+        do { writing[id].again = false; await answers.doc(id).set(Object.assign(read(f), { savedAt: new Date().toISOString() })); }
+        while (writing[id].again);
+        f.dataset.saved = "yes";
+      } catch (e) { note.textContent = "Could not save: " + (e && e.code ? e.code : "unknown error") + ". Your picks stay on screen."; }
+      delete writing[id];
+    };
+    choices.forEach((f) => {
+      let timer;
+      f.addEventListener("change", () => { touched.add(idOf(f)); save(f); });
+      f.addEventListener("input", (e) => {
+        if (e.target.type !== "text") return;
+        touched.add(idOf(f)); clearTimeout(timer); timer = setTimeout(() => save(f), 700);
+      });
     });
-    const text = lines.join("\n");
+    button.addEventListener("click", async () => {
+      for (const f of choices) if (f.dataset.saved !== "yes") await save(f);
+      button.textContent = "All answers saved";
+    });
+    try {
+      const snap = await answers.get();
+      snap.docs.forEach((d) => {
+        const f = choices.find((c) => idOf(c) === d.id);
+        if (!f || touched.has(d.id)) return;
+        const v = d.data() || {};
+        f.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = r.value === v.choice; });
+        const field = f.querySelector('input[type="text"]');
+        if (field && typeof v.other === "string") field.value = v.other;
+        f.dataset.saved = "yes";
+      });
+    } catch (e) { note.textContent = "Saved answers could not be loaded yet."; }
+    return;
+  }
+
+  // A plain file: no store, so the answers go back by copy and paste.
+  note.textContent = choices.length + " open point" + (choices.length > 1 ? "s" : "") + ". Pick, copy, paste into the chat.";
+  button.textContent = "Copy my answers";
+  button.addEventListener("click", function () {
+    const text = choices.map((f) => { const a = read(f); return a.question + " -> " + (a.other || a.choice || "no answer"); }).join("\n");
     const fallback = function () {
       let box = bar.querySelector("textarea");
-      if (!box) { box = document.createElement("textarea"); box.rows = Math.min(lines.length + 1, 12); bar.appendChild(box); }
+      if (!box) { box = document.createElement("textarea"); box.rows = Math.min(choices.length + 1, 12); bar.appendChild(box); }
       box.value = text; box.focus(); box.select();
       button.textContent = "Copy the text below";
     };

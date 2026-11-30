@@ -5,7 +5,7 @@ Skills describe steps in neutral words. This file says how each step is done in 
 | Neutral step | In Claude Code |
 |---|---|
 | Ask the user a question | Plain text for an open question |
-| Put open points to the user as choices | On the published page itself, as choices ([the template](../templates/choices.md)): the user clicks an option or types their own, presses "Copy my answers" and pastes the result into the chat. In the chat, name the page and how many choices wait on it, grouped by who answers; don't repeat the options there. Use the AskUserQuestion tool only when no page can be published, or for one question that blocks before any page exists |
+| Put open points to the user as choices | On the published page itself, as choices ([the template](../templates/choices.md)). Publish the page with `capabilities: {db: {}}`, so every pick is saved as the user makes it. In the chat, name the page and how many choices wait on it; don't repeat the options there. When the user says they answered, read the `answers` collection with the ArtifactData tool (`list`), and the page's comments with the artifact comments tool. Without the Artifact tool, the page's "Copy my answers" button brings the answers back as pasted text. Use the AskUserQuestion tool only when no page can be published, or for one question that blocks before any page exists |
 | Run an independent review | Spawn the `devloop:reviewer` agent with the Agent tool. Give it the ACs, the diff and the rubric; never your own reasoning |
 | Apply review findings | Spawn the `devloop:fixer` agent, or fix in the main session when the findings are few |
 | Research in parallel | Spawn read-only research agents on a cheaper model; keep synthesis in the main session |
