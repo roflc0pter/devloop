@@ -16,7 +16,7 @@ Every devloop skill follows these. The profile's `preferences.writing` can tight
 ## Decisions
 
 - Decide at the right stage. See [planning.md](planning.md) for who owns which decision.
-- Design decisions, product questions, dependency questions and scope are never settled by common sense: put them to the user as choices, the recommended option first (see [planning.md](planning.md), "Open points").
+- Design decisions, product questions, dependency questions and scope are never settled by common sense: put them to the user as choices on the page, the recommended option first (see [planning.md](planning.md), "Open points").
 - A small design call you decide yourself is marked as inferred, with its reason and the alternative, so the user can flip it in one sentence.
 
 ## Done means verified

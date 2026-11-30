@@ -8,7 +8,7 @@ argument-hint: "<brief, epic or challenge>"
 
 Goal: the user understands what they are dealing with, at a glance, and knows which open points to settle and with whom. The picture is written for the human, not for the next skill.
 
-Read first: [principles.md](../../foundation/principles.md), [planning.md](../../foundation/planning.md), [transition-scan.md](../../foundation/transition-scan.md), the templates [picture.md](../../templates/picture.md) and [decisions.md](../../templates/decisions.md).
+Read first: [principles.md](../../foundation/principles.md), [planning.md](../../foundation/planning.md), [transition-scan.md](../../foundation/transition-scan.md), the templates [picture.md](../../templates/picture.md) and [choices.md](../../templates/choices.md).
 
 ## 1. Gather
 
@@ -41,7 +41,7 @@ Size: the page as it is, not shorter. At the bottom the reader should think "I h
 
 Sort every open point by who answers it (planning.md, "Open points"): design decisions, product questions, dependency questions, scope and expectations. Bring the domain's own open decisions too: the product questions practitioners in that domain always settle and the brief leaves open.
 
-Each one becomes a choice: a few options, the recommended one first, each with a short title and a sub-line of context, plus a free text field. Only general software practice that changes neither design nor behaviour stays a one-line assumption.
+Each one becomes a choice on the page ([choices.md](../../templates/choices.md)): a few options, the recommended one first and preselected, each with a short title and a sub-line of context, plus a free text field. Never plain text with "Recommended:" in front. Only general software practice that changes neither design nor behaviour stays a one-line assumption.
 
 Never ask how to build something at this stage. "Which library validates this?" is not a discovery question.
 
@@ -53,10 +53,8 @@ When the work goes down the task path (no RFC follows), the picture ends with a 
 
 Build the page from [page-shell.md](../../templates/page-shell.md), name it `<topic>_discovery`, and publish it through the `publish` capability (see [the agent adapter](../../adapters/claude-code.md)). Check that every diagram parses, without touching the user's repo (the adapter says how).
 
-Then ask the choices, grouped by who answers, the way the adapter describes. When there are more than a handful, publish them as a `<topic>_decisions` page from the template, so the user can take each group to the right person.
-
-Tell the user in a few lines what the page shows and which choices are waiting. Then stop. The next step is the user's: answer, or take questions to the owner, then move on to `plan-epic` or `plan-task`.
+The user reads the page before anything is asked. Tell them in a few lines what it shows and how many choices wait, without listing the questions, and offer the two ways back the adapter describes: answer on the page, or have the questions asked in the chat once they've read it. Then stop. The next step is the user's: answer, or take questions to the owner, then move on to `plan-epic` or `plan-task`.
 
 ## Later
 
-`plan-epic` and `plan-task` read the picture and the decisions as intake and link them; they don't restate them. When answers come back, update the picture and mark each point answered.
+`plan-epic` and `plan-task` read the picture and the answers to its open points as intake and link them; they don't restate them. When answers come back, update the picture and mark each point answered.

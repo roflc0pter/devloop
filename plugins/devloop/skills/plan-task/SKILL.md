@@ -12,7 +12,7 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 
 ## 1. Understand the ask
 
-- Read the ticket's context, goal and ACs, the RFC section it links, and the picture and decisions if there are any.
+- Read the ticket's context, goal and ACs, the RFC section it links, and the picture if there is one, with the answers to its open points (saved on the page or given in the chat, see the agent adapter; a preselected recommendation is not an answer).
 - Read the situation (planning.md). For a challenge it sets the quality bar and the time budget.
 - Build the criteria table now (principles.md, "Done means verified"), with every row `open`. On the page it becomes "Done when".
 
@@ -29,11 +29,11 @@ Quick version: is the code this touches mid-move? Build on the target side.
 
 ## 4. Decide
 
-Use the default order from planning.md. Open design, product, dependency and scope points go to the user as choices, the recommended option first (see the agent adapter): for a challenge, typically the stack, the structure and conventions, the test strategy and the simplifications. Small calls are decided and shown with their reason and the alternative. Endpoint shapes, libraries, validation and wiring are decided here too, but they live in the decisions only when they matter to a reader; otherwise in the local plan file and the PR.
+Use the default order from planning.md. Open design, product, dependency and scope points go on the page as choices ([choices.md](../../templates/choices.md)), the recommended option first (see the agent adapter): for a challenge, typically the stack, the structure and conventions, the test strategy and the simplifications. Small calls are decided and shown with their reason and the alternative. Endpoint shapes, libraries, validation and wiring are decided here too, but they live in the decisions only when they matter to a reader; otherwise in the local plan file and the PR.
 
 ## 5. The page
 
-Follow the template, name the page `<topic>_task-plan` and publish it through the `publish` capability, from the start. In this order:
+Follow the template, name the page `<topic>_task-plan` and publish it through the `publish` capability, from the start; open decisions are choices, published so their answers are kept (see the agent adapter). In this order:
 
 1. **Outcome:** one or two sentences on what changes for whom, plus links (ticket, picture, related pages).
 2. **Use cases:** named after what someone does or sees.
@@ -44,10 +44,10 @@ Follow the template, name the page `<topic>_task-plan` and publish it through th
 7. **The path in order:** compact steps, each with its switch, rollback and status. For a timed task, each step carries its timebox; the first step is setup with the conventions and decision records, and each step ends in a commit.
 8. **Side effects and risks:** effect, why it matters to a user or operator, how it is handled. The most valued section.
 9. **Done when:** acceptance criterion, the step that meets it, the QA on the test environment, status.
-10. **Decisions:** the ones taken, with their reason; open ones as choices.
+10. **Decisions:** the ones taken, with their reason; open ones as choices the user answers on the page.
 11. **Out of scope.**
 
-Then wait for "go" or adjustments.
+Hand back as the adapter describes: how many choices wait, never the questions themselves, and the user reads the page first. Then wait for "go", the answers, or adjustments.
 
 ## 6. Then
 

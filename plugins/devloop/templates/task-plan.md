@@ -13,7 +13,7 @@ The plan for one ticket or task, named `<topic>_task-plan`. Built on [page-shell
 | The path in order | Numbered steps. Each: a heading naming the step and where it lands, two or three lines on what it does, then switch, rollback and status (with the PR link once it exists). Timed tasks add a timebox per step and a commit per step. One line under the steps on which ship together and which are independent |
 | Side effects and risks | Table: effect, why it matters to a user or operator, how it is handled |
 | Done when | Table: acceptance criterion, met by (step), QA on the test environment, status |
-| Decisions | Taken: question, decision, why. Open: as choices with the recommended option first |
+| Decisions | Taken: question, decision, why. Open: as choices on the page ([choices.md](choices.md)), the recommended option first and preselected |
 | Out of scope | Short list, each with where it goes instead if anywhere |
 
 ## Rules

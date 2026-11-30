@@ -40,7 +40,7 @@ Example: "I read this as a coding challenge: not production, so I'll aim for cle
 
 ## Open points: who answers them
 
-Four kinds of open points are never settled by common sense. Each goes to the user as a choice: a few options with the recommended one first, each with a short title and a sub-line of context explaining the idea, plus a free text field for anything else. Group them by who answers, so the user can take each group to the right person (see [the agent adapter](../adapters/claude-code.md) for how choices are asked).
+Four kinds of open points are never settled by common sense. Each goes to the user as a choice on the page that raises it: a few options with the recommended one first, each with a short title and a sub-line of context explaining the idea, plus a free text field for anything else ([choices.md](../templates/choices.md)). Group them by who answers, so the user can take each group to the right person (see [the agent adapter](../adapters/claude-code.md) for how choices are asked).
 
 | Kind | Who answers | Covers |
 |---|---|---|

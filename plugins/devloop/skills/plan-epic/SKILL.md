@@ -12,12 +12,12 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 
 ## 1. Intake
 
-- The user's prompt, the picture if `discover` ran, linked tickets and docs.
+- The user's prompt, the picture if `discover` ran with the answers to its open points (saved on the page or given in the chat, see the agent adapter; a preselected recommendation is not an answer), linked tickets and docs.
 - Check what data is missing that would change the design: repos in scope, database or schema access, analytics, existing decision records, the user's RFC template, deadline or rollout constraints. Missing and design-changing means blocking.
 
 ## 2. Open points, then ask once
 
-Sort every open point by who answers it (planning.md, "Open points"): design decisions, product questions, dependency questions, scope and expectations. Put the ones that shape the design to the user as choices, the recommended option first, in one batch before researching (see the agent adapter). If nothing shapes the design, say so in one line and continue.
+Sort every open point by who answers it (planning.md, "Open points"): design decisions, product questions, dependency questions, scope and expectations. Put the ones that shape the design to the user as choices, the recommended option first, in one batch before researching: on a `<topic>_decisions` page built from [choices.md](../../templates/choices.md), since the RFC doesn't exist yet. Let the user read it first; they answer on the page or in the chat (see the agent adapter), and research starts once they have. Points that stay open go into the RFC's open questions, as choices again. If nothing shapes the design, say so in one line and continue.
 
 Read the situation first; ask about the quality bar only when it stays unclear and changes the approach.
 
@@ -41,11 +41,11 @@ Stay at this stage's altitude. Endpoint shapes, libraries and validation rules a
 
 ## 6. Write and publish
 
-Follow the template, or the user's own RFC template if the profile points to one. Name the page `<topic>_rfc`. Link the picture instead of restating it. Use diagrams for architecture, flows and data changes. Check every diagram parses, without touching the user's repo (see the agent adapter). Publish through the `publish` capability.
+Follow the template, or the user's own RFC template if the profile points to one. Name the page `<topic>_rfc`. Link the picture instead of restating it. Use diagrams for architecture, flows and data changes. Check every diagram parses, without touching the user's repo (see the agent adapter). Publish through the `publish` capability; open questions are choices, published so their answers are kept (see the agent adapter).
 
 ## 7. Review loop
 
-Stop and ask for review. The user comments in chat or on the page. For each comment: change the RFC, record the answer, and keep resolved questions visible but struck through. Re-publish to the same place.
+Stop and ask for review, after the user has read the page. The user comments in chat or on the page, and answers the open questions there or in the chat; read the saved answers and comments when they say so (see the agent adapter). For each comment: change the RFC, record the answer, and keep resolved questions visible but struck through. Re-publish to the same place.
 
 When the user approves, set status to APPROVED, fill the approvals table with the date, and offer `plan-execution`.
 

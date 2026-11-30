@@ -14,7 +14,7 @@ Section numbers are stable so others can cite "§03". A section with nothing to 
 | 04 | Who it affects | One row per team or user group: what changes for them, which contracts they consume |
 | 05 | Alternatives considered | One row each: the alternative, why not |
 | 06 | Risks, side effects and rollout | Table: risk or side effect, why it matters, how it is handled. Compatibility strategy. Which flags exist. Rollout in one paragraph; the execution plan details it |
-| 07 | Open questions | Numbered. Each says what it blocks. Resolved ones stay, struck through, with the answer |
+| 07 | Open questions | Numbered. Each says what it blocks. Open ones are choices ([choices.md](choices.md)) the user answers on the page. Resolved ones stay, struck through, with the answer |
 | 08 | Approvals | One row per affected team: name, decision, date |
 | | References | The picture, source material, code basis |
 
