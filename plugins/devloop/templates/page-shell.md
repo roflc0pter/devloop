@@ -208,6 +208,7 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
         } while (job.again);
         // Text typed during the write is not in it yet; the input timer saves it.
         if (JSON.stringify(read(f)) === written) f.dataset.saved = "yes";
+        note.textContent = count + ". Answers save as you pick.";
         return true;
       } catch (e) {
         markUnsaved(f);
@@ -222,7 +223,8 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
   };
   note.textContent = count + ". Answers save as you pick.";
   try {
-    const snap = await once(() => answers.get());
+    const slow = new Promise((_, no) => setTimeout(() => no({ code: "timeout" }), 10000));
+    const snap = await Promise.race([once(() => answers.get()), slow]);
     snap.docs.forEach((d) => {
       const f = choices.find((c) => idOf(c) === d.id);
       const v = d.data() || {};
@@ -243,7 +245,8 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
     bar.insertBefore(confirm, copy);
     confirm.addEventListener("click", async () => {
       confirm.textContent = "Saving...";
-      const results = await Promise.all(choices.map((f) => f.dataset.saved === "yes" ? true : save(f)));
+      const results = [];
+      for (const f of choices) results.push(f.dataset.saved === "yes" ? true : await save(f)); // one write at a time
       confirm.textContent = results.every(Boolean) ? "All answers saved" : "Some answers were not saved";
     });
   } catch (e) { note.textContent = count + ". Saved answers could not be loaded; reload the page, or use Copy my answers."; }

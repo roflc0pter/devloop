@@ -12,7 +12,7 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 
 ## 1. Intake
 
-- The user's prompt, the picture if `discover` ran, linked tickets and docs.
+- The user's prompt, the picture if `discover` ran with the answers to its open points (saved on the page or given in the chat, see the agent adapter; a preselected recommendation is not an answer), linked tickets and docs.
 - Check what data is missing that would change the design: repos in scope, database or schema access, analytics, existing decision records, the user's RFC template, deadline or rollout constraints. Missing and design-changing means blocking.
 
 ## 2. Open points, then ask once

@@ -12,7 +12,7 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 
 ## 1. Understand the ask
 
-- Read the ticket's context, goal and ACs, the RFC section it links, and the picture and decisions if there are any.
+- Read the ticket's context, goal and ACs, the RFC section it links, and the picture if there is one, with the answers to its open points (saved on the page or given in the chat, see the agent adapter; a preselected recommendation is not an answer).
 - Read the situation (planning.md). For a challenge it sets the quality bar and the time budget.
 - Build the criteria table now (principles.md, "Done means verified"), with every row `open`. On the page it becomes "Done when".
 
