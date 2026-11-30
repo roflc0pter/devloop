@@ -41,11 +41,11 @@ Stay at this stage's altitude. Endpoint shapes, libraries and validation rules a
 
 ## 6. Write and publish
 
-Follow the template, or the user's own RFC template if the profile points to one. Name the page `<topic>_rfc`. Link the picture instead of restating it. Use diagrams for architecture, flows and data changes. Check every diagram parses, without touching the user's repo (see the agent adapter). Publish through the `publish` capability.
+Follow the template, or the user's own RFC template if the profile points to one. Name the page `<topic>_rfc`. Link the picture instead of restating it. Use diagrams for architecture, flows and data changes. Check every diagram parses, without touching the user's repo (see the agent adapter). Publish through the `publish` capability; open questions are choices, published so their answers are kept (see the agent adapter).
 
 ## 7. Review loop
 
-Stop and ask for review. The user comments in chat or on the page. For each comment: change the RFC, record the answer, and keep resolved questions visible but struck through. Re-publish to the same place.
+Stop and ask for review, after the user has read the page. The user comments in chat or on the page, and answers the open questions there or in the chat; read the saved answers and comments when they say so (see the agent adapter). For each comment: change the RFC, record the answer, and keep resolved questions visible but struck through. Re-publish to the same place.
 
 When the user approves, set status to APPROVED, fill the approvals table with the date, and offer `plan-execution`.
 

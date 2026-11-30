@@ -1,6 +1,6 @@
 # Page shell
 
-The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the answer bar on its own: on an artifact host the answers save as the user picks (publish with the `db` capability), and a "Copy my answers" button takes them back to the chat everywhere, for a plain file and for people who may not save on the page.
+The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the answer bar on its own: on an artifact host the answers save as the user picks (the agent adapter says how), and a "Copy my answers" button takes them back to the chat everywhere, for a plain file and for people who may not save on the page.
 
 The page loads its fonts from Google Fonts and the mermaid library from cdnjs, pinned to one version.
 
@@ -126,7 +126,8 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
   const choices = Array.from(document.querySelectorAll("fieldset.choice"))
     .filter((f) => f.querySelector('input[type="radio"]'));
   if (!choices.length) return;
-  const idOf = (f) => f.querySelector('input[type="radio"]').name;
+  // The name becomes a stored document id, which allows only these characters.
+  const idOf = (f) => (f.querySelector('input[type="radio"]').name.replace(/[^A-Za-z0-9_.~:@+-]/g, "-") || "choice").slice(0, 200);
   const questionOf = (f) => f.dataset.question || (f.querySelector("legend") || {}).textContent || idOf(f);
   const read = (f) => {
     const field = f.querySelector('input[type="text"]');
@@ -164,7 +165,10 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
   const markUnsaved = (f) => { delete f.dataset.saved; };
   choices.forEach((f) => {
     let timer;
-    f.addEventListener("change", () => { touched.add(idOf(f)); markUnsaved(f); if (save) save(f); });
+    f.addEventListener("change", (e) => {
+      if (e.target.type === "text") return; // the input timer saves typed text
+      touched.add(idOf(f)); markUnsaved(f); if (save) save(f);
+    });
     f.addEventListener("input", (e) => {
       if (e.target.type !== "text") return;
       touched.add(idOf(f)); markUnsaved(f);
@@ -185,11 +189,15 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
     const job = { again: false };
     job.done = (async () => {
       try {
+        let written;
         do {
           job.again = false;
-          await answers.doc(id).set(Object.assign(read(f), { savedAt: new Date().toISOString() }));
+          const answer = read(f);
+          written = JSON.stringify(answer);
+          await answers.doc(id).set(Object.assign(answer, { savedAt: new Date().toISOString() }));
         } while (job.again);
-        f.dataset.saved = "yes";
+        // Text typed during the write is not in it yet; the input timer saves it.
+        if (JSON.stringify(read(f)) === written) f.dataset.saved = "yes";
         return true;
       } catch (e) {
         markUnsaved(f);
@@ -203,16 +211,6 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
     return job.done;
   };
   note.textContent = count + ". Answers save as you pick.";
-  const confirm = document.createElement("button");
-  confirm.type = "button";
-  confirm.textContent = "Confirm the rest as shown";
-  bar.insertBefore(confirm, copy);
-  confirm.addEventListener("click", async () => {
-    confirm.textContent = "Saving...";
-    const results = await Promise.all(choices.map((f) => f.dataset.saved === "yes" ? true : save(f)));
-    confirm.textContent = results.every(Boolean) ? "All answers saved" : "Some answers were not saved";
-  });
-
   try {
     const snap = await answers.get();
     snap.docs.forEach((d) => {
@@ -227,6 +225,16 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
       if (match) radios.forEach((r) => { r.checked = r === match; });
       if (field && typeof v.other === "string") field.value = v.other;
       f.dataset.saved = "yes";
+    });
+    // Only now: before the saved answers are on screen, confirming would overwrite them.
+    const confirm = document.createElement("button");
+    confirm.type = "button";
+    confirm.textContent = "Confirm the rest as shown";
+    bar.insertBefore(confirm, copy);
+    confirm.addEventListener("click", async () => {
+      confirm.textContent = "Saving...";
+      const results = await Promise.all(choices.map((f) => f.dataset.saved === "yes" ? true : save(f)));
+      confirm.textContent = results.every(Boolean) ? "All answers saved" : "Some answers were not saved";
     });
   } catch (e) { note.textContent = count + ". Saved answers could not be loaded yet; new picks still save."; }
   early.forEach((id) => { const f = choices.find((c) => idOf(c) === id); if (f && f.dataset.saved !== "yes") save(f); });

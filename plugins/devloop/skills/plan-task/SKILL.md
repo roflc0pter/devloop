@@ -33,7 +33,7 @@ Use the default order from planning.md. Open design, product, dependency and sco
 
 ## 5. The page
 
-Follow the template, name the page `<topic>_task-plan` and publish it through the `publish` capability, from the start. In this order:
+Follow the template, name the page `<topic>_task-plan` and publish it through the `publish` capability, from the start; open decisions are choices, published so their answers are kept (see the agent adapter). In this order:
 
 1. **Outcome:** one or two sentences on what changes for whom, plus links (ticket, picture, related pages).
 2. **Use cases:** named after what someone does or sees.

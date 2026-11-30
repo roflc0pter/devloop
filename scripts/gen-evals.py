@@ -195,6 +195,7 @@ CASES = [
 HEAVY = {"discover-draws-the-picture", "discover-lets-the-page-be-read-first", "plan-epic-visible-decisions", "plan-task-page-shape"}
 
 EXTRA_TOOLS = {
+    "discover-lets-the-page-be-read-first": ["AskUserQuestion", "Write"],
     "self-review-independent-loop": ["Agent"],
     "setup-profile-first-run": ["Write", "Edit"],
     "setup-profile-refuses-secret": ["Write", "Edit"],

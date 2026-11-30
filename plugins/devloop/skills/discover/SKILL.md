@@ -57,4 +57,4 @@ The user reads the page before anything is asked. Tell them in a few lines what 
 
 ## Later
 
-`plan-epic` and `plan-task` read the picture and the decisions as intake and link them; they don't restate them. When answers come back, update the picture and mark each point answered.
+`plan-epic` and `plan-task` read the picture and the answers to its open points as intake and link them; they don't restate them. When answers come back, update the picture and mark each point answered.
