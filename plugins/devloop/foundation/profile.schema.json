@@ -91,6 +91,7 @@
         "post-pr-review": { "$ref": "#/$defs/postPolicy" },
         "push-to-pr": { "$ref": "#/$defs/policy" },
         "create-channel": { "$ref": "#/$defs/policy" },
+        "update-vocabulary": { "$ref": "#/$defs/postPolicy" },
         "merge-pr": { "$ref": "#/$defs/policy" }
       },
       "additionalProperties": false
@@ -118,6 +119,29 @@
         "rubric": { "type": "array", "items": { "type": "string" } },
         "learned": { "type": "string", "description": "Path to the learned review patterns file, default .devloop/review-patterns.md" },
         "max_rounds": { "type": "integer", "minimum": 1, "maximum": 10 }
+      },
+      "additionalProperties": false
+    },
+    "vocabulary": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "description": "Shared vocabularies the team already keeps, read live. They win over the internal one.",
+          "items": {
+            "type": "object",
+            "required": ["ref"],
+            "properties": {
+              "name": { "type": "string" },
+              "ref": { "type": "string", "description": "Link to the page, or a path to the file" },
+              "scope": { "type": "string", "description": "Which teams or areas it covers" },
+              "changes": { "type": "string", "description": "How the source is changed, as it states it" }
+            },
+            "$ref": "#/$defs/learnedMeta",
+            "unevaluatedProperties": false
+          }
+        },
+        "local": { "type": "string", "description": "Path to the internal vocabulary, default .devloop/vocabulary.md" }
       },
       "additionalProperties": false
     },

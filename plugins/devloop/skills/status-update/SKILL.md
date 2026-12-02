@@ -30,6 +30,7 @@ A few lines, in this order: where we are, what moved, blockers named as blockers
 
 > Contracts are in, so web and mobile have started. Backend is about halfway; search filters merged this week. One open question for the payments team about refund events, waiting on their reply. Next: first test-environment rollout early next week.
 
+- The team's terms ([vocabulary.md](../../foundation/vocabulary.md)), as people say them in the channel.
 - Casual, plain language. No ticket dumps, no IDs unless the channel's habit is to use them; link instead.
 - When a milestone or stage completes, one extra line on what it delivered.
 

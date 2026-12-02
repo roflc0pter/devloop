@@ -15,6 +15,7 @@ Skills describe steps in neutral words. This file says how each step is done in 
 | Open the PR and watch it | `/ship` when the user types it; otherwise the code-host CLI. Never merge |
 | Handle CI and peer comments until merge | `/steward` when the user types it; otherwise watch with the code-host CLI |
 | Check back on a schedule | `/loop` in the session, or a scheduled cloud task when the user wants it to run unattended |
+| Remember a team term | The vocabulary: the shared source or the internal file ([vocabulary.md](../foundation/vocabulary.md)). Never Claude Code memory, which the team can't see |
 | Remember something about the user | The devloop profile, through propose-then-confirm. Claude Code memory is fine for free-form notes, never for credentials or policies |
 | Drive a browser | The browser tools in this session; if there are none, mark the check as needing a manual pass |
 

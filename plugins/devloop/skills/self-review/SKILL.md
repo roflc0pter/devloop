@@ -15,7 +15,7 @@ Read first: [principles.md](../../foundation/principles.md), the profile's `revi
 - The PR diff and description, through the `code-host` capability.
 - No code-host access: use a diff the user pasted, or ask for one. Say that the review can't be posted on the PR and show the findings in chat instead.
 - The ticket's ACs. No ticket: the PR description's stated intent, and say that is what was used.
-- The rubric: every file in `review.rubric` that exists, plus `review.learned` (default `.devloop/review-patterns.md` in the repo).
+- The rubric: every file in `review.rubric` that exists, plus `review.learned` (default `.devloop/review-patterns.md` in the repo), plus the team's vocabulary ([vocabulary.md](../../foundation/vocabulary.md)).
 
 ## 2. The loop
 
@@ -34,6 +34,7 @@ Stop when a round has no important findings, or the cap is reached.
 - **Side effects:** for every function, query, contract or shared module the diff touches, find the other callers and readers. Did their behaviour change?
 - **Compatibility:** older clients, the previous release running during a deploy overlap, the flag-off path.
 - **The rubric:** conventions, principles, decision records, learned patterns.
+- **Vocabulary:** new names in code and the PR's own text use the team's terms, never a word the vocabulary says to avoid. Existing names are not flagged.
 - **Tests:** the ACs and the side-effect paths are covered.
 
 ## 4. Report

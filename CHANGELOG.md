@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 (2026-12-02)
+
+devloop speaks the team's language instead of making up its own.
+
+- New `vocabulary` skill. It adopts a glossary the team already keeps (a wiki page, a repo file) and records it in the profile, or starts an internal vocabulary at `.devloop/vocabulary.md` from the words already used in tickets, docs, chat and code, with clashes put to the user as choices. It proposes new and changed terms, and checks a text or a pull request against the vocabulary.
+- New foundation rules in `vocabulary.md`, linked from the working principles: every skill uses the team's terms in every channel, never a word the vocabulary says to avoid, and never coins a term without proposing it. Proposals are collected and shown at the end of a skill, written after a yes, and a shared vocabulary is changed only through its own change process.
+- Profile: a `vocabulary` section (shared sources with scope and change process, and the internal file's path) and an `update-vocabulary` action, `ask` when unset.
+- `setup-profile` looks for an existing vocabulary, `discover` and `plan-epic` name new things with it, `write-tickets` and `status-update` write in it, `self-review` checks new names against it, and `learn-from-review` turns naming comments into vocabulary entries.
+- Template for the internal vocabulary. Three new eval cases.
+
 ## 1.1.2 (2026-11-30)
 
 - Open points are answered on the page itself. The picture, the RFC, the task plan and the decisions page show each one as a choice: options with the recommended one preselected, a line of context each, and a free text field. The page shell styles them and saves every pick as it is made when the page is a Claude artifact, so the user comes back and says "answered" and devloop reads the answers. A plain HTML file gets a "Copy my answers" button instead. Nothing is asked before the user has read the page, and the chat says how many choices wait without repeating them; then they answer on it, or ask for the questions in the chat. Before, pages showed them as plain text and the choices only came up as prompts in the terminal.

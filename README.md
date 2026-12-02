@@ -15,6 +15,7 @@ devloop is a Claude Code plugin.
 - **Outcome-focused tickets:** clear context, goals and testable acceptance criteria without prescribing the implementation.
 - **Independent self-review:** a separate reviewer and fixer iterate on the code before a human review.
 - **Learns from peer review:** turn recurring team feedback into rules for future self-reviews.
+- **Speaks your team's language:** adopts the glossary your team already keeps, or starts one from the words in your tickets, docs, chat and code, and keeps it current instead of inventing terms.
 - **Evidence-based QA and safe rollout:** verify real user flows, capture evidence and release in reversible steps.
 - **Review gates that keep you in control:** devloop asks only consequential questions and pauses before important decisions or external actions.
 - **Adapted to your stack and permissions:** a local profile maps devloop to your tools and controls what it may do automatically.
@@ -57,6 +58,7 @@ It isn't meant to be the one right way. It is the way that works for me, and the
 | | `rollout` | Step by step, with preconditions, signals and rollback. Advisory on production by default |
 | | `status-update` | A few casual lines built from real progress |
 | Setup | `setup-profile` | Your profile, mostly detected |
+| | `vocabulary` | Your team's terms, adopted from an existing glossary or started from the words you already use, then kept current |
 
 Skills stop for your review at the points that matter and never skip them.
 
@@ -106,6 +108,8 @@ Your profile is a separate file, so updates never touch it. When a release chang
 
 devloop never names a product in its skills. It names a capability (chat, tracker, docs, code host, hosting, flags, observability, data access, browser, publish, secrets) and your profile maps it to what you use: Slack or Teams, Jira or Linear, GitHub or GitLab, Heroku or Kubernetes.
 
+It also points to your team's vocabulary: a glossary page you already keep, or an internal one at `.devloop/vocabulary.md` that devloop starts with you. Every skill writes in those terms, and proposes new or changed ones instead of inventing words.
+
 The profile lives at `~/.config/devloop/profile.yml`, never leaves your machine, and never holds a secret value. It records where a secret lives and how to fetch it, and a policy for every credential, environment and outward action: `auto`, `ask` or `never`. When a skill hits something it doesn't know, it asks once, does the step with you, and proposes an entry. Nothing is written without your yes.
 
 Working in a repo whose tools differ from your usual ones, say a side project on GitHub Issues when work uses Jira? Put a `.devloop.local.yml` in that repo (and in its `.gitignore`); its entries replace the matching ones in your profile.
@@ -118,7 +122,7 @@ The skills are written in neutral steps ("run an independent review", "publish t
 
 ## Evals
 
-Every promise in this README has an eval case that checks it: few questions, outcome-only tickets, no secrets in the profile, nothing written without your yes, stopping for your review, draft-only chat, advisory production rollout (also when the profile doesn't set it), the per-project override, the profile's tools instead of assumed ones.
+Every promise in this README has an eval case that checks it: few questions, outcome-only tickets, no secrets in the profile, nothing written without your yes, stopping for your review, draft-only chat, advisory production rollout (also when the profile doesn't set it), the per-project override, the profile's tools instead of assumed ones, the team's vocabulary instead of made-up words.
 
 ```bash
 claude plugin eval plugins/devloop --allow-tools Write Edit Bash --judge-model sonnet

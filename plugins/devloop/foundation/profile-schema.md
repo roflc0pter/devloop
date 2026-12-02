@@ -27,6 +27,7 @@ The machine-checkable shape is [profile.schema.json](profile.schema.json). A ful
 | `actions` | Outward actions and their policy, see [Actions](#actions) | Every skill |
 | `preferences` | Stack, architecture, principles, quality bar, writing style, path choices | plan, discover, plan-epic, plan-execution, plan-task |
 | `review` | Rubric files, learned review patterns, round cap | self-review, learn-from-review |
+| `vocabulary` | Shared vocabularies the team keeps, and the path to the internal one, see [vocabulary.md](vocabulary.md) | Every skill that writes for people |
 | `release` | Release cycle per repo or app, adoption lag, support floor | plan-epic, plan-execution, rollout |
 | `flags` | Flag tool, how to read and flip, policy per environment, targeting | plan-execution, rollout, qa |
 | `observability` | How to query, which dashboards exist | rollout, qa |
@@ -59,6 +60,7 @@ Defaults when a policy is missing: reading is `auto` on non-production environme
 | `post-pr-review` | Posting review findings on a PR, replying to them and resolving them | `auto`, `ask`, `never`, `draft-only` |
 | `push-to-pr` | Pushing review fixes to the PR branch | `auto`, `ask`, `never` |
 | `create-channel` | Creating an epic channel | `auto`, `ask`, `never` |
+| `update-vocabulary` | Commenting on or editing a shared vocabulary, following its own change process. The internal vocabulary is written after a yes, like any learned entry | `auto`, `ask`, `never`, `draft-only` |
 | `merge-pr` | Merging a pull request. No skill merges, so leave it at `never` | `auto`, `ask`, `never` |
 
 When more than one policy covers an action, the strictest wins. For a flag change or rollback that means the strictest of `environments.<env>.access`, `environments.<env>.writes` and `flags.policy.<env>`. On production a skill acts itself only when `flags.prod_rollout` is `auto` and every other policy that applies allows it; otherwise it prepares the change and hands it to the user.
@@ -84,7 +86,7 @@ Entries are added only through propose-then-confirm:
 3. It proposes the entry, showing the exact YAML.
 4. It writes only after a yes.
 
-Every entry under `capabilities`, `environments`, `credentials`, `personas`, `release` and `communication.teams`, and the `flags`, `observability` and `communication.epic_channel` sections, can carry two optional fields:
+Every entry under `capabilities`, `environments`, `credentials`, `personas`, `release`, `vocabulary.sources` and `communication.teams`, and the `flags`, `observability` and `communication.epic_channel` sections, can carry two optional fields:
 
 - `learned: <date>`: when it was added.
 - `unverified_since: <date>`: proposed by the transition scan when a migration may have broken it, and written after a yes like any other entry. A skill that meets an unverified entry checks it before relying on it, and asks if the check fails.

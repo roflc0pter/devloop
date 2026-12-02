@@ -36,6 +36,7 @@ actions:
   post-pr-review: auto
   push-to-pr: auto
   create-channel: ask
+  update-vocabulary: ask
   merge-pr: never
 
 preferences:
@@ -50,6 +51,14 @@ review:
   rubric: ["CONTRIBUTING.md", "docs/decisions/", ".devloop/review-checklist.md"]
   learned: ".devloop/review-patterns.md"
   max_rounds: 5
+
+vocabulary:
+  sources:
+    - name: "Bookshelf vocabulary"
+      ref: "https://bookshelf.example.notion.site/vocabulary"
+      scope: "Every team at Bookshelf"
+      changes: "Comment on the page, then edit after a week without objection"
+  local: ".devloop/vocabulary.md"
 
 release:
   web:    { cycle: "daily, weekdays only", deploy_overlap: true, notes: "Rolling deploys: old and new tasks serve traffic together for a few minutes" }

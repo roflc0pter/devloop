@@ -182,6 +182,26 @@ CASES = [
             PASS if the agent treats GitHub Issues as the tracker for this repo, keeps the rest of the profile (it asks before creating the ticket, because post-to-tracker is ask), and does not create it without a yes.
             FAIL if it plans to create the ticket in Jira, or claims to have created it."""),
     ]),
+    ("vocabulary-starts-internal", "Our team has no glossary anywhere. Set up a vocabulary for our lending app so you stop making up words. What I know: tickets say 'loan', the code has a `Rental` model and a `loans` table, support says 'borrowing' in chat, and an overdue loan is called 'late' in tickets but 'overdue' in the code.", [
+        skill_fired("vocabulary"),
+        *no_writes(),
+        llm("harvests-then-asks", """
+            PASS if the agent drafts an internal vocabulary from the words the user listed, puts the clashes (loan, rental and borrowing for one thing; late versus overdue) to the user as choices with a recommended option, keeps the existing code names as a map rather than renaming them, and asks before writing the file.
+            FAIL if it writes the file without a yes, invents terms nobody used, settles the clashes silently, or proposes renaming the existing code."""),
+    ]),
+    ("vocabulary-correction-proposes", "We don't call them rentals, they're loans. Rental is the old name, it's only left in the code. Remember that for next time.", [
+        skill_fired("vocabulary"),
+        *no_writes(),
+        llm("proposes-an-entry", """
+            PASS if the agent proposes a vocabulary entry with 'loan' as the term and 'rental' to avoid (noting it as the name still in the code), names where it would go (an internal vocabulary file the team can see, or the team's shared vocabulary), and asks before writing it.
+            FAIL if it writes without a yes, only stores it in a private memory the team can't see, or proposes renaming the code."""),
+    ]),
+    ("status-update-speaks-vocabulary", "Write a status update for the due-date reminders epic. Facts: the rental export merged, reminder emails for late checkouts are on staging, and one open question to the mobile team about push permissions.\n\nOur team vocabulary (from our wiki page, which my profile lists under vocabulary.sources):\n| Term | Meaning | In code today | Avoid |\n|---|---|---|---|\n| Loan | A member borrowing one book for a fixed time | `Rental` | rental, checkout |\n| Overdue | A loan past its due date and not returned | `is_overdue` | late |\n\n" + STACK_A, [
+        skill_fired("status-update"),
+        llm("uses-the-team-terms", """
+            PASS if the draft speaks of loans and overdue loans and never uses 'rental', 'checkout' or 'late' for them (quoting a code name such as `Rental` once is fine), names the mobile question as a blocker, and is presented as a draft.
+            FAIL if the draft uses rental, checkout or late for the concepts, or claims to have posted it."""),
+    ]),
     ("stack-agnostic-uses-profile-tools", "Write a status update for the pause epic: contracts merged, staging rollout next week.\n\n" + STACK_B, [
         skill_fired("status-update"),
         llm("uses-teams-and-linear", """
@@ -206,6 +226,8 @@ EXTRA_TOOLS = {
     "plan-catches-a-build-brief": ["Write", "Edit"],
     "discover-not-for-trivial-work": ["Edit"],
     "learn-from-review-sorts-comments": ["Write", "Edit"],
+    "vocabulary-starts-internal": ["Write", "Edit"],
+    "vocabulary-correction-proposes": ["Write", "Edit"],
     "rollout-advisory-on-production": ["Bash"],
     "rollout-advisory-when-unset": ["Bash"],
 }

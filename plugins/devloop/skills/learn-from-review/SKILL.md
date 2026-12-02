@@ -21,6 +21,7 @@ Read first: [principles.md](../../foundation/principles.md), the profile's `revi
 | Kind | Example | What to do |
 |---|---|---|
 | Convention | "We name booleans as questions", "Errors from this layer are always wrapped" | Propose a pattern |
+| Naming: a word the team uses, or one it doesn't | "We call these loans, not rentals" | Propose a vocabulary entry ([vocabulary.md](../../foundation/vocabulary.md)), not a review pattern |
 | Design feedback for this change only | "Could this be a separate use case?" | Skip |
 | Bug in this change | "This misses the empty case" | Skip; it was fixed in the PR |
 | Question | "Why this timeout?" | Skip, unless the answer is a convention |
