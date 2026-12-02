@@ -13,6 +13,7 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 ## 1. Gather
 
 - The brief and everything it links to.
+- The team's vocabulary ([vocabulary.md](../../foundation/vocabulary.md)). Personas, entities, states and events on the picture carry its terms.
 - Read the situation (planning.md): a challenge, a tracker ticket, an epic, a spike. It sets what you may assume and the quality bar.
 - For an existing system: the code that holds the domain (models, schemas, state machines), decision records, recent tickets in the area. Read for meaning, not for implementation.
 - Data the user mentioned or that the profile's `data-access` can reach.
@@ -32,6 +33,8 @@ Follow the template. Diagrams carry the page:
 - **States** for every entity with a lifecycle, with the events that move it. Think every lifecycle through: for each state, especially end states and unhappy outcomes, what can happen next? A missing transition becomes an open point.
 - **Journeys** for the two or three paths that matter most, as sequence diagrams.
 - **Where things live** only when systems, ownership or trust boundaries matter.
+
+A concept the picture needs that has no term yet gets the word the team already uses for it; if nobody names it, it becomes a proposed term among the open points.
 
 Then the rules the brief sets. Follow the domain's conventions; when the brief seems to conflict with them, raise it as an open point instead of inventing a reading.
 

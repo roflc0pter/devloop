@@ -37,6 +37,8 @@ For every open decision, use the default order from planning.md: the user's word
 
 Decide the compatibility strategy and which flags exist here; the execution plan sequences them later.
 
+New services, modules, events and resources are named with the team's vocabulary ([vocabulary.md](../../foundation/vocabulary.md)); a name it doesn't have yet is a proposed term in the open points.
+
 Stay at this stage's altitude. Endpoint shapes, libraries and validation rules are handed down.
 
 ## 6. Write and publish

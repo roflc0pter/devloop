@@ -23,6 +23,8 @@ Read first: [principles.md](../../foundation/principles.md), [planning.md](../..
 - **Acceptance criteria:** observable behaviour, one per line. Include the flag-off AC when a flag is involved, and a compatibility AC when older clients matter.
 - **Technical notes:** only when there is a constraint the engineer can't discover alone.
 
+Titles and text use the team's vocabulary ([vocabulary.md](../../foundation/vocabulary.md)), also when the plan's title used another word.
+
 No file names, functions, libraries or payload shapes. If you catch yourself writing one, it belongs in `plan-task`.
 
 Cleanup tickets from the plan's cleanup step are written too, so they exist from day one.

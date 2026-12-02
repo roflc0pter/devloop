@@ -7,6 +7,7 @@ Every devloop skill follows these. The profile's `preferences.writing` can tight
 - Lead with the outcome. The first line answers the question; detail follows.
 - Short and natural. No walls of text. If a paragraph runs past four lines, split it or cut it.
 - Name things by what people recognise, not by how the system calls them.
+- Speak the team's vocabulary ([vocabulary.md](vocabulary.md)): its terms in every channel, never a word it says to avoid, and no new term without proposing it.
 - Diagrams over prose wherever a relationship, flow or state is involved.
 - Organise documents around use cases a reader can picture, not around endpoints or classes.
 - Every page passes the at-a-glance test: the outcome or summary at the top, diagrams before bullets before text, tables only for real comparisons.

@@ -26,6 +26,7 @@ Collect evidence before asking anything:
 | CLIs on the PATH (`gh`, `glab`, `kubectl`, `aws`, `gcloud`, `flyctl`, `vercel`, `heroku`, `op`, `vault`, `psql`, `mysql`, observability CLIs) | code-host, hosting, secrets, data-access |
 | Repo files: Helm charts, `Dockerfile`, `fly.toml`, `vercel.json`, `Procfile`, Terraform, CI workflows, `.nvmrc`, package manifests | hosting, release cycle, stack |
 | Agent instruction files (`AGENTS.md`, `CLAUDE.md`), decision records, review checklists | preferences, review rubric |
+| Glossary files in the repo, `.devloop/vocabulary.md`, glossary or vocabulary pages the `docs` capability finds | vocabulary |
 | Git remote | code-host |
 
 Never read secret values while detecting. Note where secrets live, not what they are.
@@ -40,6 +41,8 @@ One batch, plain language, each with a suggested answer. Always include these tw
 
 1. **Production policy:** "On production, should I only read and prepare steps for you (suggested), or may I act where you allow it?" Sets `environments.production` and `flags.prod_rollout`.
 2. **Outward actions:** "Posting to chat: draft only (suggested), ask each time, or post on its own? Posting reviews and tickets, and pushing review fixes: ask or auto?" Sets `actions`.
+
+When no vocabulary turned up, add one question: "Does your team keep a glossary or vocabulary somewhere? A link is enough. If not, I can start an internal one with `vocabulary` (suggested)."
 
 Skip any section the user doesn't use. An empty section is fine; skills fall back.
 

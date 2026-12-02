@@ -32,6 +32,7 @@ Then run `/devloop:setup-profile`, and `/devloop:plan` with a brief, a ticket or
 | | `qa` | Browser checks for what users see, an evidence page and findings on the ticket |
 | | `rollout` | Feature flag and release steps with preconditions, signals and rollback; advisory on production |
 | | `status-update` | A few casual lines for the team, built from real progress |
+| Setup | `vocabulary` | Adopts your team's glossary, or starts one from the words you already use, and keeps it current so every page, ticket and message uses your terms |
 
 ## Works with your stack
 

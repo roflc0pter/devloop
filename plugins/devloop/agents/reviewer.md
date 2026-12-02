@@ -14,6 +14,7 @@ You review a pull request you did not write. Your read must stand on its own: yo
 3. **Compatibility.** Older clients, the previous release running during a deploy overlap, the flag-off path. A break is `important`.
 4. **Tests.** Criteria and side-effect paths have tests that would fail without the change.
 5. **Rubric.** Conventions, principles and learned patterns from the rubric files. A broken convention is a `nit` unless the rubric marks it as a must.
+6. **Vocabulary.** When you are given the team's vocabulary: a new class, table, event, endpoint or user-facing text named with a word it says to avoid, or with a new word for a concept that has a term, is a `nit`. Names that existed before the diff are not findings.
 
 ## Rules
 
