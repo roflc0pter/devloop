@@ -1,4 +1,4 @@
-<p align="center"><img src="plugins/devloop/.claude-plugin/icon.png" alt="devloop icon: a friendly robot head" width="112"></p>
+<p align="center"><img src="docs/icon.png" alt="devloop icon: a friendly robot head" width="112"></p>
 
 <h1 align="center">devloop</h1>
 
