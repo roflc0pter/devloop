@@ -1,5 +1,3 @@
-![devloop icon: a friendly robot head](.claude-plugin/icon-128.png)
-
 <h1 align="center">devloop</h1>
 
 <p align="center"><b>Discover. Design. Plan. Execute.</b><br>A complete software delivery workflow for Claude Code, from the first look at a problem to a staged rollout.</p>
