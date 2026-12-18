@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 (2026-12-18)
+
+- Pages load nothing from anywhere else. Diagrams are inline SVG drawn on the page instead of mermaid loaded from cdnjs, and pages use the reader's system fonts instead of Google Fonts. They look the same offline and in every viewer. The directory's automated review held 1.1.3 for a person's approval because every page fetched code from a server.
+- New template `diagrams.md`: the rules, the shell's diagram classes, shapes for each kind of diagram, a sequence and a lifecycle example, and how to check a diagram before the page goes out.
+- The discover and plan-task evals fail a page that loads anything from another host or leaves diagram source for a library to render.
+
 ## 1.1.3 (2026-12-18)
 
 - The plugin folder ships one image, the icon, and no text points to it. The directory's automated review refused 1.1.2 because the folder also held a 128 px copy of the icon and the plugin README embedded that copy. The copy and the README image are gone; the repository README shows the copy in the repository's `docs` folder instead.

@@ -1,8 +1,8 @@
 # Page shell
 
-The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Put mermaid diagram source in `<pre class="mm">`. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the answer bar on its own: on an artifact host the answers save as the user picks (the agent adapter says how), and a "Copy my answers" button takes them back to the chat everywhere, for a plain file and for people who may not save on the page.
+The HTML every devloop page is built on: the picture, the RFC, the execution plan, the task plan and the QA evidence. Copy the code block below into a single `.html` file, replace the title and the content of the main element, and keep the tokens and the script. When you fill it in by script, match the main element where it starts a line; the block holds no other mention of it. It works as a standalone file and on an artifact host. Draw diagrams as inline SVG, as [diagrams.md](diagrams.md) shows; the shell styles them. Open points go in as choices ([choices.md](choices.md)); the shell styles them and adds the answer bar on its own: on an artifact host the answers save as the user picks (the agent adapter says how), and a "Copy my answers" button takes them back to the chat everywhere, for a plain file and for people who may not save on the page.
 
-The page loads its fonts from Google Fonts and the mermaid library from cdnjs, pinned to one version.
+The page loads nothing from anywhere else: no fonts, scripts, styles or images from another host. It uses the reader's system fonts and works offline.
 
 ```html
 <!doctype html>
@@ -11,15 +11,14 @@ The page loads its fonts from Google Fonts and the mermaid library from cdnjs, p
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PAGE TITLE</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root {
   --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5b6577; --line: #dde2ea;
   --accent: #2f5bd3; --accent-soft: #e6ecfb; --good: #0f7b5f; --good-soft: #def3ec;
   --warn: #9a5b00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fde8e6; --code-bg: #eef1f6;
-  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -50,7 +49,23 @@ code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); p
 .cap { font-size: 13px; color: var(--muted); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
 .panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-pre.mm { margin: 0; white-space: pre; font: 12px var(--mono); color: var(--muted); }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg.d { font: 12.5px var(--body); color: var(--fg); }
+svg.d text { fill: currentColor; }
+svg.d .node { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+svg.d .group { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+svg.d .new { fill: var(--good-soft); stroke: var(--good); stroke-width: 1.5; }
+svg.d .changed { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; }
+svg.d .gone { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg.d .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg.d .dashed { stroke-dasharray: 5 4; }
+svg.d .life { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+svg.d .dot { fill: var(--fg); }
+svg.d .muted { fill: var(--muted); }
+svg.d .title { font-weight: 600; }
+svg.d .on-edge { font-size: 11.5px; fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.arrowhead { fill: var(--muted); }
 .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
@@ -75,6 +90,13 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+</svg>
 <main>
   <header>
     <div class="eyebrow">PAGE KIND · STATUS</div>
@@ -84,43 +106,22 @@ fieldset.choice input[type="text"], .answers textarea { font: inherit; padding: 
 
   <section>
     <h2>Example diagram</h2>
-    <div class="panel"><pre class="mm">flowchart LR
-  A["Start"] --> B["Finish"]</pre></div>
+    <figure>
+      <div class="panel">
+        <svg class="d" viewBox="0 0 400 76" width="400" role="img" aria-label="A reader asks for a page and devloop publishes it">
+          <rect class="node" x="10" y="20" width="120" height="36" rx="8"/>
+          <text x="70" y="42" text-anchor="middle">Reader</text>
+          <rect class="node" x="270" y="20" width="120" height="36" rx="8"/>
+          <text x="330" y="42" text-anchor="middle">devloop</text>
+          <line class="edge" x1="130" y1="38" x2="268" y2="38" marker-end="url(#arrow)"/>
+          <text class="on-edge" x="200" y="33" text-anchor="middle">asks for a page</text>
+        </svg>
+      </div>
+      <figcaption>A reader asks for a page and devloop publishes it.</figcaption>
+    </figure>
   </section>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.min.js"></script>
-<script>
-(async function () {
-  if (!window.mermaid) return;
-  const css = getComputedStyle(document.documentElement);
-  const v = (n) => css.getPropertyValue(n).trim();
-  mermaid.initialize({
-    startOnLoad: false, theme: "base", securityLevel: "strict",
-    fontFamily: "Inter, system-ui, sans-serif",
-    themeVariables: {
-      primaryColor: v("--accent-soft"), primaryTextColor: v("--fg"), primaryBorderColor: v("--accent"),
-      lineColor: v("--muted"), secondaryColor: v("--bg"), tertiaryColor: v("--surface"),
-      clusterBkg: v("--bg"), clusterBorder: v("--line"), edgeLabelBackground: v("--surface"),
-      actorBkg: v("--accent-soft"), actorBorder: v("--accent"), actorTextColor: v("--fg"),
-      signalColor: v("--muted"), signalTextColor: v("--fg"), noteBkgColor: v("--warn-soft"), fontSize: "13px"
-    }
-  });
-  // Measure labels with the real font, or mermaid sizes boxes for the fallback font and clips text.
-  if (document.fonts && document.fonts.ready) await document.fonts.ready;
-  let i = 0;
-  for (const el of document.querySelectorAll("pre.mm")) {
-    try {
-      const { svg } = await mermaid.render("mm" + (i++), el.textContent);
-      const holder = document.createElement("div");
-      holder.innerHTML = svg;
-      el.replaceWith(holder);
-    } catch (e) {
-      el.textContent = "Diagram failed to render.\n\n" + el.textContent;
-    }
-  }
-})();
-</script>
 <script>
 (async function () {
   const choices = Array.from(document.querySelectorAll("fieldset.choice"))

@@ -1,6 +1,6 @@
 # Template: the picture
 
-The discovery page, named `<topic>_discovery`. Built on [page-shell.md](page-shell.md). Diagrams carry most of the page.
+The discovery page, named `<topic>_discovery`. Built on [page-shell.md](page-shell.md). Diagrams carry most of the page; draw them as [diagrams.md](diagrams.md) shows.
 
 | Section | Content | Size |
 |---|---|---|

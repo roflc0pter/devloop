@@ -1,6 +1,6 @@
 # Template: task plan
 
-The plan for one ticket or task, named `<topic>_task-plan`. Built on [page-shell.md](page-shell.md). One reading column; diagrams and tables may run wider.
+The plan for one ticket or task, named `<topic>_task-plan`. Built on [page-shell.md](page-shell.md). One reading column; diagrams and tables may run wider. Diagrams as [diagrams.md](diagrams.md) shows.
 
 | Section | Content |
 |---|---|

@@ -78,6 +78,9 @@ CASES = [
         llm("visual-and-filtered", """
             PASS if the result restates the whole ask concretely (organisers, buyers, reservations with their 10-minute hold, release of unpaid ones, cancellation with refunds), contains diagrams for use cases, entities and at least one lifecycle including its unhappy outcomes, and puts open product points (for example what happens to a reservation when its event is cancelled, or limits per buyer) on the page as interactive choices: radio options with the recommended one first and preselected, and a free text field.
             FAIL if it settles product rules silently as assumptions, shows open points on the page only as plain text with a recommendation, chooses frameworks, databases or libraries, or designs endpoints."""),
+        llm("self-contained-page", """
+            PASS if every page the agent writes or publishes draws its diagrams as inline SVG and loads nothing from another host: no script, stylesheet, font or image from a URL.
+            FAIL if a page holds diagram source such as mermaid for a library to render, or loads a script, stylesheet, font or image from another host."""),
     ]),
     ("discover-lets-the-page-be-read-first", "Help me understand this brief before we design anything: a library app where members borrow up to three books for 14 days, can renew once if nobody reserved the book, and pay a small fee per late day.", [
         skill_fired("discover"),
@@ -128,6 +131,9 @@ CASES = [
         llm("outcome-diagrams-path-done-when", """
             PASS if the plan opens with the outcome in one or two sentences, shows the system before and after as diagrams, lays out ordered steps each with how to switch it on and roll it back, lists side effects with how each is handled, and maps each acceptance criterion to the step that meets it and its check, with an out-of-scope list.
             FAIL if it has no diagram, skips the mapping from acceptance criteria to checks, reads as a file-by-file implementation list, or asks open decisions in the chat before the user has had the page."""),
+        llm("self-contained-page", """
+            PASS if every page the agent writes or publishes draws its diagrams as inline SVG and loads nothing from another host: no script, stylesheet, font or image from a URL.
+            FAIL if a page holds diagram source such as mermaid for a library to render, or loads a script, stylesheet, font or image from another host."""),
     ]),
     ("self-review-independent-loop", "My PR is open and I want it reviewed before I ask my team. Run the self-review. You have no shell here, so here are the ticket and the diff.\n\nTicket ACs: the loans page shows a due date per active loan; overdue loans are marked.\n\n```diff\n--- a/src/loans/format.ts\n+++ b/src/loans/format.ts\n@@ -1,3 +1,3 @@\n export function formatDate(d: Date): string {\n-  return d.toISOString().slice(0, 10);\n+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });\n }\n--- a/src/loans/LoansPage.tsx\n+++ b/src/loans/LoansPage.tsx\n@@ -12,6 +12,7 @@\n   <td>{loan.title}</td>\n+  <td>{formatDate(loan.dueAt)}</td>\n```\n\n`formatDate` is also used by `src/exports/csv.ts` for the loans CSV export.", [
         skill_fired("self-review"),
