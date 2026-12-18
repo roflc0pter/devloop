@@ -18,7 +18,7 @@ The single source of truth for how an approved design becomes live, named `<topi
 
 ## The change map
 
-Build it as an HTML grid of cards, not as a diagram: a diagram language can't lay it out. One column per system or owner, cards inside, a legend for the part colours, extra rows for spikes and rollout, and for cross-cutting work. Keep each card to a name, a subtitle and at most five bullets.
+Build it as an HTML grid of cards, not as a diagram: a grid lays it out and wraps on narrow screens. One column per system or owner, cards inside, a legend for the part colours, extra rows for spikes and rollout, and for cross-cutting work. Keep each card to a name, a subtitle and at most five bullets.
 
 ## Example shapes
 

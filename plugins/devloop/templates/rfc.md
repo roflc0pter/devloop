@@ -1,6 +1,6 @@
 # Template: RFC
 
-The solution design, named `<topic>_rfc`. Built on [page-shell.md](page-shell.md). If the profile's `docs` capability points to the user's own RFC template, use that template's sections instead and keep the rules below.
+The solution design, named `<topic>_rfc`. Built on [page-shell.md](page-shell.md), diagrams as [diagrams.md](diagrams.md) shows. If the profile's `docs` capability points to the user's own RFC template, use that template's sections instead and keep the rules below.
 
 Section numbers are stable so others can cite "§03". A section with nothing to say keeps its heading and one line.
 
